@@ -1,0 +1,12 @@
+{
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts",
+    "vite.config.*"
+  ],
+  "compilerOptions": {
+    "types": [
+      "./module.d.ts"
+    ]
+  }
+}

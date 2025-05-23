@@ -1,0 +1,42 @@
+{
+  "name": "zipaper-ui",
+  "version": "0.1.0",
+  "description": "为Zipaper开发的组件库",
+  "typings": "./types/index.d.ts",
+  "main": "./dist/zipaper-ui.umd.cjs",
+  "module": "./dist/zipaper-ui.js",
+  "unpkg": "./dist/zipaper-ui.iife.js",
+  "jsdelivr": "./dist/zipaper-ui.iife.js",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handless-ui/ZipaperUI.git"
+  },
+  "keywords": [
+    "Zipaper",
+    "UI"
+  ],
+  "author": {
+    "name": "zxl20070701",
+    "url": "https://zxl20070701.github.io/notebook/home.html"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/handless-ui/ZipaperUI/issues"
+  },
+  "homepage": "https://github.com/handless-ui/ZipaperUI#readme",
+  "peerDependencies": {
+    "zipaper": "^0.2.0"
+  },
+  "devDependencies": {
+    "sass-embedded": "^1.87.0",
+    "vite": "^5.3.4",
+    "xhtml-to-json": "^0.1.0",
+    "zipaper": "^0.2.0"
+  }
+}
