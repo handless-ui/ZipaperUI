@@ -1,6 +1,6 @@
 {
   "name": "zipaper-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "为Zipaper开发的组件库",
   "typings": "./types/index.d.ts",
   "main": "./dist/zipaper-ui.umd.cjs",
