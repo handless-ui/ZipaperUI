@@ -10,3 +10,13 @@ v0.1.1:
     changes:
       - 修复bug
         1、修复未正确打包导致的问题
+v0.1.2:
+    date:2026-12-09
+    changes:
+      - 修复bug
+        1、修复多选勾溢出方框、方块被撑成气泡状的问题（勾改用两条 border 旋转绘制，不再依赖字符与固定 top 偏移）
+        2、修复单选实心点偏左上、与描边粘连的问题（改用 inset + margin:auto 居中）
+        3、修复宿主全局设置 box-sizing:border-box 时图标内容区被边框挤小、选中点与勾偏移的问题（单选、多选图标补 box-sizing:content-box）
+      - 优化改造
+        1、单选、多选条目补 cursor:pointer 与 user-select:none，点击区域有手型指针，连点文案不会选中文字
+        2、文档站重建：docs/ 改为由 apis 生成，组件页统一含交互预览、属性表、渲染结构与默认主题

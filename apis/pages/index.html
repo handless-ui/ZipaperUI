@@ -1,0 +1,123 @@
+<!--meta {"title": "ZipaperUI · 为 Zipaper 开发的组件库", "desc": "ZipaperUI 是 Zipaper 框架的组件库，当前提供开关、单选、多选三件套与一份默认主题，全部通过 z-model 双向绑定。", "section": "home", "demos": true}-->
+<section class="cover">
+  <div class="cover-inner">
+    <div>
+      <div class="eyebrow">Components for Zipaper · {{version}}</div>
+      <h1>先有开关、单选、多选，<br>再谈<em>其它</em>。</h1>
+      <p class="lede">
+        ZipaperUI 是给 Zipaper 框架写的组件库：{{componentsCount}} 个组件，一份默认主题，
+        全部通过 <code>z-model</code> 双向绑定。没有额外运行时，不挑构建工具，
+        引入样式就能用。
+      </p>
+      <div class="install">
+        <span class="dollar">$</span>
+        <code>npm install --save zipaper-ui</code>
+        <button class="copy" data-copy="npm install --save zipaper-ui">复制</button>
+      </div>
+      <div class="cover-actions">
+        <a class="btn" href="{{base}}guide/installation.html">开始接入</a>
+        <a class="btn btn-ghost" href="{{base}}components/index.html">浏览组件</a>
+      </div>
+    </div>
+    <div class="contents">
+      <h2>Contents</h2>
+      <ul class="toc-list">
+        <li><span class="no">01</span><a href="{{base}}guide/installation.html">安装与引入</a><span class="tag">guide</span></li>
+        <li><span class="no">02</span><a href="{{base}}guide/styling.html">样式与定制</a><span class="tag">guide</span></li>
+        <li><span class="no">03</span><a href="{{base}}components/index.html">组件总览</a><span class="tag">index</span></li>
+        <li><span class="no">04</span><a href="{{base}}guide/changelog.html">更新日志</a><span class="tag">log</span></li>
+      </ul>
+      <div class="toc-foot">
+        <div class="toc-stat"><b>{{componentsCount}}</b><span>个组件</span></div>
+        <div class="toc-stat"><b>1</b><span>份主题</span></div>
+        <div class="toc-stat"><b>0</b><span>额外运行时</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <section class="section">
+    <div class="section-head"><span class="sec-no">§ 01</span><h2>为什么是它</h2></div>
+    <div class="grid-3">
+      <div class="fact">
+        <div class="k">Components</div>
+        <div class="v">{{componentsCount}}</div>
+        <p>开关、单选组、多选组三件套。数量少，但状态、事件、主题该有的都有：绑定值走 <code>z-model</code>，状态落在 DOM 的 class 上，样式全部可覆盖。</p>
+      </div>
+      <div class="fact">
+        <div class="k">Theme</div>
+        <div class="v">1 份 CSS</div>
+        <p><code>dist/index.css</code> 是唯一需要引入的样式文件，覆盖全部组件；不引入它，控件就只剩看不见的空标签。</p>
+      </div>
+      <div class="fact">
+        <div class="k">Runtime</div>
+        <div class="v">0 额外</div>
+        <p>除 <code>zipaper</code> 这个 peer 依赖外不引入任何运行时，iife 构建里以全局变量 <code>ZipaperUI</code> 暴露组件。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="sec-no">§ 02</span><h2>三分钟接入</h2></div>
+    <div class="paper">
+      <h3>1. 安装，并确认 Zipaper 已就位</h3>
+      <p>组件库把 <code>zipaper</code> 声明为 peerDependency（<code>^0.2.0</code>），宿主项目需要自己持有它。</p>
+      <div class="code">
+  <div class="code-head"><span class="file">terminal</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>npm install --save zipaper zipaper-ui</pre></div>
+</div>
+    </div>
+    <div class="paper">
+      <h3>2. 引入默认主题</h3>
+      <p>组件自身不带样式，全部外观来自这一个文件。漏掉它，页面上只会剩下几个看不见的方块。</p>
+      <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import "zipaper-ui/dist/index.css"</pre></div>
+</div>
+    </div>
+    <div class="paper">
+      <h3>3. 注册组件，用 z-model 绑定</h3>
+      <p>组件注册到 app 之后，模板里像普通标签一样使用，值通过 <code>z-model</code> 双向同步。</p>
+      <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { createApp, defineElement, ref } from "zipaper"
+import { UiSwitch } from "zipaper-ui"
+
+const App = defineElement({
+    template: [
+        { name: "div", attr: {}, children: [
+            { name: "ui-switch", attr: { "z-model": "open" }, children: [] }
+        ]}
+    ],
+    data() {
+        return { open: ref(false) }
+    }
+})
+
+createApp(App)
+    .component("ui-switch", UiSwitch)
+    .mount(document.getElementById("root"))</pre></div>
+</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="sec-no">§ 03</span><h2>组件一览</h2></div>
+    {{componentsTable}}
+    <p style="margin-top:14px;font-size:13px;color:var(--ink-3)">
+      想按分类浏览，去 <a href="{{base}}components/index.html">组件总览</a>。
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><span class="sec-no">§ 04</span><h2>同一份主题的实际效果</h2></div>
+    <div class="stage">
+      <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+      <div class="stage-body" data-demo="home"></div>
+    </div>
+    <p style="margin-top:14px;font-size:13px;color:var(--ink-3)">
+      这一块不是截图，是文档页面里真实运行的 <code>zipaper</code> + <code>zipaper-ui</code>。
+    </p>
+  </section>
+</div>

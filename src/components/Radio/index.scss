@@ -1,11 +1,14 @@
 .ui-radio-group {
 
     .ui-radio {
-        
+
         display: inline-flex;
         align-items: center;
+        cursor: pointer;
+        user-select: none;
 
         &>.ui-radio-icon {
+            box-sizing: content-box;
             display: inline-block;
             width: 16px;
             height: 16px;
@@ -23,10 +26,9 @@
                 width: 10px;
                 height: 10px;
                 position: absolute;
-                left: 3px;
-                top: 3px;
+                inset: 0;
+                margin: auto;
                 border-radius: 50%;
-                font-size: 22px;
             }
         }
 

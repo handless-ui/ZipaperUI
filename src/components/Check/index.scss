@@ -4,8 +4,11 @@
 
         display: inline-flex;
         align-items: center;
+        cursor: pointer;
+        user-select: none;
 
         &>.ui-check-icon {
+            box-sizing: content-box;
             display: inline-block;
             width: 16px;
             height: 16px;
@@ -18,13 +21,15 @@
 
         &.checked {
             &>.ui-check-icon::after {
-                color: #007aff;
-                content: "✔";
+                content: " ";
                 position: absolute;
-                left: 2px;
-                top: -9px;
-                border-radius: 3px;
-                font-size: 22px;
+                inset: 0;
+                margin: auto;
+                width: 4px;
+                height: 8px;
+                border-right: 2px solid #007aff;
+                border-bottom: 2px solid #007aff;
+                transform: rotate(45deg);
             }
         }
 

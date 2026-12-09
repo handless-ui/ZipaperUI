@@ -1,0 +1,140 @@
+<!--meta {"title": "Check 多选 · ZipaperUI 文档", "desc": "Check 多选 的用法、属性、渲染结构与默认主题规则。", "section": "components", "category": "choice", "order": 3, "label": "Check 多选", "tag": "ui-check-group / ui-check", "model": "string[]", "since": "0.1.0", "summary": "多选：Group 持有数组，Item 点击加入或移出。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">选择</a><span class="sep">/</span><span>Check 多选</span></div>
+<h1><em>Component</em>Check 多选</h1>
+<p class="lede">在若干选项里自由选择多个。<code>UiCheckGroup</code> 维护字符串数组，<code>UiCheck</code> 声明自己的 <code>value</code>，点击加入或移出数组。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">选择</span><span class="chip">string[]</span><span class="chip">组合式</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="check"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement, ref } from "zipaper"
+import { UiCheckGroup, UiCheck } from "zipaper-ui"
+import "zipaper-ui/dist/index.css"
+
+export default defineElement({
+    template: [
+        { name: "ui-check-group", attr: { "z-model": "interests" }, children: [
+            { name: "ui-check", attr: { value: "tech" }, children: ["科技"] },
+            { name: "ui-check", attr: { value: "design" }, children: ["设计"] }
+        ]}
+    ],
+    data() {
+        return { interests: ref(["tech"]) }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>Group 属性</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string[]</code></td><td><code>[]</code></td><td>当前选中的值集合，<code>z-model</code> 绑定到这个属性。</td></tr><tr><td>input</td><td><code>(value: string[]) =&gt; void</code></td><td>—</td><td>任一选项变化时触发，参数为同一个数组引用。</td></tr><tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>放置若干 <code>ui-check</code>。</td></tr></tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>Item 属性</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>string</code></td><td>必填</td><td>本选项的值，点击后加入或移出数组。</td></tr><tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>选项文案，渲染在图标之后。</td></tr></tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">Group 输出容器，Item 输出「方块图标 + 文案」，选中态落在 <code>checked</code> 类上。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;div class="ui-check-group"&gt;
+    &lt;div class="ui-check checked"&gt;
+        &lt;span class="ui-check-icon"&gt;&lt;/span&gt;科技
+    &lt;/div&gt;
+    &lt;div class="ui-check unchecked"&gt;
+        &lt;span class="ui-check-icon"&gt;&lt;/span&gt;设计
+    &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">下面这段就是 <code>dist/index.css</code> 里对应组件的真实规则（由 <code>src/components/Check/index.scss</code> 编译而来），没有删改。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* dist/index.css —— 多选 */
+.ui-check-group .ui-check {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ui-check-group .ui-check &gt; .ui-check-icon {
+    box-sizing: content-box;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    margin-left: 10px;
+    margin-right: 3px;
+    border: 2px solid #007aff;
+    position: relative;
+}
+
+.ui-check-group .ui-check.checked &gt; .ui-check-icon::after {
+    content: " ";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4px;
+    height: 8px;
+    border-right: 2px solid #007aff;
+    border-bottom: 2px solid #007aff;
+    transform: rotate(45deg);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>数组是同一个引用</b>：Group 内部直接对传入的数组做 <code>push</code> / <code>splice</code>，<code>input</code> 抛出的也是这个数组本身。初始值请传一个真实数组，不要传 <code>null</code>；宿主若需要不可变数据，自己在外层复制一份。</li>
+  <li><b>勾是画出来的，不是字体</b>：<code>::after</code> 是一个 4 × 8 的盒子，靠 <code>border-right</code> + <code>border-bottom</code> 画出两条 2px 边再 <code>rotate(45deg)</code> 成勾，位置用 <code>inset: 0</code> + <code>margin: auto</code> 居中。不依赖字体字形，换字体、改字号都不会跑位；换主色要改的是这两条 <code>border</code> 的颜色。</li>
+  <li><b>图标尺寸是 content-box</b>：<code>.ui-check-icon</code> 显式声明了 <code>box-sizing: content-box</code>，所以 <code>width/height: 16px</code> 是内容区，2px 边框画在 16px 之外。宿主全局写 <code>* { box-sizing: border-box }</code> 也不会让勾偏移。</li>
+  <li><b>当前只在 Group 内生效</b>：<code>UiCheck</code> 同样通过 DOM 向上找 <code>CheckGroup</code> 父实例，单独摆一个 <code>ui-check</code> 点不动。</li>
+  <li><b>值是字符串数组</b>：Item 的 <code>value</code> 用 <code>indexOf</code> 比对，传数字会选不中。</li>
+</ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 08</span><h2>无障碍</h2></div>
+  <div class="paper">
+  <p>组件渲染的是普通 <code>div</code>，没有内置 <code>role</code>、<code>aria-checked</code> 与键盘操作。面向读屏与键盘用户时，建议在封装层补齐：</p>
+  <ul class="plain">
+    <li>给 Group 补 <code>role="group"</code>，给每个 Item 补 <code>role="checkbox"</code> 与 <code>aria-checked</code>。</li>
+    <li>让 Item 可聚焦（<code>tabindex="0"</code>），在 <code>Space</code> / <code>Enter</code> 上触发点击。</li>
+    <li>或直接使用原生 <code>input type="checkbox"</code> + 同款主题类，把交互交给浏览器。</li>
+  </ul>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/radio.html"><span class="dir">← 上一篇</span><span class="name">Radio 单选</span></a>
+<a class="next" href="{{base}}index.html"><span class="dir">下一篇 →</span><span class="name">回到概览</span></a>
+  </nav>

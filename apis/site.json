@@ -1,0 +1,59 @@
+{
+    "name": "ZipaperUI",
+    "activeClass": "on",
+    "toc": false,
+    "version": "0.1.2",
+    "license": "MIT",
+    "repo": "https://github.com/handless-ui/ZipaperUI",
+    "npm": "https://www.npmjs.com/package/zipaper-ui",
+    "categories": [
+        {
+            "key": "general",
+            "label": "基础",
+            "en": "General",
+            "desc": "不承载数据的原子件：按钮、图标、标签、徽标。"
+        },
+        {
+            "key": "layout",
+            "label": "布局",
+            "en": "Layout",
+            "desc": "负责间距与排布：间距、分割线、栅格。"
+        },
+        {
+            "key": "form",
+            "label": "表单录入",
+            "en": "Form",
+            "desc": "把用户输入写进数据：输入框、数字、下拉、滑块、上传。"
+        },
+        {
+            "key": "choice",
+            "label": "选择",
+            "en": "Choice",
+            "desc": "在有限选项之间做取舍：开关、单选、多选。"
+        },
+        {
+            "key": "feedback",
+            "label": "反馈",
+            "en": "Feedback",
+            "desc": "回应用户操作与状态：加载、进度、弹层、提示。"
+        },
+        {
+            "key": "display",
+            "label": "数据展示",
+            "en": "Display",
+            "desc": "把已有数据摆出来：卡片、列表、表格、折叠面板。"
+        },
+        {
+            "key": "navigation",
+            "label": "导航",
+            "en": "Navigation",
+            "desc": "在页面或步骤之间移动：标签页、分页、步骤条、面包屑。"
+        },
+        {
+            "key": "utility",
+            "label": "工具",
+            "en": "Utility",
+            "desc": "不渲染具体界面的能力层：主题、语言包、过渡。"
+        }
+    ]
+}

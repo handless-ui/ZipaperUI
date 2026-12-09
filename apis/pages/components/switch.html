@@ -1,0 +1,167 @@
+<!--meta {"title": "Switch 开关 · ZipaperUI 文档", "desc": "Switch 开关 的用法、属性、渲染结构与默认主题规则。", "section": "components", "category": "choice", "order": 1, "label": "Switch 开关", "tag": "ui-switch", "model": "boolean", "since": "0.1.0", "summary": "两态切换，z-model 绑定布尔值，根元素上是 on / off 状态类。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">选择</a><span class="sep">/</span><span>Switch 开关</span></div>
+<h1><em>Component</em>Switch 开关</h1>
+<p class="lede">两个互斥状态之间的切换。<code>z-model</code> 绑定布尔值，根元素上的 <code>on</code> / <code>off</code> 类就是当前状态。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">选择</span><span class="chip">boolean</span><span class="chip">z-model</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="switch"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement, ref } from "zipaper"
+import { UiSwitch } from "zipaper-ui"
+import "zipaper-ui/dist/index.css"
+
+export default defineElement({
+    template: [
+        { name: "ui-switch", attr: { "z-model": "open" }, children: [] }
+    ],
+    data() {
+        return { open: ref(false) }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody><tr><td>value</td><td><code>boolean</code></td><td><code>false</code></td><td>当前开关状态；<code>z-model</code> 会绑定到这个属性。</td></tr><tr><td>input</td><td><code>(value: boolean) =&gt; void</code></td><td>—</td><td>用户点击后触发，参数为新状态。</td></tr><tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>开关不渲染插槽内容，留空即可。</td></tr></tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>插槽</h2></div>
+  <div class="paper">
+  <p>开关只渲染一个 <code>div</code>，组件模板里没有 <code>&lt;slot&gt;</code>，所以宿主标签里的子节点不会出现在页面上。要配文字说明，在宿主模板里并排写一个普通标签就行：</p>
+</div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">template</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>{ name: "div", attr: { class: "row" }, children: [
+    { name: "span", attr: {}, children: ["推送通知"] },
+    { name: "ui-switch", attr: { "z-model": "push" }, children: [] }
+]}</pre></div>
+</div>
+</div>
+  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">不要指望往 <code>ui-switch</code> 里塞文字：那部分内容会被直接丢掉，不会渲染到轨道旁边。</p>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">组件在 DOM 上只输出一个带状态 class 的容器，轨道与滑块都是这个容器的伪元素，样式全部作用在这里。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;div class="ui-switch on"&gt;&lt;/div&gt;
+
+&lt;!-- 关闭态 --&gt;
+&lt;div class="ui-switch off"&gt;&lt;/div&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">下面这段就是 <code>dist/index.css</code> 里对应组件的真实规则（由 <code>src/components/Switch/index.scss</code> 编译而来），没有删改。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* dist/index.css —— 开关 */
+.ui-switch {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    width: 40px;
+    height: 24px;
+    display: inline-block;
+    border-radius: 12px;
+    border: 1px solid #dfdfdf;
+}
+
+.ui-switch::before {
+    content: " ";
+    background-color: #007aff;
+    height: 26px;
+    border-radius: 12px;
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    transition-property: width;
+    transition-duration: 300ms;
+}
+
+.ui-switch::after {
+    content: " ";
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
+    position: absolute;
+    top: 0;
+    transition-property: left;
+    transition-duration: 300ms;
+}
+
+.ui-switch.off {
+    background-color: #ffffff;
+}
+
+.ui-switch.off::before {
+    width: 25.6px;
+}
+
+.ui-switch.off::after {
+    left: 0;
+}
+
+.ui-switch.on::before {
+    width: 41.6px;
+}
+
+.ui-switch.on::after {
+    left: 16px;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>状态在 class 上</b>：开、关分别对应根元素的 <code>on</code> / <code>off</code>，样式靠这两个类切分支，覆盖主题时对准它们改。</li>
+  <li><b>蓝底是「撑宽」出来的</b>：<code>::before</code> 是一块 26px 高、左上各溢出 1px 的蓝色圆角条，靠 <code>width</code> 从 25.6px 过渡到 41.6px 盖住轨道 —— 不是直接改 <code>background-color</code>。想换主色，改 <code>::before</code> 的 <code>background-color</code>；想换关态底色，改 <code>.off</code> 的 <code>background-color</code>。</li>
+  <li><b>滑块位移是算出来的常量</b>：<code>.on::after { left: 16px }</code> 等于「宽 40 − 滑块 24」，改尺寸时这两个数字要一起算。</li>
+  <li><b>没有 <code>disabled</code></b>：当前版本不提供禁用态属性，需要禁用时自己在宿主层拦掉点击，或覆盖样式降透明度。</li>
+  <li><b>不是原生 input</b>：渲染的是一个 <code>div</code>，不提供键盘操作与 <code>role="switch"</code>；需要无障碍支持时请在业务层补。</li>
+</ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 08</span><h2>无障碍</h2></div>
+  <div class="paper">
+  <p>组件渲染的是普通 <code>div</code>，没有内置 <code>role</code>、<code>aria-checked</code> 与键盘操作。面向读屏与键盘用户时，建议在封装层补齐：</p>
+  <ul class="plain">
+    <li>给容器补 <code>role="switch"</code>，并让它可聚焦（<code>tabindex="0"</code>）。</li>
+    <li>补 <code>aria-checked</code>，与 <code>z-model</code> 的值同步，并在 <code>Space</code> / <code>Enter</code> 上触发点击。</li>
+    <li>或直接使用原生 <code>input type="checkbox"</code> + 同款主题类，把交互交给浏览器。</li>
+  </ul>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/index.html"><span class="dir">← 上一篇</span><span class="name">组件总览</span></a>
+<a class="next" href="{{base}}components/radio.html"><span class="dir">下一篇 →</span><span class="name">Radio 单选</span></a>
+  </nav>

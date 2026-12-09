@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件总览 · ZipaperUI 文档</title>
+<meta name="description" content="ZipaperUI 全部组件，按分类整理，附标签与 z-model 绑定值。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=9846f547">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/index.html" class="on">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.1.2</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class="on"><span class="n">00</span>组件总览</a>
+    <div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>组件</span><span class="sep">/</span><span>组件总览</span></div>
+<h1><em>Components</em>组件总览</h1>
+<p class="lede">组件不平铺成一长串，按分类归纳：<code>选择</code>、<code>表单录入</code>、<code>反馈</code>、<code>数据展示</code>…… 每一类下面列出当前已有的组件、标签名和 <code>z-model</code> 绑定值。现在落地的是「选择」这一类。</p>
+<div class="chips"><span class="chip">v0.1.2</span><span class="chip">3 个组件</span><span class="chip">分类索引</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 00</span><h2>分类规则</h2></div>
+  <div class="paper">
+    <p>分类写在每个组件页的 front-matter 里（<code>category</code>、<code>order</code>、<code>tag</code>、<code>model</code>），左边的导航和这一页都是生成时自动汇总出来的。</p>
+    <p>分类顺序固定在 <code>apis/site.json</code> 的 <code>categories</code>：基础、布局、表单录入、选择、反馈、数据展示、导航、工具。没有组件的分类不会出现在下面，等组件补齐后自动出现。</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>选择 · Choice</h2></div>
+  <p style="margin:-4px 0 14px;color:var(--ink-3);font-size:13px">在有限选项之间做取舍：开关、单选、多选。</p>
+  <table class="tbl">
+  <thead><tr><th>组件</th><th>标签</th><th>绑定值</th><th>说明</th></tr></thead>
+  <tbody><tr><td><a href="../components/switch.html"><b>Switch 开关</b></a></td><td><code>ui-switch</code></td><td><code>boolean</code></td><td>两态切换，z-model 绑定布尔值，根元素上是 on / off 状态类。</td></tr><tr><td><a href="../components/radio.html"><b>Radio 单选</b></a></td><td><code>ui-radio-group / ui-radio</code></td><td><code>string</code></td><td>互斥选择：Group 持值，Item 声明 value，选中态是 checked 类。</td></tr><tr><td><a href="../components/check.html"><b>Check 多选</b></a></td><td><code>ui-check-group / ui-check</code></td><td><code>string[]</code></td><td>多选：Group 持有数组，Item 点击加入或移出。</td></tr></tbody>
+  </table>
+</section>
+
+
+<nav class="pager">
+<a href="../guide/changelog.html"><span class="dir">← 上一篇</span><span class="name">更新日志</span></a>
+<a class="next" href="../components/switch.html"><span class="dir">下一篇 →</span><span class="name">Switch 开关</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/switch.html">Switch 开关</a>
+        <a href="../components/radio.html">Radio 单选</a>
+        <a href="../components/check.html">Check 多选</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=9846f547"></script>
+<script src="../assets/js/docs.js?v=9846f547"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!--meta {"title": "样式与定制 · ZipaperUI 文档", "desc": "ZipaperUI 默认主题的选择器、换主色、改尺寸与深色模式做法。", "section": "guide", "demos": false}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>样式与定制</span></div>
+<h1><em>Guide 02</em>样式与定制</h1>
+<p class="lede">默认主题只有一份 CSS，三个组件各成一段。它写了什么、怎么改、改的时候要注意哪些像素关系，这一页讲清楚。</p>
+<div class="chips"><span class="chip">三段 CSS</span><span class="chip">选择器驱动</span><span class="chip">无 CSS 变量</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>index.css 里到底写了什么</h2></div>
+  <div class="paper">
+  <p>每个组件各占一段，全部靠 class 选择器与伪元素实现，<b>没有开放任何 CSS 自定义属性</b>。想改就覆盖同名选择器，或者干脆不引默认主题、自己写一份。</p>
+  <table class="tbl">
+  <thead><tr><th>选择器</th><th>作用</th></tr></thead>
+  <tbody><tr><td><code>.ui-switch</code></td><td>40 × 24 的轨道，1px <code>#dfdfdf</code> 边框，圆角 12，<code>inline-block</code>。</td></tr><tr><td><code>.ui-switch::before</code></td><td>蓝色底条，26px 高、左上各溢出 1px，靠 <code>width</code> 过渡做「填充」效果。</td></tr><tr><td><code>.ui-switch::after</code></td><td>24px 白色圆形滑块，带 1px 阴影，靠 <code>left</code> 过渡移动。</td></tr><tr><td><code>.ui-switch.on</code> / <code>.ui-switch.off</code></td><td>开态底条 41.6px、滑块 <code>left: 16px</code>；关态底色 <code>#fff</code>、底条 25.6px、滑块归位 0。</td></tr><tr><td><code>.ui-radio-group .ui-radio</code> / <code>.ui-check-group .ui-check</code></td><td><code>inline-flex</code> 垂直居中，<code>cursor: pointer</code>，禁掉文字选中。</td></tr><tr><td><code>.ui-radio-icon</code></td><td>16 × 16 圆形描边盒（<code>content-box</code>，2px 边框画在外侧），左右各留 10px / 3px。</td></tr><tr><td><code>.ui-radio.checked .ui-radio-icon::after</code></td><td>10 × 10 实心点，<code>inset: 0</code> + <code>margin: auto</code> 在描边盒内居中。</td></tr><tr><td><code>.ui-check-icon</code></td><td>16 × 16 圆角方块（<code>content-box</code>），5px 圆角，2px 蓝边。</td></tr><tr><td><code>.ui-check.checked .ui-check-icon::after</code></td><td>4 × 8 的盒子，两条 2px <code>border</code> 旋转 45&deg; 成勾，同样 <code>inset</code> + <code>margin: auto</code> 居中。</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>换主色</h2></div>
+  <div class="paper">
+  <p>默认主色是 <code>#007aff</code>，它出现在：开关的蓝色底条、单选的描边与实心点、多选的描边与勾。换色时把这五处一起改；开关的关态底色与边框（<code>#fff</code> / <code>#dfdfdf</code>）保持不动。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">brand.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* 开关：蓝条换色，滑块与边框不动 */
+.ui-switch::before {
+    background-color: #16a34a;
+}
+
+/* 单选：描边 + 选中点 */
+.ui-radio-group .ui-radio &gt; .ui-radio-icon {
+    border-color: #16a34a;
+}
+.ui-radio-group .ui-radio.checked &gt; .ui-radio-icon::after {
+    background-color: #16a34a;
+}
+
+/* 多选：描边 + 勾（勾是两条 border，改这两条边的颜色） */
+.ui-check-group .ui-check &gt; .ui-check-icon {
+    border-color: #16a34a;
+}
+.ui-check-group .ui-check.checked &gt; .ui-check-icon::after {
+    border-right-color: #16a34a;
+    border-bottom-color: #16a34a;
+}</pre></div>
+</div>
+  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">单选点用的是 <code>background-color</code>（实心盒子），多选勾用的是 <code>border-color</code>（两条边），两者别混。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>改尺寸</h2></div>
+  <div class="paper">
+  <p>开关的滑块位移是算出来的常量：<code>.on::after { left: 16px }</code> 等于「宽 40 − 滑块 24」。改尺寸时这几个数字要一起算，另外别忘 <code>::before</code> 的宽度也是手算的（41.6 / 25.6，含 1px 溢出）。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">switch.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* 48 × 28 的开关：位移 = 48 - 28 = 20 */
+.ui-switch {
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+}
+.ui-switch::before {
+    height: 30px;          /* 28 + 上下各 1px 溢出 */
+    border-radius: 14px;
+}
+.ui-switch.off::before { width: 29.6px; }
+.ui-switch.on::before  { width: 49.6px; }
+.ui-switch::after {
+    width: 28px;
+    height: 28px;
+}
+.ui-switch.on::after { left: 20px; }</pre></div>
+</div>
+  <p style="margin-top:12px">单选与多选的图标是 16px 描边盒（边框画在 16px 之外），改大小时记得同步 <code>margin-left</code>，否则文字会贴着图标。选中点与勾都是用 <code>inset: 0</code> + <code>margin: auto</code> 居中的，改图标尺寸后不用重算偏移。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>深色模式</h2></div>
+  <div class="paper">
+  <p>主题里没有深色变量，深色需要用宿主的选择器覆盖。关态底色、图标描边、文字颜色是三个要点。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dark.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>@media (prefers-color-scheme: dark) {
+    .ui-switch {
+        border-color: #3a3a3c;
+    }
+    .ui-switch.off {
+        background-color: #3a3a3c;
+    }
+    .ui-switch::after {
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+    }
+    .ui-radio-group .ui-radio &gt; .ui-radio-icon,
+    .ui-check-group .ui-check &gt; .ui-check-icon {
+        border-color: #0a84ff;
+    }
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>三个容易踩的坑</h2></div>
+  <div class="callout">
+  <b>1. 主题里写死了像素，不是变量。</b>
+  开关的 40 × 24、滑块 24、位移 16、底条 41.6 / 25.6，单选 / 多选图标 16 加 2px 边框，都是固定值。改尺寸要成套改，否则滑块越界、勾不居中。
+</div>
+<div class="callout" style="margin-top:12px">
+  <b>2. 全局 <code>box-sizing</code> 已经不再是问题。</b>
+  单选点与多选图标都显式声明了 <code>box-sizing: content-box</code>，宿主即使写了 <code>* { box-sizing: border-box }</code>，16px 也不会被 2px 边框吃掉，选中点与勾不会偏移。
+  旧版本没有这句声明，在 border-box 环境下会出现选中点贴边、勾溢出的情况 —— 现在不用再给宿主打补丁。
+</div>
+<div class="callout" style="margin-top:12px">
+  <b>3. 关态开关的蓝条会露出一点边。</b>
+  关态是靠 <code>.off::before</code> 把蓝条收窄到 25.6px、再由 24px 的白色滑块压上去实现的，滑块右侧理论上还能看到约 1.6px 的蓝色。默认尺寸下几乎看不出来，放大开关或改滑块尺寸后会变明显 —— 这时直接把 <code>.ui-switch.off::before</code> 的 <code>background-color</code> 改成关态底色即可。
+</div>
+<div class="paper" style="margin-top:16px">
+  <p>文档站自身没有做全局 <code>box-sizing</code> 重置，只在文档自己的盒子上局部启用，与真实宿主环境保持隔离。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/installation.html"><span class="dir">← 上一篇</span><span class="name">安装与引入</span></a>
+<a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一篇 →</span><span class="name">更新日志</span></a>
+  </nav>

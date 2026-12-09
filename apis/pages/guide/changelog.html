@@ -1,0 +1,46 @@
+<!--meta {"title": "更新日志 · ZipaperUI 文档", "desc": "zipaper-ui 已发布版本的变更记录。", "section": "guide", "demos": false}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>更新日志</span></div>
+<h1><em>Guide 03</em>更新日志</h1>
+<p class="lede">已发布的版本记录，按时间倒序。组件新增、行为调整与文档变动都记在这里；组件库自身的行为变更以 <code>CHANGELOG</code> 为准。</p>
+
+<div class="release">
+  <div><span class="ver">未发布</span><span class="rel-status draft">进行中</span></div>
+  <div>
+    <ul>
+      <li><b>修复多选的勾溢出方框</b>：原来用字符 <code>"✔"</code> 加 <code>top: -9px</code> 硬顶，字形会跑出 16px 方框、把方块挤成气泡状。现在改为 4 × 8 的盒子画两条 2px <code>border</code> 再 <code>rotate(45deg)</code>，并用 <code>inset: 0</code> + <code>margin: auto</code> 居中。</li>
+      <li><b>修复单选实心点偏左上</b>：原来固定 <code>left: 3px; top: 3px</code>，在 16px 描边盒里点会贴边、与描边粘连；现在同样用 <code>inset</code> + <code>margin: auto</code> 居中。</li>
+      <li><b>图标补 <code>box-sizing: content-box</code></b>：宿主全局 <code>* { box-sizing: border-box }</code> 时，16px 不会再被 2px 边框吃掉，选中点与勾不会偏移。</li>
+      <li><b>条目补 <code>cursor: pointer</code> 与 <code>user-select: none</code></b>：单选、多选可点区域有正确的手型指针，连点文案也不会选中文字。</li>
+      <li><b>文档站重建</b>：<code>docs/</code> 从三份 Markdown 换成静态文档站 —— 概览、安装与引入、样式与定制、更新日志，加一张组件总览和三个组件页。</li>
+      <li><b>生成方式</b>：正文写在 <code>apis/pages/</code>，用 <code>npm run docs</code> 生成到 <code>docs/</code>；侧栏分组、总览页与首页组件表都由组件页 front-matter 自动汇总，加组件只要加一个页面文件。</li>
+      <li><b>页面结构统一</b>：组件页分交互预览、基础用法、属性表、渲染结构、默认主题、注意事项、无障碍七段，代码块与默认主题 CSS 直接取自源码，不手抄。</li>
+      <li><b>补上本地预览</b>：<code>npm run docs:dev</code> 起本地服务器并监听 <code>apis/</code>，改完自动重建；<code>--check</code> 可单独跑死链与孤立页检查。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="release">
+  <div><span class="ver">v0.1.1</span><span class="rel-status released">已发布</span></div>
+  <div>
+    <ul>
+      <li>修复打包配置问题：产物的模块声明与实际文件不一致，导致按 <code>unpkg</code> / <code>jsdelivr</code> 字段直接引用时拿不到正确入口。</li>
+      <li>三个组件的对外 API 未变，升级不需要改模板。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="release">
+  <div><span class="ver">v0.1.0</span><span class="rel-status released">已发布</span></div>
+  <div>
+    <ul>
+      <li>初始版本，发布三个组件：<b>UiSwitch</b>、<b>UiRadioGroup / UiRadio</b>、<b>UiCheckGroup / UiCheck</b>。</li>
+      <li>提供一份默认主题 <code>dist/index.css</code>，覆盖全部组件。</li>
+      <li>基于 <code>defineElement</code> 定义，交互与 Zipaper 指令 <code>z-model</code> 双向绑定。</li>
+    </ul>
+  </div>
+</div>
+
+<nav class="pager">
+<a href="{{base}}guide/styling.html"><span class="dir">← 上一篇</span><span class="name">样式与定制</span></a>
+<a class="next" href="{{base}}components/index.html"><span class="dir">下一篇 →</span><span class="name">组件总览</span></a>
+  </nav>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装与引入 · ZipaperUI 文档</title>
+<meta name="description" content="ZipaperUI 的安装、依赖要求、index.css 引入方式与 CDN 用法。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=9846f547">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="on">指南</a>
+      <a href="../components/index.html" class="">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.1.2</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class="on"><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
+    <div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与引入</span></div>
+<h1><em>Guide 01</em>安装与引入</h1>
+<p class="lede">三步就能用起来：确认 Zipaper、装包、引样式。真正需要留意的只有一件事 —— <b>index.css 是必需项</b>。</p>
+<div class="chips"><span class="chip">zipaper ^0.2.0</span><span class="chip red">index.css 必需</span><span class="chip">ESM / IIFE</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>环境要求</h2></div>
+  <div class="paper">
+  <p>ZipaperUI 是 Zipaper 的组件库，所有组件都用 <code>defineElement</code> 定义，交互依赖 Zipaper 的指令系统（<code>z-model</code>、<code>z-bind</code>、<code>z-on</code>）。所以宿主项目必须先有 Zipaper。</p>
+  <table class="tbl">
+  <thead><tr><th>依赖</th><th>版本</th><th>说明</th></tr></thead>
+  <tbody><tr><td><code>zipaper</code></td><td><code>^0.2.0</code></td><td>peerDependency，由宿主项目安装；iife 构建里以全局变量 <code>Zipaper</code> 引用。</td></tr><tr><td>Node.js</td><td>&gt;= 18</td><td>只是构建与本地开发需要（Vite 5 的要求），运行时不依赖 Node。</td></tr><tr><td>打包工具</td><td>任意</td><td>Vite / Rollup / Webpack 均可，组件库自身不绑定构建工具。</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>安装</h2></div>
+  <div class="paper">
+  <div class="code">
+  <div class="code-head"><span class="file">terminal</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>npm install --save zipaper zipaper-ui
+# 或
+pnpm add zipaper zipaper-ui</pre></div>
+</div>
+  <p>只装 <code>zipaper-ui</code> 而不装 <code>zipaper</code>，运行时会在 <code>defineElement</code> 处报错 —— 它不会作为依赖被打进包里。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>引入默认主题</h2></div>
+  <div class="callout">
+  <b>index.css 是必需项，不是可选项。</b>
+  组件在 DOM 上只输出 <code>ui-switch on</code>、<code>ui-radio checked</code> 这类状态 class，本身不带任何样式。不引入 CSS，控件只剩没有轨道、没有圆点的空标签。
+</div>
+<div class="paper" style="margin-top:16px">
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>// ESM
+import "zipaper-ui/dist/index.css"</pre></div>
+</div>
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;!-- 直接引用 IIFE 时也要单独引样式 --&gt;
+&lt;link rel="stylesheet" href="https://unpkg.com/zipaper-ui/dist/index.css"&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>注册组件</h2></div>
+  <div class="paper">
+  <p>五个导出、三组组件，按需注册即可。注册名就是模板里使用的标签名，写错名字不会报错，只是标签不会被当成组件渲染。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { createApp } from "zipaper"
+import { UiSwitch, UiRadioGroup, UiRadio, UiCheckGroup, UiCheck } from "zipaper-ui"
+
+createApp(App)
+    .component("ui-switch", UiSwitch)
+    .component("ui-radio-group", UiRadioGroup)
+    .component("ui-radio", UiRadio)
+    .component("ui-check-group", UiCheckGroup)
+    .component("ui-check", UiCheck)
+    .mount(document.getElementById("root"))</pre></div>
+</div>
+  <p><b>事件回调拿到的是原生 <code>Event</code></b>：写 <code>z-on:input="handle"</code> 时，<code>handle(event)</code> 里组件抛出的值在 <code>event.data</code> 上，<code>event.target</code> 是宿主标签。双向绑定不用管这一步 —— <code>z-model</code> 内部已经处理。</p>
+  <p>也可以按路径单独引入，减少打包体积：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { UiSwitch } from "zipaper-ui/src/components/Switch/index"</pre></div>
+</div>
+  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">按路径引入时同样只拿到组件本身，样式仍要引一次 <code>dist/index.css</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>不打包，直接上 IIFE</h2></div>
+  <div class="paper">
+  <p>不想接构建工具时，按顺序引三个文件：Zipaper、组件库、样式。注意 Zipaper 锁 <code>0.2.0</code>，因为组件库的 peer 范围就是 <code>^0.2.0</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;link rel="stylesheet" href="https://unpkg.com/zipaper-ui/dist/index.css"&gt;
+
+&lt;script src="https://unpkg.com/zipaper@0.2.0/dist/Zipaper.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/zipaper-ui/dist/zipaper-ui.iife.js"&gt;&lt;/script&gt;
+
+&lt;script&gt;
+    // 全局名：Zipaper、ZipaperUI
+    const { UiSwitch } = ZipaperUI;
+&lt;/script&gt;</pre></div>
+</div>
+  <p style="margin-top:12px">CDN 地址不写版本号时取 npm 上最新正式版；<code>zipaper</code> 是特例，必须锁 <code>0.2.0</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>目录结构建议</h2></div>
+  <div class="paper">
+  <div class="code">
+  <div class="code-head"><span class="file">tree</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>project/
+├─ components/         # 自定义组件（与页面同构）
+├─ pages/              # 页面
+├─ main.js             # 入口：createApp
+└─ index.html</pre></div>
+</div>
+  <p>Zipaper 推荐的目录结构见框架文档；组件库本身对目录没有要求，只要在入口里完成注册与样式引入。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>用这套组件必须知道的框架约束</h2></div>
+  <div class="paper">
+  <p>下面这些是库自身踩过的坑，写业务时同样适用。记住它们能省掉很多「为什么没反应」。</p>
+  <ul class="plain">
+  <li><b>props 名必须全小写</b>：取值靠 <code>propName in attr</code>，而 HTML 属性会转小写，所以传 <code>showZero</code> 永远拿不到。</li>
+  <li><b>布尔属性写 <code>"false"</code> 仍是真值</b>：字符串非空即真。需要传假值时用 <code>z-bind</code> 绑响应式变量，或干脆不写。</li>
+  <li><b><code>z-bind:style</code> 会整条覆盖 <code>style</code></b>：同一元素上再写 <code>z-show</code>，它写入的 <code>display:none</code> 会被冲掉。</li>
+  <li><b><code>watcher</code> 同一个 key 只能挂一个</b>：内部是 <code>defineProperty</code>，后挂的会顶掉先挂的。</li>
+  <li><b>自定义事件拿 <code>event.data</code></b>：回调收到的是原生 <code>Event</code>，组件数据挂在 <code>event.data</code> 上。</li>
+  <li><b>没有 <code>z-if</code> / <code>z-for</code></b>：显隐用 <code>z-show</code>；列表要预先生成节点。</li>
+  <li><b>子组件必须从 <code>&lt;slot&gt;</code> 出来</b>：组件模板里不写 slot，宿主标签里的内容不会渲染 —— 单选 / 多选的选项就是挂在 slot 上的。</li>
+  <li><b>父实例是遍历找出来的</b>：单选、多选都是通过 <code>setTimeout</code> 从 DOM 向上找父组件实例，所以首帧之后才完成绑定，且必须真的嵌在 Group 标签里。</li>
+  </ul>
+  </div>
+</section>
+
+<nav class="pager">
+<a href="../index.html"><span class="dir">← 上一篇</span><span class="name">概览</span></a>
+<a class="next" href="../guide/styling.html"><span class="dir">下一篇 →</span><span class="name">样式与定制</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/switch.html">Switch 开关</a>
+        <a href="../components/radio.html">Radio 单选</a>
+        <a href="../components/check.html">Check 多选</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=9846f547"></script>
+<script src="../assets/js/docs.js?v=9846f547"></script>
+
+
+</body>
+</html>
