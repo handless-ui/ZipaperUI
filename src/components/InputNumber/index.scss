@@ -1,0 +1,69 @@
+.ui-input-number {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 34px;
+    border: 1px solid #d1d1d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.ui-input-number:focus-within {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-input-number-btn {
+    flex: none;
+    width: 30px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background-color: #f2f2f7;
+    font-size: 15px;
+    line-height: 1;
+    color: #1c1c1e;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.ui-input-number-btn:hover {
+    background-color: #e5e5ea;
+}
+
+.ui-input-number-btn:active {
+    background-color: #d1d1d6;
+}
+
+.ui-input-number-inner {
+    box-sizing: border-box;
+    width: 60px;
+    height: 100%;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 32px;
+    color: #1c1c1e;
+    text-align: center;
+    outline: none;
+}
+
+.ui-input-number.is-disabled {
+    background-color: #f2f2f7;
+    border-color: #e5e5ea;
+}
+
+.ui-input-number.is-disabled .ui-input-number-btn {
+    color: #b0b0b5;
+    cursor: not-allowed;
+    background-color: #f2f2f7;
+}
+
+.ui-input-number.is-disabled .ui-input-number-inner {
+    color: #8e8e93;
+    cursor: not-allowed;
+}

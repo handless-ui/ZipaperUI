@@ -1,0 +1,127 @@
+<!--meta {"title": "Breadcrumb 面包屑 · ZipaperUI 文档", "desc": "Breadcrumb 面包屑的分隔符定制、可点与当前页两种条目状态。", "section": "components", "category": "navigation", "order": 1, "label": "Breadcrumb 面包屑", "tag": "ui-breadcrumb", "model": "—", "summary": "路径导航：容器管分隔符，ui-breadcrumb-item 表示一层；有 href 可点，没有 href 是当前页。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">导航</a><span class="sep">/</span><span>Breadcrumb 面包屑</span></div>
+<h1><em>Component</em>Breadcrumb 面包屑</h1>
+<p class="lede">导航批里最轻的一个：容器只负责分隔符，具体路径由 <code>ui-breadcrumb-item</code> 一层层拼。分隔符通过 CSS 变量 <code>--ui-breadcrumb-sep</code> 下发，条目的 <code>::after</code> 去读，所以改一次全局生效。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">导航</span><span class="chip">ui-breadcrumb</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="breadcrumb"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-breadcrumb&gt;
+    &lt;ui-breadcrumb-item href="/"><span>首页&lt;/span&gt;&lt;/ui-breadcrumb-item&gt;
+    &lt;ui-breadcrumb-item href="#components"&gt;组件&lt;/ui-breadcrumb-item&gt;
+    &lt;ui-breadcrumb-item&gt;Breadcrumb 面包屑&lt;/ui-breadcrumb-item&gt;
+&lt;/ui-breadcrumb&gt;
+
+&lt;!-- 换分隔符：容器上一个属性 --&gt;
+&lt;ui-breadcrumb separator="›"&gt;…&lt;/ui-breadcrumb&gt;
+&lt;ui-breadcrumb separator="|"&gt;…&lt;/ui-breadcrumb&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">最后一项不画分隔符（CSS <code>:last-child::after</code> 清空），所以当前页通常不给 <code>href</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-breadcrumb</b></td></tr>
+  <tr><td>separator</td><td><code>string</code></td><td><code>"/"</code></td><td>层级之间的分隔符，支持任意字符（<code>›</code>、<code>|</code>、<code>&gt;</code>）。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>放 <code>ui-breadcrumb-item</code>。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-breadcrumb-item</b></td></tr>
+  <tr><td>href</td><td><code>string</code></td><td><code>""</code></td><td>有值时可点（<code>is-link</code>，悬停转主色）；为空时是 <code>is-plain</code>，指针事件关闭。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>这一层的文字，可以是纯文本也可以是 <code>&lt;span&gt;</code> / <code>&lt;b&gt;</code>。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-breadcrumb separator="›"&gt;
+    &lt;div class="ui-breadcrumb" style='--ui-breadcrumb-sep:"›"'&gt;
+        &lt;ui-breadcrumb-item href="/"&gt;
+            &lt;a class="ui-breadcrumb-item is-link" href="/"&gt;首页&lt;/a&gt;
+        &lt;/ui-breadcrumb-item&gt;
+        &lt;ui-breadcrumb-item&gt;
+            &lt;a class="ui-breadcrumb-item is-plain" href=""&gt;当前页&lt;/a&gt;
+        &lt;/ui-breadcrumb-item&gt;
+    &lt;/div&gt;
+&lt;/ui-breadcrumb&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #8e8e93;
+}
+
+.ui-breadcrumb-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-right: 14px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ui-breadcrumb-item.is-link {
+    color: #1c1c1e;
+}
+
+.ui-breadcrumb-item.is-plain {
+    pointer-events: none;
+    color: #1c1c1e;
+    font-weight: 500;
+}
+
+.ui-breadcrumb-item::after {
+    content: var(--ui-breadcrumb-sep, "/");
+    position: absolute;
+    right: 4px;
+    color: #c7c7cc;
+}
+
+.ui-breadcrumb-item:last-child::after {
+    content: "";
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>条目渲染成 <code>&lt;a&gt;</code></b>：没有 <code>href</code> 时 href 会被绑成空串，所以在 <code>is-plain</code> 上用 <code>pointer-events: none</code> 关掉点击，避免误跳当前页。</li>
+  <li><b>分隔符走 CSS 变量</b>：<code>ui-breadcrumb</code> 用内联 <code>style</code> 写 <code>--ui-breadcrumb-sep</code>，条目 <code>::after</code> 读它；写在 <code>separator</code> 属性上就会自动同步。</li>
+  <li><b>长标题会省略</b>：条目设了 <code>max-width: 100%</code> 与 <code>nowrap</code>，槽里的文字建议包一层 <code>span</code> 让 <code>text-overflow</code> 生效。</li>
+  <li><b>没有内置路由</b>：<code>href</code> 原样落到 <code>&lt;a&gt;</code> 上，需要 History 模式就自己拦 <code>click</code> 调 <code>preventDefault</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/timeline.html"><span class="dir">← 上一篇</span><span class="name">Timeline 时间线</span></a>
+<a class="next" href="{{base}}components/pagination.html"><span class="dir">下一篇 →</span><span class="name">Pagination 分页</span></a>
+  </nav>

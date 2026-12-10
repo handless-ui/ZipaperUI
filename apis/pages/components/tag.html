@@ -1,0 +1,107 @@
+<!--meta {"title": "Tag 标签 · ZipaperUI 文档", "desc": "Tag 标签 的语义色、可关闭用法与 close 事件。", "section": "components", "category": "general", "order": 3, "label": "Tag 标签", "tag": "ui-tag", "model": "—", "summary": "五种语义色的胶囊标签，可关闭时右侧带 × 并抛出 close 事件。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">基础</a><span class="sep">/</span><span>Tag 标签</span></div>
+<h1><em>Component</em>Tag 标签</h1>
+<p class="lede">一枚胶囊，用颜色表达状态。<code>closable</code> 打开后右侧出现关闭按钮， 了抛 <code>close</code> 事件，但组件自己不会消失 —— 删不删由业务决定。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">基础</span><span class="chip">ui-tag</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="tag"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement } from "zipaper"
+import { UiTag } from "zipaper-ui"
+
+export default defineElement({
+    template: [{
+        name: "ui-tag",
+        attr: { color: "success", closable: true, "z-on:close": "removeTag" },
+        children: ["已归档"]
+    }],
+    methods: {
+        removeTag() {
+            // 自己要负责从数据里删掉对应项
+        }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>color</td><td><code>string</code></td><td><code>default</code></td><td><code>default</code> / <code>primary</code> / <code>success</code> / <code>warning</code> / <code>danger</code>。</td></tr>
+  <tr><td>closable</td><td><code>boolean</code></td><td><code>false</code></td><td>右侧显示 × 关闭按钮。</td></tr>
+  <tr><td>close</td><td><code>() =&gt; void</code></td><td>—</td><td>  × 时触发，参数是原始 击事件。组件不会自动卸载。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>标签文字。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tag&gt;
+    &lt;span class="ui-tag ui-tag-success is-closable"&gt;
+        已归档
+        &lt;i class="ui-tag-close"&gt;×&lt;/i&gt;
+    &lt;/span&gt;
+&lt;/ui-tag&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">五种颜色各自一组背景 / 描边 / 文字色，换主题时按语义覆盖即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.ui-tag.ui-tag-success {
+    background-color: #eaf9ef;
+    border-color: #c3ecd2;
+    color: #1a9e4b;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>关闭不等于删除</b>：<code>close</code> 只是通知，宿主需要自己把数据里的那一项去掉。</li>
+  <li><b>不渲染 <code>button</code></b>：关闭按钮是个 <code>i</code> 元素，读屏用户拿不到焦 ；对无障碍要求高的场景，请在宿主侧换成真实按钮。</li>
+  <li><b>高度固定 22px</b>：和按钮、输入框并排时不会跳行；要塞更长的文字请自定义 <code>line-height</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/icon.html"><span class="dir">← 上一篇</span><span class="name">Icon 图标</span></a>
+<a class="next" href="{{base}}components/badge.html"><span class="dir">下一篇 →</span><span class="name">Badge 徽标</span></a>
+  </nav>

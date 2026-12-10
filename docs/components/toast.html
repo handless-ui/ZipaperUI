@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast 轻提示 · ZipaperUI 文档</title>
+<meta name="description" content="Toast 轻提示的调用方式、状态样式、停留时长与堆叠上限。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=99b91604">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/index.html" class="on">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.2.0</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
+    <div class="group">基础 · General</div><a href="../components/button.html" class=""><span class="n">01</span>Button 按钮</a><a href="../components/icon.html" class=""><span class="n">02</span>Icon 图标</a><a href="../components/tag.html" class=""><span class="n">03</span>Tag 标签</a><a href="../components/badge.html" class=""><span class="n">04</span>Badge 徽标</a><div class="group">布局 · Layout</div><a href="../components/space.html" class=""><span class="n">01</span>Space 间距</a><a href="../components/divider.html" class=""><span class="n">02</span>Divider 分割线</a><div class="group">表单录入 · Form</div><a href="../components/input.html" class=""><span class="n">01</span>Input 输入框</a><a href="../components/textarea.html" class=""><span class="n">02</span>Textarea 多行输入</a><a href="../components/input-number.html" class=""><span class="n">03</span>InputNumber 数字输入</a><a href="../components/slider.html" class=""><span class="n">04</span>Slider 滑块</a><a href="../components/rate.html" class=""><span class="n">05</span>Rate 评分</a><a href="../components/form.html" class=""><span class="n">06</span>Form 表单</a><a href="../components/search.html" class=""><span class="n">07</span>Search 搜索框</a><a href="../components/upload.html" class=""><span class="n">08</span>Upload 上传</a><a href="../components/select.html" class=""><span class="n">09</span>Select 选择器</a><div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a><a href="../components/segmented.html" class=""><span class="n">04</span>Segmented 分段控制器</a><div class="group">反馈 · Feedback</div><a href="../components/toast.html" class="on"><span class="n">01</span>Toast 轻提示</a><a href="../components/modal.html" class=""><span class="n">02</span>Modal 弹窗</a><a href="../components/drawer.html" class=""><span class="n">03</span>Drawer 抽屉</a><a href="../components/loading.html" class=""><span class="n">04</span>Loading 加载</a><a href="../components/progress.html" class=""><span class="n">05</span>Progress 进度条</a><a href="../components/skeleton.html" class=""><span class="n">06</span>Skeleton 骨架屏</a><a href="../components/empty.html" class=""><span class="n">07</span>Empty 空状态</a><a href="../components/tooltip.html" class=""><span class="n">08</span>Tooltip 文字提示</a><div class="group">数据展示 · Display</div><a href="../components/card.html" class=""><span class="n">01</span>Card 卡片</a><a href="../components/avatar.html" class=""><span class="n">02</span>Avatar 头像</a><a href="../components/statistic.html" class=""><span class="n">03</span>Statistic 数值</a><a href="../components/list.html" class=""><span class="n">04</span>List 列表</a><a href="../components/collapse.html" class=""><span class="n">05</span>Collapse 折叠面板</a><a href="../components/table.html" class=""><span class="n">06</span>Table 表格</a><a href="../components/timeline.html" class=""><span class="n">07</span>Timeline 时间线</a><div class="group">导航 · Navigation</div><a href="../components/breadcrumb.html" class=""><span class="n">01</span>Breadcrumb 面包屑</a><a href="../components/pagination.html" class=""><span class="n">02</span>Pagination 分页</a><a href="../components/steps.html" class=""><span class="n">03</span>Steps 步骤条</a><a href="../components/tabs.html" class=""><span class="n">04</span>Tabs 标签页</a><a href="../components/dropdown.html" class=""><span class="n">05</span>Dropdown 下拉菜单</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="../components/index.html">组件</a><span class="sep">/</span><a href="../components/index.html">反馈</a><span class="sep">/</span><span>Toast 轻提示</span></div>
+<h1><em>Component</em>Toast 轻提示</h1>
+<p class="lede">组件库里唯一一个不是组件的"组件"：没有插槽、没有绑定值、不该占文档流，所以它是 <code>toast()</code> 函数，不是 <code>&lt;ui-toast&gt;</code>。</p>
+<div class="chips"><span class="chip">v0.2.0 起</span><span class="chip">反馈</span><span class="chip">toast()</span><span class="chip">命令式</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="toast"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>调用方式</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.ts</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { toast } from "zipaper-ui"
+
+toast("已保存")
+toast("删除成功", { type: "success" })
+toast("网络不稳定，请稍后重试", { type: "error", title: "请求失败", duration: 4000 })
+
+// 手动收掉（比如上传完成后想提前关掉"上传中"）
+let handle = toast("正在上传…", { duration: 0 })
+handle.close()</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">返回值是 <code>{ el, close }</code>：<code>el</code> 是节点本身，<code>close</code> 走退场动画再删节点。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>参数</h2></div>
+  <table class="tbl">
+  <thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>message</td><td><code>string</code></td><td>—</td><td>必填，提示正文。</td></tr>
+  <tr><td>duration</td><td><code>number</code></td><td><code>2400</code></td><td>停留毫秒数，<code>0</code> 表示不自动关，需要自己 <code>close()</code>。</td></tr>
+  <tr><td>type</td><td><code>string</code></td><td><code>"info"</code></td><td><code>info</code> / <code>success</code> / <code>warning</code> / <code>error</code>，表现在左侧 3px 色条上。</td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>可选小标题，字号 14px 加粗。</td></tr>
+  <tr><td>className</td><td><code>string</code></td><td><code>""</code></td><td>追加自定义 class，方便局部改样式。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;body&gt;
+    &lt;div class="ui-toast ui-toast-success" role="status"&gt;
+        &lt;div class="ui-toast-title"&gt;提示&lt;/div&gt;
+        &lt;div class="ui-toast-text"&gt;保存成功&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-toast {
+    position: fixed;
+    z-index: 3000;
+    top: 16%;
+    left: 50%;
+    min-width: 120px;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgba(28, 28, 30, .92);
+    color: #ffffff;
+    transform: translateX(-50%);
+    animation: ui-toast-in .22s ease-out both;
+    pointer-events: none;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>挂到 <code>document.body</code></b>：不要求页面里有任何容器；<code>pointer-events: none</code>，不会挡住下面的点击。</li>
+  <li><b>同时最多 5 个</b>：第 6 个进来时最早那个自动进入退场（源码里的 <code>MAX_TOAST</code>），避免连续埋点刷屏。</li>
+  <li><b>内容是纯文本</b>：走 <code>textContent</code> 写入，不解析 HTML，别指望在这里塞富文本。</li>
+  <li><b>没有 z-index 战争</b>：Toast 是 3000，Modal / Drawer 是 2000，顺序固定；如果你的页面还有别的浮层，请排在这两级之外。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="../components/select.html"><span class="dir">← 上一篇</span><span class="name">Select 选择器</span></a>
+<a class="next" href="../components/modal.html"><span class="dir">下一篇 →</span><span class="name">Modal 弹窗</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/button.html">Button 按钮</a>
+        <a href="../components/card.html">Card 卡片</a>
+        <a href="../components/list.html">List 列表</a>
+        <a href="../components/collapse.html">Collapse 折叠面板</a>
+        <a href="../components/pagination.html">Pagination 分页</a>
+        <a href="../components/steps.html">Steps 步骤条</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=99b91604"></script>
+<script src="../assets/js/docs.js?v=99b91604"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

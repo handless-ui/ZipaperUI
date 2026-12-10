@@ -1,0 +1,39 @@
+<h3>步骤条</h3>
+<div style="max-width:720px">
+    <ui-steps z-bind:current="step">
+        <ui-step title="填写信息" description="基础资料"></ui-step>
+        <ui-step title="实名认证" description="证件与人脸"></ui-step>
+        <ui-step title="提交审核" description="1 个工作日"></ui-step>
+        <ui-step title="完成"></ui-step>
+    </ui-steps>
+</div>
+<div style="margin-top:14px;display:flex;gap:8px">
+    <button class="ui-button ui-button-default ui-button-medium" z-on:click="prev">上一步</button>
+    <button class="ui-button ui-button-primary ui-button-medium" z-on:click="next">下一步</button>
+    <span style="font-size:13px;color:#8e8e93;line-height:34px">current = <b z-bind="step"></b></span>
+</div>
+
+<h3 style="margin-top:26px">竖排</h3>
+<div style="max-width:320px">
+    <ui-steps current="1" direction="vertical">
+        <ui-step title="提交申请" description="已通过"></ui-step>
+        <ui-step title="银行打款" description="卡号校验失败" status="error"></ui-step>
+        <ui-step title="到账"></ui-step>
+    </ui-steps>
+</div>
+
+<h3 style="margin-top:26px">全部完成 / 全部等待</h3>
+<div style="max-width:720px;margin-bottom:16px">
+    <ui-steps current="3">
+        <ui-step title="下单"></ui-step>
+        <ui-step title="支付"></ui-step>
+        <ui-step title="发货"></ui-step>
+        <ui-step title="签收"></ui-step>
+    </ui-steps>
+</div>
+<div style="max-width:720px">
+    <ui-steps current="0">
+        <ui-step title="下单"></ui-step>
+        <ui-step title="支付"></ui-step>
+    </ui-steps>
+</div>

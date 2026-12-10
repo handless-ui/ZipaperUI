@@ -1,9 +1,9 @@
-<!--meta {"title": "ZipaperUI · 为 Zipaper 开发的组件库", "desc": "ZipaperUI 是 Zipaper 框架的组件库，当前提供开关、单选、多选三件套与一份默认主题，全部通过 z-model 双向绑定。", "section": "home", "demos": true}-->
+<!--meta {"title": "ZipaperUI · 为 Zipaper 开发的组件库", "desc": "ZipaperUI 是 Zipaper 框架的组件库，提供按钮、图标、标签、徽标、间距、分割线、输入框、多行输入、数字输入、滑块、评分、分段控制器、表单、搜索框、上传、选择器、加载、进度、骨架屏、空状态、提示、弹窗、抽屉、文字提示、卡片、头像、数值、列表、折叠面板、表格、时间线、面包屑、分页、步骤条、标签页、下拉菜单、开关、单选、多选三十九个组件与一份默认主题，通过 z-model 双向绑定。", "section": "home", "demos": true}-->
 <section class="cover">
   <div class="cover-inner">
     <div>
       <div class="eyebrow">Components for Zipaper · {{version}}</div>
-      <h1>先有开关、单选、多选，<br>再谈<em>其它</em>。</h1>
+      <h1>从开关到按钮，<br>先把<em>地基铺好</em>。</h1>
       <p class="lede">
         ZipaperUI 是给 Zipaper 框架写的组件库：{{componentsCount}} 个组件，一份默认主题，
         全部通过 <code>z-model</code> 双向绑定。没有额外运行时，不挑构建工具，
@@ -43,17 +43,17 @@
       <div class="fact">
         <div class="k">Components</div>
         <div class="v">{{componentsCount}}</div>
-        <p>开关、单选组、多选组三件套。数量少，但状态、事件、主题该有的都有：绑定值走 <code>z-model</code>，状态落在 DOM 的 class 上，样式全部可覆盖。</p>
+        <p>按钮、图标、标签、徽标、间距、分割线、输入框、多行输入、数字输入、滑块、评分、分段控制器、表单、搜索框、上传、选择器、加载、进度、骨架屏、空状态、提示、弹窗、抽屉、文字提示，加上卡片、头像、数值、列表、折叠面板、面包屑、分页、步骤条与开关、单选、多选。数量不多，但每个都把状态、事件、主题的坑填平。</p>
       </div>
       <div class="fact">
         <div class="k">Theme</div>
         <div class="v">1 份 CSS</div>
-        <p><code>dist/index.css</code> 是唯一需要引入的样式文件，覆盖全部组件；不引入它，控件就只剩看不见的空标签。</p>
+        <p><code>dist/index.css</code> 是唯一需要引入的样式文件，压缩后约 12.2 KB，覆盖全部组件。</p>
       </div>
       <div class="fact">
         <div class="k">Runtime</div>
         <div class="v">0 额外</div>
-        <p>除 <code>zipaper</code> 这个 peer 依赖外不引入任何运行时，iife 构建里以全局变量 <code>ZipaperUI</code> 暴露组件。</p>
+        <p>除 <code>zipaper</code> 这个 peer 依赖外不引入任何运行时，iife 压缩后约 31.4 KB。</p>
       </div>
     </div>
   </section>
@@ -62,7 +62,7 @@
     <div class="section-head"><span class="sec-no">§ 02</span><h2>三分钟接入</h2></div>
     <div class="paper">
       <h3>1. 安装，并确认 Zipaper 已就位</h3>
-      <p>组件库把 <code>zipaper</code> 声明为 peerDependency（<code>^0.2.0</code>），宿主项目需要自己持有它。</p>
+      <p>组件库把 <code>zipaper</code> 声明为 peerDependency（<code>&gt;=0.6.0-alpha.0 &lt;1.0.0</code>），宿主项目需要自己持有它。</p>
       <div class="code">
   <div class="code-head"><span class="file">terminal</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>npm install --save zipaper zipaper-ui</pre></div>
@@ -78,7 +78,7 @@
     </div>
     <div class="paper">
       <h3>3. 注册组件，用 z-model 绑定</h3>
-      <p>组件注册到 app 之后，模板里像普通标签一样使用，值通过 <code>z-model</code> 双向同步。</p>
+      <p>三十九个组件注册到 app 之后，模板里像普通标签一样使用，值通过 <code>z-model</code> 双向同步。</p>
       <div class="code">
   <div class="code-head"><span class="file">main.js</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>import { createApp, defineElement, ref } from "zipaper"

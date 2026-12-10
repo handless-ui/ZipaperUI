@@ -1,0 +1,7 @@
+<h3>上传</h3>
+<ui-upload accept=".png,.jpg,.pdf" multiple="true" maxcount="3" z-on:change="onFiles" z-on:exceed="onExceed">
+    选择图片（最多 3 个）
+</ui-upload>
+<div>已选：<span z-bind="total"></span> 个</div>
+<div>文件名：<span z-bind="names"></span></div>
+<div style="margin-top:12px"><ui-upload disabled="true">禁用态</ui-upload></div>

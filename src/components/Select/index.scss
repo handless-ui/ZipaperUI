@@ -1,0 +1,158 @@
+.ui-select {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    vertical-align: middle;
+    font-size: 13px;
+    color: #1c1c1e;
+}
+
+/* 触发器：和 Input 尺寸保持一致，视觉上是一行可点的"输入框" */
+.ui-select-box {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #d1d1d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.ui-select:hover .ui-select-box {
+    border-color: #c1c1c6;
+}
+
+.ui-select.is-open .ui-select-box {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-select-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ui-select-text.is-placeholder {
+    color: #a1a1a6;
+}
+
+/* 箭头用边框拼，展开时翻转 */
+.ui-select-arrow {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+}
+
+.ui-select-arrow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid #8e8e93;
+    border-bottom: 1.5px solid #8e8e93;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform .2s;
+}
+
+.ui-select.is-open .ui-select-arrow::before {
+    transform: rotate(225deg) translate(-1px, -1px);
+}
+
+/* 下拉面板：默认收起，靠 .is-open 切换，不销毁重建 */
+.ui-select-drop {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: none;
+    box-sizing: border-box;
+    max-height: 208px;
+    padding: 4px;
+    overflow-y: auto;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+}
+
+.ui-select-drop.is-open {
+    display: block;
+}
+
+/* 展开时挂到 body 上：脱离卡片 / 抽屉等 overflow:hidden 祖先，位置由 JS 按触发器算 */
+.ui-select-drop.is-body {
+    position: fixed;
+    left: auto;
+    right: auto;
+    top: auto;
+    z-index: 300;
+}
+
+/* slot 是真实节点，会撑破布局；让它不参与布局 */
+.ui-select-drop slot {
+    display: contents;
+}
+
+.ui-option {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 30px;
+    padding: 0 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+
+.ui-option:hover {
+    background-color: #f2f2f7;
+}
+
+.ui-option.is-checked {
+    color: #007aff;
+    font-weight: 600;
+    background-color: rgba(0, 122, 255, .06);
+}
+
+.ui-option.is-disabled {
+    color: #c7c7cc;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+/* 尺寸与 Input 对齐 */
+.ui-select-small .ui-select-box {
+    height: 28px;
+    padding: 0 8px;
+}
+
+.ui-select-large .ui-select-box {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.ui-select.is-disabled .ui-select-box {
+    background-color: #f2f2f7;
+    color: #a1a1a6;
+    cursor: not-allowed;
+}
+
+.ui-select.is-disabled .ui-select-arrow::before {
+    border-color: #c7c7cc;
+}
+
+.ui-option.is-disabled:hover {
+    background-color: transparent;
+}

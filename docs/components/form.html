@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 表单 · ZipaperUI 文档</title>
+<meta name="description" content="Form 与 FormItem 的标签布局、规则校验与 validity 汇总事件。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=99b91604">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/index.html" class="on">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.2.0</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
+    <div class="group">基础 · General</div><a href="../components/button.html" class=""><span class="n">01</span>Button 按钮</a><a href="../components/icon.html" class=""><span class="n">02</span>Icon 图标</a><a href="../components/tag.html" class=""><span class="n">03</span>Tag 标签</a><a href="../components/badge.html" class=""><span class="n">04</span>Badge 徽标</a><div class="group">布局 · Layout</div><a href="../components/space.html" class=""><span class="n">01</span>Space 间距</a><a href="../components/divider.html" class=""><span class="n">02</span>Divider 分割线</a><div class="group">表单录入 · Form</div><a href="../components/input.html" class=""><span class="n">01</span>Input 输入框</a><a href="../components/textarea.html" class=""><span class="n">02</span>Textarea 多行输入</a><a href="../components/input-number.html" class=""><span class="n">03</span>InputNumber 数字输入</a><a href="../components/slider.html" class=""><span class="n">04</span>Slider 滑块</a><a href="../components/rate.html" class=""><span class="n">05</span>Rate 评分</a><a href="../components/form.html" class="on"><span class="n">06</span>Form 表单</a><a href="../components/search.html" class=""><span class="n">07</span>Search 搜索框</a><a href="../components/upload.html" class=""><span class="n">08</span>Upload 上传</a><a href="../components/select.html" class=""><span class="n">09</span>Select 选择器</a><div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a><a href="../components/segmented.html" class=""><span class="n">04</span>Segmented 分段控制器</a><div class="group">反馈 · Feedback</div><a href="../components/toast.html" class=""><span class="n">01</span>Toast 轻提示</a><a href="../components/modal.html" class=""><span class="n">02</span>Modal 弹窗</a><a href="../components/drawer.html" class=""><span class="n">03</span>Drawer 抽屉</a><a href="../components/loading.html" class=""><span class="n">04</span>Loading 加载</a><a href="../components/progress.html" class=""><span class="n">05</span>Progress 进度条</a><a href="../components/skeleton.html" class=""><span class="n">06</span>Skeleton 骨架屏</a><a href="../components/empty.html" class=""><span class="n">07</span>Empty 空状态</a><a href="../components/tooltip.html" class=""><span class="n">08</span>Tooltip 文字提示</a><div class="group">数据展示 · Display</div><a href="../components/card.html" class=""><span class="n">01</span>Card 卡片</a><a href="../components/avatar.html" class=""><span class="n">02</span>Avatar 头像</a><a href="../components/statistic.html" class=""><span class="n">03</span>Statistic 数值</a><a href="../components/list.html" class=""><span class="n">04</span>List 列表</a><a href="../components/collapse.html" class=""><span class="n">05</span>Collapse 折叠面板</a><a href="../components/table.html" class=""><span class="n">06</span>Table 表格</a><a href="../components/timeline.html" class=""><span class="n">07</span>Timeline 时间线</a><div class="group">导航 · Navigation</div><a href="../components/breadcrumb.html" class=""><span class="n">01</span>Breadcrumb 面包屑</a><a href="../components/pagination.html" class=""><span class="n">02</span>Pagination 分页</a><a href="../components/steps.html" class=""><span class="n">03</span>Steps 步骤条</a><a href="../components/tabs.html" class=""><span class="n">04</span>Tabs 标签页</a><a href="../components/dropdown.html" class=""><span class="n">05</span>Dropdown 下拉菜单</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="../components/index.html">组件</a><span class="sep">/</span><a href="../components/index.html">表单录入</a><span class="sep">/</span><span>Form 表单</span></div>
+<h1><em>Component</em>Form 表单</h1>
+<p class="lede">Form 只做两件事：把标签宽度对齐，把每个 FormItem 的校验结果汇总成一份 <code>{ valid, errors }</code>。校验是**同步**的 —— 值一变就校验，没有「提交时才跑一遍」的队列。</p>
+<div class="chips"><span class="chip">v0.2.0 起</span><span class="chip">表单录入</span><span class="chip">ui-form</span><span class="chip">ui-form-item</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="form"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-form labelwidth="96" z-on:validity="onValidity"&gt;
+    &lt;ui-form-item label="用户名" prop="name" required="true" z-model="name"&gt;
+        &lt;ui-input z-model="name" placeholder="请输入用户名"&gt;&lt;/ui-input&gt;
+    &lt;/ui-form-item&gt;
+    &lt;ui-form-item label="邮箱" prop="mail" z-model="mail"
+        pattern="^\S+@\S+\.\S+$" message="邮箱格式不对"&gt;
+        &lt;ui-input z-model="mail"&gt;&lt;/ui-input&gt;
+    &lt;/ui-form-item&gt;
+&lt;/ui-form&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">关键点：<b>表单项要把 <code>z-model</code> 指向同一个值</b>。FormItem 自己不产生值，只是拿 <code>props.value</code> 去跑规则；值变（宿主数据变）它才知道要重算。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>组件 / 属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>ui-form · labelwidth</td><td><code>number</code></td><td><code>96</code></td><td>标签列宽度（px）；设 <code>0</code> 切成上下布局。</td></tr>
+  <tr><td>ui-form · labelposition</td><td><code>string</code></td><td><code>right</code></td><td><code>right</code> / <code>left</code>，标签对齐方向。</td></tr>
+  <tr><td>ui-form · validity</td><td><code>({valid, invalidCount, errors}) =&gt; void</code></td><td>—</td><td>任何一项校验结果变化时触发，<code>errors</code> 以 <code>prop</code> 为键。</td></tr>
+  <tr><td>ui-form-item · label</td><td><code>string</code></td><td><code>""</code></td><td>标签文字；为空时不渲染 label。</td></tr>
+  <tr><td>ui-form-item · prop</td><td><code>string</code></td><td><code>""</code></td><td>字段名，作为 <code>errors</code> 的键，也用于默认错误文案。</td></tr>
+  <tr><td>ui-form-item · value</td><td><code>any</code></td><td><code>""</code></td><td>被校验的值，通过 <code>z-model</code> 与宿主数据联动。</td></tr>
+  <tr><td>ui-form-item · required</td><td><code>boolean</code></td><td><code>false</code></td><td>必填；标签前有红色星号。属性写了就算真，不写才是假。</td></tr>
+  <tr><td>ui-form-item · pattern</td><td><code>string</code></td><td><code>""</code></td><td>正则源码（字符串），不合法时按校验失败处理。</td></tr>
+  <tr><td>ui-form-item · minlength / maxlength</td><td><code>number</code></td><td><code>""</code></td><td>按字符长度比较，数组值按逗号拼接后计数。</td></tr>
+  <tr><td>ui-form-item · min / max</td><td><code>number</code></td><td><code>""</code></td><td>按数值比较，适合数字类字段。</td></tr>
+  <tr><td>ui-form-item · message</td><td><code>string</code></td><td><code>""</code></td><td>自定义错误文案；不填按规则自动生成。</td></tr>
+  <tr><td>ui-form-item · validate</td><td><code>({prop, valid, message}) =&gt; void</code></td><td>—</td><td>单项校验结果事件。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-form&gt;
+    &lt;div class="ui-form ui-form-label-right" style="--ui-form-label-width:96px"&gt;
+        &lt;ui-form-item&gt;
+            &lt;div class="ui-form-item ui-form-item-right is-required is-error"&gt;
+                &lt;label class="ui-form-item-label"&gt;用户名&lt;/label&gt;
+                &lt;div class="ui-form-item-control"&gt;
+                    ...输入框...
+                    &lt;div class="ui-form-item-error"&gt;用户名不能为空&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/ui-form-item&gt;
+    &lt;/div&gt;
+&lt;/ui-form&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-form-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ui-form-item-label {
+    flex: none;
+    width: var(--ui-form-label-width, 96px);
+    line-height: 34px;
+    text-align: right;
+}
+
+.ui-form-item.is-required .ui-form-item-label::after {
+    content: "*";
+    color: #ff3b30;
+}
+
+.ui-form-item-error {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #ff3b30;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>校验是「值驱动」的</b>：FormItem 不监听内部输入框，只看自己的 <code>value</code>。所以 <code>z-model</code> 必须同时写在 FormItem 上，否则它永远校验一个空值。</li>
+  <li><b>没有 <code>validate()</code> 方法可调</b>：Zipaper 没有组件 ref，业务拿不到表单实例。整体校验请监听 <code>validity</code>，把最新结果存进自己的状态。</li>
+  <li><b>布尔属性只认「写没写」</b>：<code>required="false"</code> 也是真值，要关掉就别写这个属性。</li>
+  <li><b>错误文案紧跟控件</b>：错误提示在 control 区域内，输入框下方 4px；需要统一预留高度请自己给 <code>.ui-form-item-error</code> 设 <code>min-height</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="../components/rate.html"><span class="dir">← 上一篇</span><span class="name">Rate 评分</span></a>
+<a class="next" href="../components/search.html"><span class="dir">下一篇 →</span><span class="name">Search 搜索框</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/button.html">Button 按钮</a>
+        <a href="../components/card.html">Card 卡片</a>
+        <a href="../components/list.html">List 列表</a>
+        <a href="../components/collapse.html">Collapse 折叠面板</a>
+        <a href="../components/pagination.html">Pagination 分页</a>
+        <a href="../components/steps.html">Steps 步骤条</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=99b91604"></script>
+<script src="../assets/js/docs.js?v=99b91604"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+<h3>标签</h3>
+<div>
+    <ui-tag>默认</ui-tag>
+    <ui-tag color="primary">主要</ui-tag>
+    <ui-tag color="success">成功</ui-tag>
+    <ui-tag color="warning">警告</ui-tag>
+    <ui-tag color="danger">危险</ui-tag>
+</div>
+<div z-show="!removed">
+    <ui-tag color="primary" closable="true" z-on:close="remove">点 × 关掉我</ui-tag>
+</div>
+<div>
+    是否已关闭：<span z-bind="removed ? 'true' : 'false'"></span>
+</div>

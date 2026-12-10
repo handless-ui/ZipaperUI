@@ -1,0 +1,12 @@
+<h3>进度条</h3>
+<div style="display:flex;flex-direction:column;gap:14px;max-width:420px">
+    <ui-progress z-bind:percent="percent" showtext="true"></ui-progress>
+    <ui-progress percent="100" status="success" showtext="true"></ui-progress>
+    <ui-progress percent="45" status="error" showtext="true" height="10"></ui-progress>
+    <div>
+        <div style="margin-bottom:6px;color:#8e8e93;font-size:13px">不确定进度</div>
+        <ui-progress indeterminate="true"></ui-progress>
+    </div>
+</div>
+<button class="ui-button ui-button-primary ui-button-medium" style="margin-top:14px" z-on:click="step">推进 10%</button>
+<div style="margin-top:6px;color:#8e8e93;font-size:13px">percent = <span z-bind="percent"></span></div>

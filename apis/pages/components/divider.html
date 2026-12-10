@@ -1,0 +1,110 @@
+<!--meta {"title": "Divider 分割线 · ZipaperUI 文档", "desc": "Divider 分割线 的方向、虚线样式与带文字用法。", "section": "components", "category": "layout", "order": 2, "label": "Divider 分割线", "tag": "ui-divider", "model": "—", "summary": "横竖两向的分割线，可虚线、可在中间带一段文字。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">布局</a><span class="sep">/</span><span>Divider 分割线</span></div>
+<h1><em>Component</em>Divider 分割线</h1>
+<p class="lede">把两块内容分开。横向占满一行、竖向贴在文字中间；给个 <code>text</code> 就变成「—— 标题 ——」的样式。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">布局</span><span class="chip">ui-divider</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="divider"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement } from "zipaper"
+import { UiDivider } from "zipaper-ui"
+
+export default defineElement({
+    template: [
+        { name: "ui-divider", attr: {}, children: [] },
+        { name: "ui-divider", attr: { text: "高级设置", dashed: true }, children: [] },
+        { name: "ui-divider", attr: { direction: "vertical" }, children: [] }
+    ]
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>direction</td><td><code>string</code></td><td><code>horizontal</code></td><td><code>horizontal</code> 横线 / <code>vertical</code> 竖线。</td></tr>
+  <tr><td>dashed</td><td><code>boolean</code></td><td><code>false</code></td><td>虚线。</td></tr>
+  <tr><td>text</td><td><code>string</code></td><td><code>""</code></td><td>居中文字；只有横向线会摆文字。</td></tr>
+  <tr><td>默认插槽</td><td>—</td><td>—</td><td>不用插槽，文字走 <code>text</code> 属性。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-divider&gt;
+    &lt;div class="ui-divider ui-divider-horizontal has-text"&gt;
+        &lt;span class="ui-divider-text"&gt;高级设置&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/ui-divider&gt;
+
+&lt;!-- 无文字：没有 span，只有一条 border-top --&gt;
+&lt;div class="ui-divider ui-divider-horizontal"&gt;&lt;/div&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-divider-horizontal {
+    width: 100%;
+    margin: 16px 0;
+    border-top-width: 1px;
+}
+
+.ui-divider-horizontal.has-text {
+    display: flex;
+    align-items: center;
+    border-top-width: 0;
+}
+
+.ui-divider-horizontal.has-text::before,
+.ui-divider-horizontal.has-text::after {
+    content: " ";
+    flex: 1 1 auto;
+    border-top: 1px solid #e5e6eb;
+}
+
+.ui-divider-text {
+    padding: 0 12px;
+    font-size: 13px;
+    color: #86909c;
+    white-space: nowrap;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>竖线不带文字</b>：竖向只画一条 <code>border-left</code>，<code>text</code> 会被忽略；要竖排标题请用横向分割线。</li>
+  <li><b>文字用属性不用插槽</b>：中间文字只有 <code>text</code> 一个入口，想塞富文本请在宿主侧自己写结构。</li>
+  <li><b>横线自带 16px 上下外边距</b>：放在 <code>ui-space</code> 里会叠加，必要时覆盖。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/space.html"><span class="dir">← 上一篇</span><span class="name">Space 间距</span></a>
+<a class="next" href="{{base}}components/input.html"><span class="dir">下一篇 →</span><span class="name">Input 输入框</span></a>
+  </nav>

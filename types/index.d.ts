@@ -1,6 +1,56 @@
 import type { ComponentType } from "zipaper/types/component"
 
 declare module 'zipaper-ui' {
+    let UiButton: ComponentType
+    let UiIcon: ComponentType
+    let UiTag: ComponentType
+    let UiBadge: ComponentType
+    let UiSpace: ComponentType
+    let UiDivider: ComponentType
+    let UiInput: ComponentType
+    let UiTextarea: ComponentType
+    let UiInputNumber: ComponentType
+    let UiSlider: ComponentType
+    let UiRate: ComponentType
+    let UiSegmented: ComponentType
+    let UiSegmentedItem: ComponentType
+    let UiForm: ComponentType
+    let UiFormItem: ComponentType
+    let UiSearch: ComponentType
+    let UiUpload: ComponentType
+    let UiSelect: ComponentType
+    let UiOption: ComponentType
+    let UiModal: ComponentType
+    let UiDrawer: ComponentType
+    let toast: (message: string, options?: { duration?: number; type?: string; title?: string; className?: string }) => { el: HTMLElement; close: () => void }
+    let UiLoading: ComponentType
+    let UiProgress: ComponentType
+    let UiSkeleton: ComponentType
+    let UiEmpty: ComponentType
+    let UiTooltip: ComponentType
+    let UiCard: ComponentType
+    let UiAvatar: ComponentType
+    let UiStatistic: ComponentType
+    let UiList: ComponentType
+    let UiListItem: ComponentType
+    let UiCollapse: ComponentType
+    let UiCollapseItem: ComponentType
+    let UiBreadcrumb: ComponentType
+    let UiBreadcrumbItem: ComponentType
+    let UiPagination: ComponentType
+    let UiSteps: ComponentType
+    let UiStep: ComponentType
+    let UiTabs: ComponentType
+    let UiTab: ComponentType
+    let UiTable: ComponentType
+    let UiTableHead: ComponentType
+    let UiTableRow: ComponentType
+    let UiTableTh: ComponentType
+    let UiTableTd: ComponentType
+    let UiTimeline: ComponentType
+    let UiTimelineItem: ComponentType
+    let UiDropdown: ComponentType
+    let UiDropdownItem: ComponentType
     let UiRadioGroup: ComponentType
     let UiRadio: ComponentType
     let UiCheckGroup: ComponentType

@@ -1,0 +1,47 @@
+<h3>标签页</h3>
+<div style="max-width:640px">
+    <ui-tabs z-model="tab" z-on:change="onTab">
+        <ui-tab title="概览">
+            <div>本月营收 128,940.50，环比 +18.2%；订单 842 单，客单价 153.1。</div>
+        </ui-tab>
+        <ui-tab title="配置">
+            <div>通知策略：只在失败重试与对账差异时推送，其余进每日摘要。</div>
+        </ui-tab>
+        <ui-tab title="日志">
+            <div>09:12 对账完成 · 08:40 重试成功 · 08:02 拉取超时。</div>
+        </ui-tab>
+        <ui-tab title="已归档" disabled="true">
+            <div>禁用页不会响应点击。</div>
+        </ui-tab>
+    </ui-tabs>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#8e8e93">
+    tab = <b z-bind="tab"></b> ／ 最近一次 change = <b z-bind="last"></b>
+</div>
+
+<h3 style="margin-top:26px">满宽导航</h3>
+<div style="max-width:640px">
+    <ui-tabs stretch="true" z-bind:value="tab2">
+        <ui-tab title="日">
+            <div>今日 1,204 次访问。</div>
+        </ui-tab>
+        <ui-tab title="周">
+            <div>本周 8,930 次访问。</div>
+        </ui-tab>
+        <ui-tab title="月">
+            <div>本月 36,712 次访问。</div>
+        </ui-tab>
+    </ui-tabs>
+</div>
+
+<h3 style="margin-top:26px">只读（外部控制）</h3>
+<div style="max-width:640px">
+    <ui-tabs z-bind:value="0">
+        <ui-tab title="说明">
+            <div>导航可以点，但父级没有接 z-model，选中态不会回写外部数据。</div>
+        </ui-tab>
+        <ui-tab title="细节">
+            <div>要用双向绑定就写 <b>z-model</b>，只做展示写 <b>z-bind:value</b>。</div>
+        </ui-tab>
+    </ui-tabs>
+</div>

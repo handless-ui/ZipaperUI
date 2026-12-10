@@ -1,0 +1,97 @@
+<!--meta {"title": "Rate 评分 · ZipaperUI 文档", "desc": "Rate 评分组件的星数、清空、禁用与主题。", "section": "components", "category": "form", "order": 5, "label": "Rate 评分", "tag": "ui-rate", "model": "number", "summary": "五角星评分，支持 count 控制星数、allowclear 再星清空与禁用态。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Rate 评分</span></div>
+<h1><em>Component</em>Rate 评分</h1>
+<p class="lede">点第几颗星就是几分。因为 Zipaper 模板没有循环指令，星星是**定量的静态节点**：默认渲染 5 颗，用 <code>count</code> 控制显示几颗，最多 10 颗。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-rate</span><span class="chip">z-model number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="rate"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-rate z-model="score" count="5" allowclear="true"&gt;&lt;/ui-rate&gt;
+&lt;div&gt;打分：&lt;span z-bind="score"&gt;&lt;/span&gt; 分&lt;/div&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前分数，配合 <code>z-model</code>。</td></tr>
+  <tr><td>count</td><td><code>number</code></td><td><code>5</code></td><td>显示几颗星，上限 10（模板里预生成 10 颗）。</td></tr>
+  <tr><td>allowclear</td><td><code>boolean</code></td><td><code>false</code></td><td>再星已选中的那颗是否清空为 0。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用点击。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点星后触发，新分数在 <code>event.data</code> 上。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-rate&gt;
+    &lt;span class="ui-rate" role="radiogroup"&gt;
+        &lt;i class="ui-rate-item on"&gt;★&lt;/i&gt;
+        &lt;i class="ui-rate-item on"&gt;★&lt;/i&gt;
+        &lt;i class="ui-rate-item"&gt;★&lt;/i&gt;
+        &lt;i class="ui-rate-item" style="display:none"&gt;★&lt;/i&gt;
+        ...
+    &lt;/span&gt;
+&lt;/ui-rate&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-rate {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ui-rate-item {
+    font-size: 20px;
+    font-style: normal;
+    color: #d1d1d6;
+    cursor: pointer;
+    transition: color .15s, transform .15s;
+}
+
+.ui-rate-item.on {
+    color: #ffb400;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>星数上限 10</b>：模板预生成 10 颗，<code>count</code> 超过 10 的部分不会出现；要更多请改组件源码里的 <code>MAX_COUNT</code>。</li>
+  <li><b>不支持半星</b>：一颗星只有「亮 / 不亮」两态，<code>value</code> 传 3.5 也只按 3 颗亮处理。</li>
+  <li><b>没有键盘操作</b>：当前只响应点击，键盘与读屏用户无法打分；无障碍要求高时，请在宿主里换成一组 <code>ui-radio</code>。</li>
+  <li><b>清空是显式的</b>：<code>allowclear</code> 关掉时，再点同一颗星值不变，业务不需要处理「0 分」这个边界。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/slider.html"><span class="dir">← 上一篇</span><span class="name">Slider 滑块</span></a>
+<a class="next" href="{{base}}components/form.html"><span class="dir">下一篇 →</span><span class="name">Form 表单</span></a>
+  </nav>

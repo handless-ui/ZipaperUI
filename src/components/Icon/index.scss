@@ -1,0 +1,139 @@
+/* 图标：纯 CSS 绘制，不引字体也不引 SVG 文件。
+   约定：占位永远是正方形（默认 16×16，可用 width/height 改），所有笔画都按百分比
+   落在方框里、几何以 50% 为对称中心，所以换尺寸、换颜色都不会跑偏。 */
+.ui-icon {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    line-height: 0;
+    vertical-align: middle;
+    color: inherit;
+}
+
+/* 关闭：两条对角线，都压在以中心对称的位置 */
+.ui-icon-close::before,
+.ui-icon-close::after {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    margin-top: -1px;
+    background-color: currentColor;
+    border-radius: 1px;
+}
+
+.ui-icon-close::before {
+    transform: rotate(45deg);
+}
+
+.ui-icon-close::after {
+    transform: rotate(-45deg);
+}
+
+/* 对勾：实心 clip-path，和 Check 多选同一套几何，天生居中 */
+.ui-icon-check::before {
+    content: " ";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    clip-path: polygon(14.2% 55.9%,
+            37.5% 79.2%,
+            87.5% 29.2%,
+            81.6% 23.3%,
+            37.5% 67.4%,
+            20.1% 49.3%);
+}
+
+/* 加号 / 减号：横竖两条线，端头留 10% 呼吸位 */
+.ui-icon-plus::before,
+.ui-icon-plus::after,
+.ui-icon-minus::before {
+    content: " ";
+    position: absolute;
+    background-color: currentColor;
+    border-radius: 1px;
+}
+
+.ui-icon-plus::before,
+.ui-icon-minus::before {
+    top: 50%;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    margin-top: -1px;
+}
+
+.ui-icon-plus::after {
+    top: 10%;
+    left: 50%;
+    width: 2px;
+    height: 80%;
+    margin-left: -1px;
+}
+
+/* 搜索：圆用 border-box 保证是正方形，手柄接在圆的右下 */
+.ui-icon-search::before {
+    content: " ";
+    position: absolute;
+    top: 6%;
+    left: 6%;
+    box-sizing: border-box;
+    width: 62%;
+    height: 62%;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.ui-icon-search::after {
+    content: " ";
+    position: absolute;
+    top: 62%;
+    left: 56%;
+    width: 36%;
+    height: 2px;
+    background-color: currentColor;
+    transform: rotate(45deg);
+    transform-origin: left center;
+}
+
+/* 四个方向的箭头：一个小方块只留两条边，绕自身中心旋转 45°，
+   中心点固定落在 50% / 50%，四个方向视觉位置完全一致 */
+.ui-icon-arrow-left::after,
+.ui-icon-arrow-right::after,
+.ui-icon-arrow-up::after,
+.ui-icon-arrow-down::after {
+    content: " ";
+    position: absolute;
+    box-sizing: border-box;
+    top: 50%;
+    left: 50%;
+    width: 46%;
+    height: 46%;
+    margin: -23% 0 0 -23%;
+    border: 0 solid currentColor;
+    transform: rotate(45deg);
+}
+
+.ui-icon-arrow-left::after {
+    border-left-width: 2px;
+    border-bottom-width: 2px;
+}
+
+.ui-icon-arrow-right::after {
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.ui-icon-arrow-up::after {
+    border-left-width: 2px;
+    border-top-width: 2px;
+}
+
+.ui-icon-arrow-down::after {
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+}

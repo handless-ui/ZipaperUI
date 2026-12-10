@@ -1,0 +1,119 @@
+<!--meta {"title": "Avatar 头像 · ZipaperUI 文档", "desc": "Avatar 头像的三档尺寸、圆形与方形、有图 / 无图两种渲染方式。", "section": "components", "category": "display", "order": 2, "label": "Avatar 头像", "tag": "ui-avatar", "model": "—", "summary": "有 src 显示图片，没有就用文字首字兜底；small / medium / large 三档尺寸，圆形或方形。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Avatar 头像</span></div>
+<h1><em>Component</em>Avatar 头像</h1>
+<p class="lede">头像的两种状态用同一套结构表达：<code>src</code> 有值就显示 <code>&lt;img&gt;</code>、文字层 <code>display:none</code>；<code>src</code> 为空则反过来，用 <code>text</code> 的首字顶上。切换只改 <code>ui.src</code>，不重建节点。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-avatar</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="avatar"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;!-- 没图：取 text 的首字（中文取首字，英文大写） --&gt;
+&lt;ui-avatar text="Zipaper"&gt;&lt;/ui-avatar&gt;
+&lt;ui-avatar text="张三"&gt;&lt;/ui-avatar&gt;
+
+&lt;!-- 有图 --&gt;
+&lt;ui-avatar src="https://cdn.example.com/head/z.png" text="Zipaper"&gt;&lt;/ui-avatar&gt;
+
+&lt;!-- 尺寸 × 形状 --&gt;
+&lt;ui-avatar size="small" text="小"&gt;&lt;/ui-avatar&gt;
+&lt;ui-avatar size="large" text="大"&gt;&lt;/ui-avatar&gt;
+&lt;ui-avatar size="large" shape="square" text="方"&gt;&lt;/ui-avatar&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px"><code>text</code> 始终要传：它既是 <code>img</code> 的 <code>alt</code>，也是图片加载失败后（你手动清空 <code>src</code> 时）的兜底文字。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>src</td><td><code>string</code></td><td><code>""</code></td><td>图片地址。为空时走文字兜底。</td></tr>
+  <tr><td>text</td><td><code>string</code></td><td><code>""</code></td><td>兜底文字：取第一个字符、英文转大写；同时作为图片的 <code>alt</code>。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>"medium"</code></td><td><code>small</code>（28px）/ <code>medium</code>（40px）/ <code>large</code>（56px）。</td></tr>
+  <tr><td>shape</td><td><code>string</code></td><td><code>"circle"</code></td><td><code>circle</code> 圆形 / <code>square</code> 6px 圆角方形。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>不渲染：Avatar 是自闭合的，内容全部来自 props。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-avatar text="Zipaper" size="large"&gt;
+    &lt;div class="ui-avatar ui-avatar-large"&gt;
+        &lt;img class="ui-avatar-img" alt="Zipaper" style="display: none"&gt;
+        &lt;span class="ui-avatar-text"&gt;Z&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/ui-avatar&gt;
+
+&lt;ui-avatar src="https://cdn.example.com/head/z.png" text="Zipaper"&gt;
+    &lt;div class="ui-avatar ui-avatar-medium"&gt;
+        &lt;img class="ui-avatar-img" src="https://cdn.example.com/head/z.png" alt="Zipaper"&gt;
+        &lt;span class="ui-avatar-text" style="display: none"&gt;Z&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/ui-avatar&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #eef0f4;
+    color: #6b7280;
+    font-weight: 600;
+    user-select: none;
+}
+
+.ui-avatar.is-square {
+    border-radius: 6px;
+}
+
+.ui-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>首字不是"首字母缩写"</b>：只取第一个字符并转大写 —— <code>text="zipaper ui"</code> 得到 <code>Z</code>，不会变成 <code>ZU</code>。</li>
+  <li><b>不监听 <code>error</code> 事件</b>：图片 404 时由浏览器显示破图，组件不自动回退文字。要兜底请在业务侧监听 <code>error</code> 后置空 <code>src</code>。</li>
+  <li><b><code>text</code> 单独挂了 watcher</b>：它要同时驱动 <code>ui.text</code> 和 <code>initial</code>，因此没走 <code>syncProps</code> —— 换 <code>text</code> 时首字会跟着变。</li>
+  <li><b><code>size</code> 拼进 class</b>：<code>ui-avatar-medium</code> 这类 class 没有单独定义宽度，靠 <code>.ui-avatar</code> 的 40px 兜住；写错尺寸名不会报错，只是尺寸不变。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/card.html"><span class="dir">← 上一篇</span><span class="name">Card 卡片</span></a>
+<a class="next" href="{{base}}components/statistic.html"><span class="dir">下一篇 →</span><span class="name">Statistic 数值</span></a>
+  </nav>

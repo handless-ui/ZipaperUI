@@ -1,0 +1,96 @@
+<!--meta {"title": "Skeleton 骨架屏 · ZipaperUI 文档", "desc": "Skeleton 骨架屏的行数、头像与呼吸动画。", "section": "components", "category": "feedback", "order": 6, "label": "Skeleton 骨架屏", "tag": "ui-skeleton", "model": "—", "summary": "加载中的占位灰块，支持行数、头像与呼吸动画，最多预置 5 行。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Skeleton 骨架屏</span></div>
+<h1><em>Component</em>Skeleton 骨架屏</h1>
+<p class="lede">比转圈更有"形状感"的加载占位：一条标题 + 若干行正文，可选左侧头像。行是预生成的静态节点，和 Upload 的列表是同一个套路。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-skeleton</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="skeleton"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-skeleton rows="3"&gt;&lt;/ui-skeleton&gt;
+&lt;ui-skeleton rows="2" avatar="true"&gt;&lt;/ui-skeleton&gt;
+&lt;ui-skeleton rows="4" animated="false"&gt;&lt;/ui-skeleton&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>rows</td><td><code>number</code></td><td><code>3</code></td><td>正文行数，最多 5（源码里的 <code>MAX_ROWS</code>），超出部分不渲染。</td></tr>
+  <tr><td>avatar</td><td><code>boolean</code></td><td><code>false</code></td><td>左侧是否显示 44×44 的头像块。</td></tr>
+  <tr><td>animated</td><td><code>boolean</code></td><td><code>true</code></td><td>呼吸式透明度动画。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-skeleton&gt;
+    &lt;div class="ui-skeleton is-animated"&gt;
+        &lt;div class="ui-skeleton-avatar"&gt;&lt;/div&gt;
+        &lt;div class="ui-skeleton-body"&gt;
+            &lt;div class="ui-skeleton-title"&gt;&lt;/div&gt;
+            &lt;div class="ui-skeleton-line ui-skeleton-w1"&gt;&lt;/div&gt;
+            &lt;div class="ui-skeleton-line ui-skeleton-w2"&gt;&lt;/div&gt;
+            &lt;div class="ui-skeleton-line ui-skeleton-w3"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-skeleton&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-skeleton-line {
+    height: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background-color: #f2f2f7;
+}
+
+.ui-skeleton-w1 { width: 100%; }
+.ui-skeleton-w2 { width: 92%; }
+.ui-skeleton-w3 { width: 76%; }
+.ui-skeleton-w4 { width: 88%; }
+.ui-skeleton-w5 { width: 64%; }
+
+.ui-skeleton.is-animated .ui-skeleton-line {
+    animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>行宽用 class，不用 <code>z-bind:style</code></b>：<code>z-bind:style</code> 会整条覆盖 <code>style</code> 属性，把同一元素上 <code>z-show</code> 写入的 <code>display:none</code> 一起冲掉——这是踩过的坑，因此宽度写成 <code>w1</code>~<code>w5</code>。</li>
+  <li><b>最多 5 行</b>：没有 <code>z-for</code>，行是预生成节点；要更长的骨架屏请调源码里的 <code>MAX_ROWS</code>。</li>
+  <li><b>没有"卡片/表格"变体</b>：只有一种形状，需要别的骨架请用 <code>div</code> 自己拼灰块。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/progress.html"><span class="dir">← 上一篇</span><span class="name">Progress 进度条</span></a>
+<a class="next" href="{{base}}components/empty.html"><span class="dir">下一篇 →</span><span class="name">Empty 空状态</span></a>
+  </nav>

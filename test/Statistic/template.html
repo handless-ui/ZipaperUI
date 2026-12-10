@@ -1,0 +1,25 @@
+<h3>数值</h3>
+<div style="display:flex;flex-wrap:wrap;gap:26px 32px">
+    <ui-statistic title="总销售额" value="12345.678" prefix="¥" precision="2"></ui-statistic>
+    <ui-statistic title="订单量" value="12345" suffix="次"></ui-statistic>
+    <ui-statistic title="转化率" value="12.4" suffix="%" precision="1"></ui-statistic>
+    <ui-statistic title="编号（不加千分位）" value="20261121" separator="false"></ui-statistic>
+</div>
+
+<div style="margin-top:18px;max-width:320px">
+    <ui-card title="跟随数据">
+        <ui-statistic title="在线人数" z-bind:value="online" suffix="人"></ui-statistic>
+        <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="ui-button ui-button-primary ui-button-medium" z-on:click="add">加 100</button>
+            <button class="ui-button ui-button-default ui-button-medium" z-on:click="reset">归零</button>
+        </div>
+        <div style="margin-top:8px;color:#8e8e93;font-size:13px">value 变化后自动重新格式化（千分位会跟着变）</div>
+    </ui-card>
+</div>
+
+<div style="margin-top:12px;max-width:320px">
+    <ui-card title="精度变化">
+        <ui-statistic title="客单价" z-bind:value="price" prefix="¥" z-bind:precision="precision"></ui-statistic>
+        <button class="ui-button ui-button-ghost ui-button-medium" style="margin-top:8px" z-on:click="toggle">切换小数位</button>
+    </ui-card>
+</div>

@@ -1,0 +1,27 @@
+<h3>头像</h3>
+<div style="display:flex;align-items:center;gap:12px">
+    <ui-avatar z-bind:src="photo" text="Zipaper"></ui-avatar>
+    <ui-avatar z-bind:src="photo" text="Zipaper" shape="square"></ui-avatar>
+    <ui-avatar z-bind:src="photo" text="Zipaper" size="small"></ui-avatar>
+    <ui-avatar z-bind:src="photo" text="Zipaper" size="large"></ui-avatar>
+    <span style="font-size:13px;color:#8e8e93">src 有值：只渲染图片</span>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;margin-top:14px">
+    <ui-avatar text="张三"></ui-avatar>
+    <ui-avatar text="zipaper"></ui-avatar>
+    <ui-avatar text="李" size="small"></ui-avatar>
+    <ui-avatar text="大" size="large"></ui-avatar>
+    <ui-avatar text="方" size="large" shape="square"></ui-avatar>
+    <span style="font-size:13px;color:#8e8e93">src 为空：取 text 首字</span>
+</div>
+
+<div style="margin-top:14px;max-width:320px">
+    <ui-card title="当前文本">
+        <div style="display:flex;align-items:center;gap:10px">
+            <ui-avatar z-bind:text="text"></ui-avatar>
+            <span style="font-size:13px;color:#8e8e93">text = <b z-bind="text"></b></span>
+        </div>
+    </ui-card>
+    <button class="ui-button ui-button-primary ui-button-medium" style="margin-top:10px" z-on:click="next">换一个人</button>
+</div>

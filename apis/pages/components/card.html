@@ -1,0 +1,125 @@
+<!--meta {"title": "Card 卡片 · ZipaperUI 文档", "desc": "Card 卡片的头部结构、hoverable 与 bordered 两个开关，以及「无头卡片」的写法。", "section": "components", "category": "display", "order": 1, "label": "Card 卡片", "tag": "ui-card", "model": "—", "summary": "最省事的容器：标题 + 副标题 + 右侧附加信息 + 一块正文插槽，hoverable / bordered 可关。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Card 卡片</span></div>
+<h1><em>Component</em>Card 卡片</h1>
+<p class="lede">数据展示批的第一个组件。头部三块内容（标题、副标题、右侧附加）全走 props，正文走默认插槽 —— 这样"有没有头"可以由数据决定，不用在模板里拼条件标签。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-card</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="card"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-card title="月度概览" subtitle="2026 年 11 月" extra="查看报表"&gt;
+    &lt;div&gt;正文随便放什么&lt;/div&gt;
+&lt;/ui-card&gt;
+
+&lt;!-- 没有 title / subtitle / extra 时，头部整块不渲染 --&gt;
+&lt;ui-card&gt;
+    &lt;div&gt;纯正文卡片&lt;/div&gt;
+&lt;/ui-card&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">正文只有默认插槽，没有 footer 插槽 —— 框架只支持默认插槽，底部操作区直接写在正文末尾即可。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>主标题，粗体一行。</td></tr>
+  <tr><td>subtitle</td><td><code>string</code></td><td><code>""</code></td><td>副标题，跟在标题后面小一号灰字。</td></tr>
+  <tr><td>extra</td><td><code>string</code></td><td><code>""</code></td><td>头部右侧的附加文字（"更多"、"查看报表"这类），纯文本。</td></tr>
+  <tr><td>hoverable</td><td><code>boolean</code></td><td><code>false</code></td><td>悬停时上浮 1px 并加阴影，用于可点击的卡片。</td></tr>
+  <tr><td>bordered</td><td><code>boolean</code></td><td><code>true</code></td><td>是否画 1px 边框；设为 <code>false</code> 只剩背景色。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>正文内容，包在 <code>.ui-card-body</code> 里，自带 16px 内边距。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-card title="月度概览" subtitle="2026 年 11 月" extra="查看报表"&gt;
+    &lt;div class="ui-card is-bordered"&gt;
+        &lt;div class="ui-card-head"&gt;
+            &lt;div class="ui-card-title"&gt;
+                &lt;span&gt;月度概览&lt;/span&gt;
+                &lt;span class="ui-card-subtitle"&gt;2026 年 11 月&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class="ui-card-extra"&gt;查看报表&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="ui-card-body"&gt;
+            &lt;div&gt;正文随便放什么&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-card&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-card {
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+
+.ui-card.is-bordered {
+    border: 1px solid #e5e5ea;
+}
+
+.ui-card.is-hoverable {
+    transition: transform .18s, box-shadow .18s;
+}
+
+.ui-card.is-hoverable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+}
+
+.ui-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 0;
+}
+
+.ui-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1c1c1e;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>头部显隐靠嵌套三元</b>：模板表达式不支持 <code>||</code>，所以"标题 / 副标题 / 附加信息有一个就显示头"只能写成 <code>ui.title ? true : (ui.subtitle ? true : (ui.extra ? true : false))</code>。</li>
+  <li><b>布尔属性请用 <code>z-bind</code></b>：写 <code>bordered="false"</code> 在 HTML 里仍是字符串 "false"，组件内部已做了归一化处理，但更稳的写法是 <code>z-bind:bordered="flag"</code>。</li>
+  <li><b>没有 <code>role</code> 和点击语义</b>：卡片本身不可点，需要可点击就在正文里放按钮，或把 <code>z-on:click</code> 挂在卡片内部元素上。</li>
+  <li><b>嵌套卡片</b>：内层建议 <code>bordered="false"</code> 或者关掉阴影，两层边框叠在一起视觉会很脏。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/tooltip.html"><span class="dir">← 上一篇</span><span class="name">Tooltip 文字提示</span></a>
+<a class="next" href="{{base}}components/avatar.html"><span class="dir">下一篇 →</span><span class="name">Avatar 头像</span></a>
+  </nav>

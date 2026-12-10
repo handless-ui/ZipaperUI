@@ -1,0 +1,107 @@
+.ui-search {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    background-color: #f2f2f7;
+    transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+
+.ui-search:focus-within {
+    background-color: #ffffff;
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-search-icon {
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.ui-search-icon::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #8e8e93;
+    border-radius: 50%;
+}
+
+.ui-search-icon::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 10px;
+    width: 6px;
+    height: 2px;
+    background-color: #8e8e93;
+    transform: rotate(45deg);
+}
+
+.ui-search-inner {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: #1c1c1e;
+    outline: none;
+}
+
+.ui-search-inner::placeholder {
+    color: #a1a1a6;
+}
+
+/* 原生 search 输入框自带的清除按钮会和我们的 × 撞车 */
+.ui-search-inner::-webkit-search-cancel-button {
+    display: none;
+}
+
+.ui-search-clear {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background-color: #c7c7cc;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.ui-search-small {
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 14px;
+}
+
+.ui-search-large {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 21px;
+}
+
+.ui-search.is-disabled {
+    background-color: #f2f2f7;
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.ui-search.is-disabled .ui-search-inner {
+    cursor: not-allowed;
+}

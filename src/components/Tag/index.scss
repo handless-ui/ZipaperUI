@@ -1,0 +1,59 @@
+/* 标签：一枚胶囊，默认主题给五种语义色 */
+.ui-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+
+    &.ui-tag-default {
+        background-color: #f2f3f5;
+        border-color: #e5e6eb;
+        color: #4e5969;
+    }
+
+    &.ui-tag-primary {
+        background-color: #eaf2ff;
+        border-color: #c5dcff;
+        color: #007aff;
+    }
+
+    &.ui-tag-success {
+        background-color: #eaf9ef;
+        border-color: #c3ecd2;
+        color: #1a9e4b;
+    }
+
+    &.ui-tag-warning {
+        background-color: #fff6e6;
+        border-color: #ffe0b2;
+        color: #d97a00;
+    }
+
+    &.ui-tag-danger {
+        background-color: #ffefee;
+        border-color: #ffd1ce;
+        color: #ff3b30;
+    }
+}
+
+.ui-tag-close {
+    display: inline-block;
+    margin-left: 2px;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1;
+    opacity: .6;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 1;
+    }
+}

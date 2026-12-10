@@ -1,0 +1,56 @@
+/* 空状态：CSS 画的纸盒插图 + 一句说明 + 可选的补充插槽 */
+.ui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 32px 16px;
+    color: #8e8e93;
+}
+
+/* 插图：一个 64×48 的圆角矩形 + 顶部一条"翻盖"线 */
+.ui-empty-icon {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 48px;
+    margin-bottom: 14px;
+    border: 1.5px dashed #c7c7cc;
+    border-radius: 8px;
+}
+
+.ui-empty-icon::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 12px;
+    right: 12px;
+    height: 10px;
+    border: 1.5px solid #d1d1d6;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+}
+
+.ui-empty-icon::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    width: 22px;
+    height: 2px;
+    margin-left: -11px;
+    background-color: #e5e5ea;
+    box-shadow: 0 6px 0 #e5e5ea;
+}
+
+.ui-empty-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    color: #8e8e93;
+}
+
+.ui-empty-extra {
+    margin-top: 14px;
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List 列表 · ZipaperUI 文档</title>
+<meta name="description" content="List 列表与 ListItem 行：分割线、箭头、可点击与禁用态，以及 click 事件的取数方式。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=99b91604">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/index.html" class="on">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.2.0</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
+    <div class="group">基础 · General</div><a href="../components/button.html" class=""><span class="n">01</span>Button 按钮</a><a href="../components/icon.html" class=""><span class="n">02</span>Icon 图标</a><a href="../components/tag.html" class=""><span class="n">03</span>Tag 标签</a><a href="../components/badge.html" class=""><span class="n">04</span>Badge 徽标</a><div class="group">布局 · Layout</div><a href="../components/space.html" class=""><span class="n">01</span>Space 间距</a><a href="../components/divider.html" class=""><span class="n">02</span>Divider 分割线</a><div class="group">表单录入 · Form</div><a href="../components/input.html" class=""><span class="n">01</span>Input 输入框</a><a href="../components/textarea.html" class=""><span class="n">02</span>Textarea 多行输入</a><a href="../components/input-number.html" class=""><span class="n">03</span>InputNumber 数字输入</a><a href="../components/slider.html" class=""><span class="n">04</span>Slider 滑块</a><a href="../components/rate.html" class=""><span class="n">05</span>Rate 评分</a><a href="../components/form.html" class=""><span class="n">06</span>Form 表单</a><a href="../components/search.html" class=""><span class="n">07</span>Search 搜索框</a><a href="../components/upload.html" class=""><span class="n">08</span>Upload 上传</a><a href="../components/select.html" class=""><span class="n">09</span>Select 选择器</a><div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a><a href="../components/segmented.html" class=""><span class="n">04</span>Segmented 分段控制器</a><div class="group">反馈 · Feedback</div><a href="../components/toast.html" class=""><span class="n">01</span>Toast 轻提示</a><a href="../components/modal.html" class=""><span class="n">02</span>Modal 弹窗</a><a href="../components/drawer.html" class=""><span class="n">03</span>Drawer 抽屉</a><a href="../components/loading.html" class=""><span class="n">04</span>Loading 加载</a><a href="../components/progress.html" class=""><span class="n">05</span>Progress 进度条</a><a href="../components/skeleton.html" class=""><span class="n">06</span>Skeleton 骨架屏</a><a href="../components/empty.html" class=""><span class="n">07</span>Empty 空状态</a><a href="../components/tooltip.html" class=""><span class="n">08</span>Tooltip 文字提示</a><div class="group">数据展示 · Display</div><a href="../components/card.html" class=""><span class="n">01</span>Card 卡片</a><a href="../components/avatar.html" class=""><span class="n">02</span>Avatar 头像</a><a href="../components/statistic.html" class=""><span class="n">03</span>Statistic 数值</a><a href="../components/list.html" class="on"><span class="n">04</span>List 列表</a><a href="../components/collapse.html" class=""><span class="n">05</span>Collapse 折叠面板</a><a href="../components/table.html" class=""><span class="n">06</span>Table 表格</a><a href="../components/timeline.html" class=""><span class="n">07</span>Timeline 时间线</a><div class="group">导航 · Navigation</div><a href="../components/breadcrumb.html" class=""><span class="n">01</span>Breadcrumb 面包屑</a><a href="../components/pagination.html" class=""><span class="n">02</span>Pagination 分页</a><a href="../components/steps.html" class=""><span class="n">03</span>Steps 步骤条</a><a href="../components/tabs.html" class=""><span class="n">04</span>Tabs 标签页</a><a href="../components/dropdown.html" class=""><span class="n">05</span>Dropdown 下拉菜单</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="../components/index.html">组件</a><span class="sep">/</span><a href="../components/index.html">数据展示</a><span class="sep">/</span><span>List 列表</span></div>
+<h1><em>Component</em>List 列表</h1>
+<p class="lede">列表拆成两个标签：<code>ui-list</code> 只管容器边框，<code>ui-list-item</code> 是行。行的文字全部来自 props 而不是插槽 —— 这样"标题 + 描述 + 右侧箭头"三块能待在同一行里，也不会因为插槽内容撑破省略号。</p>
+<div class="chips"><span class="chip">v0.2.0 起</span><span class="chip">数据展示</span><span class="chip">ui-list</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="list"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-list&gt;
+    &lt;ui-list-item title="账号与安全" description="手机号、密码、登录设备" arrow="true" clickable="true"
+                  z-on:click="onOpen"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="通知设置" description="推送、免打扰时段" arrow="true" clickable="true"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="关于" arrow="true" clickable="true"&gt;&lt;/ui-list-item&gt;
+&lt;/ui-list&gt;
+
+&lt;!-- 不要边框、不要分割线 --&gt;
+&lt;ui-list bordered="false"&gt;
+    &lt;ui-list-item title="第一行" divided="false"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="第二行" divided="false"&gt;&lt;/ui-list-item&gt;
+&lt;/ui-list&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">行的 <code>click</code> 事件回调拿到的是原生 <code>Event</code>，组件数据在 <code>event.data</code> 上。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-list</b></td></tr>
+  <tr><td>bordered</td><td><code>boolean</code></td><td><code>true</code></td><td>容器是否画 1px 外边框。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-list-item</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>主标题，单行，超长省略号。</td></tr>
+  <tr><td>description</td><td><code>string</code></td><td><code>""</code></td><td>标题下的灰字描述，单行省略；为空时不渲染。</td></tr>
+  <tr><td>arrow</td><td><code>boolean</code></td><td><code>false</code></td><td>右侧是否显示 chevron 箭头。</td></tr>
+  <tr><td>clickable</td><td><code>boolean</code></td><td><code>false</code></td><td>可点击：指针变手型、悬停有底色、箭头变蓝。</td></tr>
+  <tr><td>divided</td><td><code>boolean</code></td><td><code>true</code></td><td>是否画底部 1px 分割线；最后一行通常保持默认，靠视觉留白收尾。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后不响应点击（<code>click</code> 不派发）。</td></tr>
+  <tr><td>click</td><td><code>(event) =&gt; void</code></td><td>—</td><td>行被点击时触发（内部已 <code>stopPropagation</code>，不会重复计）。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-list&gt;
+    &lt;div class="ui-list is-bordered"&gt;
+        &lt;ui-list-item title="账号与安全" description="手机号、密码、登录设备" arrow="true"&gt;
+            &lt;div class="ui-list-item is-clickable is-divided"&gt;
+                &lt;div class="ui-list-main"&gt;
+                    &lt;div class="ui-list-title"&gt;账号与安全&lt;/div&gt;
+                    &lt;div class="ui-list-desc"&gt;手机号、密码、登录设备&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;i class="ui-list-arrow"&gt;&lt;/i&gt;
+            &lt;/div&gt;
+        &lt;/ui-list-item&gt;
+    &lt;/div&gt;
+&lt;/ui-list&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-list {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.ui-list.is-bordered {
+    border: 1px solid #e5e5ea;
+}
+
+.ui-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    transition: background-color .15s;
+}
+
+.ui-list-item.is-clickable:hover {
+    background-color: #f7f8fa;
+}
+
+.ui-list-item.is-divided {
+    border-bottom: 1px solid #f2f2f7;
+}
+
+/* 箭头用两条边框拼出来，不依赖字体图标 */
+.ui-list-arrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #c7c7cc;
+    border-right: 1.5px solid #c7c7cc;
+    transform: rotate(45deg);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>行文字是 props 不是插槽</b>：想在行里放自定义内容（头像、开关）目前做不到，只能等后续版本给 <code>ui-list-item</code> 加插槽。</li>
+  <li><b>内部点击已 <code>stopPropagation</code></b>：原生 click 停在行元素上，只由组件 <code>$emit</code> 派发合成事件 —— 否则宿主上的 <code>z-on:click</code> 会把同一次点击数两次。</li>
+  <li><b>分割线不会自动去掉最后一行</b>：<code>divided</code> 是逐行控制的，需要"末行无线"就手动给最后一行写 <code>divided="false"</code>。</li>
+  <li><b>布尔属性建议 <code>z-bind</code></b>：HTML 属性里的 <code>"false"</code> 是字符串，组件内部已用 <code>toBool()</code> 归一化，但动态开关请直接绑真布尔。</li>
+  <li><b>箭头颜色随可点击态变</b>：<code>is-clickable</code> 时 chevron 转品牌蓝 <code>#007aff</code>，禁用态没有额外灰化样式，需要自己加 class。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="../components/statistic.html"><span class="dir">← 上一篇</span><span class="name">Statistic 数值</span></a>
+<a class="next" href="../components/collapse.html"><span class="dir">下一篇 →</span><span class="name">Collapse 折叠面板</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/button.html">Button 按钮</a>
+        <a href="../components/card.html">Card 卡片</a>
+        <a href="../components/list.html">List 列表</a>
+        <a href="../components/collapse.html">Collapse 折叠面板</a>
+        <a href="../components/pagination.html">Pagination 分页</a>
+        <a href="../components/steps.html">Steps 步骤条</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=99b91604"></script>
+<script src="../assets/js/docs.js?v=99b91604"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

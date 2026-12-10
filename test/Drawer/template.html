@@ -1,0 +1,10 @@
+<h3>抽屉</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+    <ui-button type="primary" z-on:click="openRight">右侧抽屉</ui-button>
+    <ui-button type="ghost" z-on:click="openLeft">左侧抽屉</ui-button>
+</div>
+<div>open：<span z-bind="open ? 'true' : 'false'"></span> ／ placement：<span z-bind="placement"></span></div>
+
+<ui-drawer z-show="open" title="筛选" width="320" z-bind:placement="placement" footer="true" z-on:close="onClose" z-on:ok="onOk">
+    这里是抽屉正文，可以放筛选条件、详情信息或一整个表单。
+</ui-drawer>

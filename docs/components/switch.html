@@ -9,7 +9,7 @@
 
 
 <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
-<link rel="stylesheet" href="../assets/css/docs.css?v=9846f547">
+<link rel="stylesheet" href="../assets/css/docs.css?v=99b91604">
 </head>
 <body>
 <input type="checkbox" id="mnav" class="mnav-cb" hidden>
@@ -26,9 +26,10 @@
       <a href="../components/index.html" class="on">组件</a>
     </nav>
     <div class="spacer"></div>
-    <span class="ver">v0.1.2</span>
+    <span class="ver">v0.2.0</span>
     <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
   <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
 <label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
 <label class="m-scrim" for="mnav" aria-hidden="true"></label>
 
@@ -39,7 +40,7 @@
     <nav class="side-nav">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
     <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
-    <div class="group">选择 · Choice</div><a href="../components/switch.html" class="on"><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a>
+    <div class="group">基础 · General</div><a href="../components/button.html" class=""><span class="n">01</span>Button 按钮</a><a href="../components/icon.html" class=""><span class="n">02</span>Icon 图标</a><a href="../components/tag.html" class=""><span class="n">03</span>Tag 标签</a><a href="../components/badge.html" class=""><span class="n">04</span>Badge 徽标</a><div class="group">布局 · Layout</div><a href="../components/space.html" class=""><span class="n">01</span>Space 间距</a><a href="../components/divider.html" class=""><span class="n">02</span>Divider 分割线</a><div class="group">表单录入 · Form</div><a href="../components/input.html" class=""><span class="n">01</span>Input 输入框</a><a href="../components/textarea.html" class=""><span class="n">02</span>Textarea 多行输入</a><a href="../components/input-number.html" class=""><span class="n">03</span>InputNumber 数字输入</a><a href="../components/slider.html" class=""><span class="n">04</span>Slider 滑块</a><a href="../components/rate.html" class=""><span class="n">05</span>Rate 评分</a><a href="../components/form.html" class=""><span class="n">06</span>Form 表单</a><a href="../components/search.html" class=""><span class="n">07</span>Search 搜索框</a><a href="../components/upload.html" class=""><span class="n">08</span>Upload 上传</a><a href="../components/select.html" class=""><span class="n">09</span>Select 选择器</a><div class="group">选择 · Choice</div><a href="../components/switch.html" class="on"><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a><a href="../components/segmented.html" class=""><span class="n">04</span>Segmented 分段控制器</a><div class="group">反馈 · Feedback</div><a href="../components/toast.html" class=""><span class="n">01</span>Toast 轻提示</a><a href="../components/modal.html" class=""><span class="n">02</span>Modal 弹窗</a><a href="../components/drawer.html" class=""><span class="n">03</span>Drawer 抽屉</a><a href="../components/loading.html" class=""><span class="n">04</span>Loading 加载</a><a href="../components/progress.html" class=""><span class="n">05</span>Progress 进度条</a><a href="../components/skeleton.html" class=""><span class="n">06</span>Skeleton 骨架屏</a><a href="../components/empty.html" class=""><span class="n">07</span>Empty 空状态</a><a href="../components/tooltip.html" class=""><span class="n">08</span>Tooltip 文字提示</a><div class="group">数据展示 · Display</div><a href="../components/card.html" class=""><span class="n">01</span>Card 卡片</a><a href="../components/avatar.html" class=""><span class="n">02</span>Avatar 头像</a><a href="../components/statistic.html" class=""><span class="n">03</span>Statistic 数值</a><a href="../components/list.html" class=""><span class="n">04</span>List 列表</a><a href="../components/collapse.html" class=""><span class="n">05</span>Collapse 折叠面板</a><a href="../components/table.html" class=""><span class="n">06</span>Table 表格</a><a href="../components/timeline.html" class=""><span class="n">07</span>Timeline 时间线</a><div class="group">导航 · Navigation</div><a href="../components/breadcrumb.html" class=""><span class="n">01</span>Breadcrumb 面包屑</a><a href="../components/pagination.html" class=""><span class="n">02</span>Pagination 分页</a><a href="../components/steps.html" class=""><span class="n">03</span>Steps 步骤条</a><a href="../components/tabs.html" class=""><span class="n">04</span>Tabs 标签页</a><a href="../components/dropdown.html" class=""><span class="n">05</span>Dropdown 下拉菜单</a>
     </nav>
     <div class="side-cta">
       <b>快速上手</b>
@@ -91,10 +92,12 @@ export default defineElement({
 </table>
 </section>
 
+
+
 <section class="block">
   <div class="block-head"><span class="idx">§ 04</span><h2>插槽</h2></div>
   <div class="paper">
-  <p>开关只渲染一个 <code>div</code>，组件模板里没有 <code>&lt;slot&gt;</code>，所以宿主标签里的子节点不会出现在页面上。要配文字说明，在宿主模板里并排写一个普通标签就行：</p>
+  <p>开关只渲染一个 <code>div</code>，自己不输出插槽内容。要配文字说明，在宿主模板里并排写一个普通标签就行：</p>
 </div>
   <div class="paper" style="padding:0;border:0;background:none">
   <div class="code">
@@ -105,13 +108,13 @@ export default defineElement({
 ]}</pre></div>
 </div>
 </div>
-  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">不要指望往 <code>ui-switch</code> 里塞文字：那部分内容会被直接丢掉，不会渲染到轨道旁边。</p>
+  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">不要往 <code>ui-switch</code> 里塞子节点：它们会被渲染进组件根元素，和轨道、滑块挤在一起。</p>
 </section>
 
 <section class="block">
   <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
   <div class="paper" style="padding:0;border:0;background:none">
-  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">组件在 DOM 上只输出一个带状态 class 的容器，轨道与滑块都是这个容器的伪元素，样式全部作用在这里。</p>
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">组件在 DOM 上只输出一个带状态 class 的容器，样式全部作用在这里。</p>
   <div class="code">
   <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>&lt;div class="ui-switch on"&gt;&lt;/div&gt;
@@ -125,7 +128,7 @@ export default defineElement({
 <section class="block">
   <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
   <div class="paper" style="padding:0;border:0;background:none">
-  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">下面这段就是 <code>dist/index.css</code> 里对应组件的真实规则（由 <code>src/components/Switch/index.scss</code> 编译而来），没有删改。</p>
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">下面这段就是 <code>dist/index.css</code> 里对应组件的真实规则，没有删改。</p>
   <div class="code">
   <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>/* dist/index.css —— 开关 */
@@ -136,24 +139,17 @@ export default defineElement({
     width: 40px;
     height: 24px;
     display: inline-block;
+    box-sizing: content-box;
     border-radius: 12px;
-    border: 1px solid #dfdfdf;
-}
-
-.ui-switch::before {
-    content: " ";
-    background-color: #007aff;
-    height: 26px;
-    border-radius: 12px;
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    transition-property: width;
+    background-color: #e5e5ea;
+    border: 1px solid #e5e5ea;
+    transition-property: background-color, border-color;
     transition-duration: 300ms;
 }
 
 .ui-switch::after {
     content: " ";
+    box-sizing: content-box;
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -161,24 +157,23 @@ export default defineElement({
     box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
     position: absolute;
     top: 0;
+    left: 0;
     transition-property: left;
     transition-duration: 300ms;
 }
 
 .ui-switch.off {
-    background-color: #ffffff;
-}
-
-.ui-switch.off::before {
-    width: 25.6px;
+    background-color: #e5e5ea;
+    border-color: #e5e5ea;
 }
 
 .ui-switch.off::after {
     left: 0;
 }
 
-.ui-switch.on::before {
-    width: 41.6px;
+.ui-switch.on {
+    background-color: #007aff;
+    border-color: #007aff;
 }
 
 .ui-switch.on::after {
@@ -191,11 +186,7 @@ export default defineElement({
 <section class="block">
   <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
   <ul class="plain">
-  <li><b>状态在 class 上</b>：开、关分别对应根元素的 <code>on</code> / <code>off</code>，样式靠这两个类切分支，覆盖主题时对准它们改。</li>
-  <li><b>蓝底是「撑宽」出来的</b>：<code>::before</code> 是一块 26px 高、左上各溢出 1px 的蓝色圆角条，靠 <code>width</code> 从 25.6px 过渡到 41.6px 盖住轨道 —— 不是直接改 <code>background-color</code>。想换主色，改 <code>::before</code> 的 <code>background-color</code>；想换关态底色，改 <code>.off</code> 的 <code>background-color</code>。</li>
-  <li><b>滑块位移是算出来的常量</b>：<code>.on::after { left: 16px }</code> 等于「宽 40 − 滑块 24」，改尺寸时这两个数字要一起算。</li>
-  <li><b>没有 <code>disabled</code></b>：当前版本不提供禁用态属性，需要禁用时自己在宿主层拦掉点击，或覆盖样式降透明度。</li>
-  <li><b>不是原生 input</b>：渲染的是一个 <code>div</code>，不提供键盘操作与 <code>role="switch"</code>；需要无障碍支持时请在业务层补。</li>
+  <li><b>状态在 class 上</b>：开、关分别对应根元素的 <code>on</code> / <code>off</code>：关态是灰轨 <code>#e5e5ea</code>，开态是品牌蓝，覆盖主题时改这两条规则即可。</li><li><b>不是原生 input</b>：组件渲染的是一个 <code>div</code>，不提供键盘操作与 <code>role="switch"</code>；需要无障碍支持时请在业务层补。</li>
 </ul>
 </section>
 
@@ -204,15 +195,15 @@ export default defineElement({
   <div class="paper">
   <p>组件渲染的是普通 <code>div</code>，没有内置 <code>role</code>、<code>aria-checked</code> 与键盘操作。面向读屏与键盘用户时，建议在封装层补齐：</p>
   <ul class="plain">
-    <li>给容器补 <code>role="switch"</code>，并让它可聚焦（<code>tabindex="0"</code>）。</li>
-    <li>补 <code>aria-checked</code>，与 <code>z-model</code> 的值同步，并在 <code>Space</code> / <code>Enter</code> 上触发点击。</li>
-    <li>或直接使用原生 <code>input type="checkbox"</code> + 同款主题类，把交互交给浏览器。</li>
+    <li>给容器补 <code>role="switch"</code> / <code>role="radiogroup"</code> / <code>role="group"</code>。</li>
+    <li>补 <code>aria-checked</code>，并在 <code>Space</code> / <code>Enter</code> 上触发点击。</li>
+    <li>或直接使用原生 <code>input</code> + 同款主题类，把交互交给浏览器。</li>
   </ul>
 </div>
 </section>
 
 <nav class="pager">
-<a href="../components/index.html"><span class="dir">← 上一篇</span><span class="name">组件总览</span></a>
+<a href="../components/select.html"><span class="dir">← 上一篇</span><span class="name">Select 选择器</span></a>
 <a class="next" href="../components/radio.html"><span class="dir">下一篇 →</span><span class="name">Radio 单选</span></a>
   </nav>
 </main>
@@ -230,9 +221,12 @@ export default defineElement({
       </div>
       <div class="col">
         <h4>组件</h4>
-        <a href="../components/switch.html">Switch 开关</a>
-        <a href="../components/radio.html">Radio 单选</a>
-        <a href="../components/check.html">Check 多选</a>
+        <a href="../components/button.html">Button 按钮</a>
+        <a href="../components/card.html">Card 卡片</a>
+        <a href="../components/list.html">List 列表</a>
+        <a href="../components/collapse.html">Collapse 折叠面板</a>
+        <a href="../components/pagination.html">Pagination 分页</a>
+        <a href="../components/steps.html">Steps 步骤条</a>
         <a href="../components/index.html">全部组件</a>
       </div>
       <div class="col">
@@ -248,9 +242,10 @@ export default defineElement({
       </div>
     </div>
   </footer>
+
 <!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
-<script src="../assets/js/oipage-shader.min.js?v=9846f547"></script>
-<script src="../assets/js/docs.js?v=9846f547"></script>
+<script src="../assets/js/oipage-shader.min.js?v=99b91604"></script>
+<script src="../assets/js/docs.js?v=99b91604"></script>
 <script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
 
 </body>

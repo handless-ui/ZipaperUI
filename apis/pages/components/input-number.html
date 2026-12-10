@@ -1,0 +1,113 @@
+<!--meta {"title": "InputNumber 数字输入 · ZipaperUI 文档", "desc": "InputNumber 数字输入框的加减按钮、边界、步进与精度。", "section": "components", "category": "form", "order": 3, "label": "InputNumber 数字输入", "tag": "ui-input-number", "model": "number", "summary": "带加减按钮的数字输入，支持 min / max / step / precision 与键盘方向键。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>InputNumber 数字输入</span></div>
+<h1><em>Component</em>InputNumber 数字输入</h1>
+<p class="lede">左右两个加减按钮，中间是可自由输入的数字框。值同时满足两条纪律：**永远压在 <code>[min, max]</code> 里**，**永远按 <code>precision</code> 收敛小数位**。直接在框里敲字也允许，失焦时才做纠正。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-input-number</span><span class="chip">z-model number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="input-number"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-input-number
+    z-model="count"
+    min="1"
+    max="9"
+    step="2"&gt;&lt;/ui-input-number&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">属性传进来都是字符串，组件内部统一转数字；<code>z-model</code> 抛出去的却是 <code>number</code>，别在宿主里再 <code>parseInt</code> 一遍。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前值，配合 <code>z-model</code>。</td></tr>
+  <tr><td>min / max</td><td><code>number</code></td><td><code>-Infinity</code> / <code>Infinity</code></td><td>边界，加减与失焦都会压回区间。</td></tr>
+  <tr><td>step</td><td><code>number</code></td><td><code>1</code></td><td>每次点按钮、按方向键的步长。</td></tr>
+  <tr><td>precision</td><td><code>number</code></td><td><code>-1</code></td><td>小数位；<code>-1</code> 表示不主动收敛，正数按位 <code>toFixed</code>。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后按钮与输入都不响应。</td></tr>
+  <tr><td>input</td><td><code>(value: number) =&gt; void</code></td><td>—</td><td>点按钮、按键、失焦纠正时都会抛。</td></tr>
+  <tr><td>blur</td><td><code>(event) =&gt; void</code></td><td>—</td><td>失焦事件，此时值已纠正完。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-input-number&gt;
+    &lt;span class="ui-input-number"&gt;
+        &lt;button type="button" class="ui-input-number-btn ui-input-number-minus"&gt;−&lt;/button&gt;
+        &lt;input class="ui-input-number-inner" type="text"&gt;
+        &lt;button type="button" class="ui-input-number-btn ui-input-number-plus"&gt;+&lt;/button&gt;
+    &lt;/span&gt;
+&lt;/ui-input-number&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-input-number {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 34px;
+    border: 1px solid #d1d1d6;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ui-input-number:focus-within {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-input-number-btn {
+    flex: none;
+    width: 30px;
+    height: 100%;
+    border: 0;
+    background-color: #f2f2f7;
+    cursor: pointer;
+}
+
+.ui-input-number-inner {
+    width: 60px;
+    border: 0;
+    text-align: center;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>输入框是 text，不是 number</b>：原生 <code>number</code> 在中文输入法、<code>e</code>、前导零上表现不一致，这里用文本框接住，失焦时再收敛。</li>
+  <li><b>失焦才纠正</b>：输入过程中不打断用户；想边输边校验请监听 <code>input</code> 自己判断。</li>
+  <li><b>顶到边界也会抛事件</b>：例如已经在 <code>max</code> 上继续点 +，值不变但仍会抛一次 <code>input</code> 用于把半截文本纠正回数字。</li>
+  <li><b>精度与浮点误差</b>：<code>precision</code> 为 <code>-1</code> 时用 6 位收敛，避免 <code>0.1 + 0.2</code> 变成 <code>0.30000000000000004</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/textarea.html"><span class="dir">← 上一篇</span><span class="name">Textarea 多行输入</span></a>
+<a class="next" href="{{base}}components/slider.html"><span class="dir">下一篇 →</span><span class="name">Slider 滑块</span></a>
+  </nav>

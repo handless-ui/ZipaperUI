@@ -1,0 +1,113 @@
+<!--meta {"title": "Statistic 数值 · ZipaperUI 文档", "desc": "Statistic 数值：千分位、小数位、前后缀，以及数值实时更新时的格式化行为。", "section": "components", "category": "display", "order": 3, "label": "Statistic 数值", "tag": "ui-statistic", "model": "number", "summary": "一个大号等宽数字配小号标题，自动千分位与固定小数位，前后缀贴数字排列。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Statistic 数值</span></div>
+<h1><em>Component</em>Statistic 数值</h1>
+<p class="lede">格式化只做一次、结果存进一个 ref：千分位与 <code>toFixed</code> 都在 <code>refresh()</code> 里算，数字节点只绑这个 ref —— 所以改 <code>value</code> 不会出现"数字变了、小数位没变"的半截状态。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-statistic</span><span class="chip">绑定值：number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="statistic"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-statistic title="总销售额" value="12345.678" prefix="¥" precision="2"&gt;&lt;/ui-statistic&gt;
+&lt;!-- 渲染：¥ 12,345.68 --&gt;
+
+&lt;ui-statistic title="订单量" value="12345" suffix="次"&gt;&lt;/ui-statistic&gt;
+&lt;!-- 渲染：12,345 次 --&gt;
+
+&lt;ui-statistic title="编号" value="20261121" separator="false"&gt;&lt;/ui-statistic&gt;
+&lt;!-- 渲染：20261121（不加千分位） --&gt;
+
+&lt;!-- 跟随数据变化 --&gt;
+&lt;ui-statistic title="在线人数" z-bind:value="online"&gt;&lt;/ui-statistic&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">数字部分用 <code>font-variant-numeric: tabular-nums</code>，等宽，数值上下跳动时不会左右抖。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>数字上方的小标题；为空时不渲染标题行。</td></tr>
+  <tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>数值。非数字（<code>NaN</code>、空串）统一按 <code>0</code> 处理。</td></tr>
+  <tr><td>precision</td><td><code>number</code></td><td><code>0</code></td><td>小数位数，内部用 <code>toFixed</code>，上限截到 10 位。</td></tr>
+  <tr><td>prefix</td><td><code>string</code></td><td><code>""</code></td><td>数字左侧的符号（币种、单位）。</td></tr>
+  <tr><td>suffix</td><td><code>string</code></td><td><code>""</code></td><td>数字右侧的单位（次、人、%）。</td></tr>
+  <tr><td>separator</td><td><code>boolean</code></td><td><code>true</code></td><td>是否加千分位逗号；只作用于整数部分，小数部分原样保留。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-statistic title="总销售额" value="12345.678" prefix="¥" suffix="元" precision="2"&gt;
+    &lt;div class="ui-statistic"&gt;
+        &lt;div class="ui-statistic-title"&gt;总销售额&lt;/div&gt;
+        &lt;div class="ui-statistic-value"&gt;
+            &lt;span class="ui-statistic-prefix"&gt;¥&lt;/span&gt;
+            &lt;span class="ui-statistic-number"&gt;12,345.68&lt;/span&gt;
+            &lt;span class="ui-statistic-suffix"&gt;元&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-statistic&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-statistic-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    color: #1c1c1e;
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-statistic-number {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.ui-statistic-prefix,
+.ui-statistic-suffix {
+    font-size: 13px;
+    color: #8e8e93;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>千分位是正则加逗号</b>：<code>/\B(?=(\d{3})+(?!\d))/g</code> 只作用在整数段，负数（<code>-12345</code>）会得到 <code>-12,345</code>。</li>
+  <li><b><code>precision</code> 是"补齐 + 截断"</b>：<code>12345.678</code> 配 <code>precision="2"</code> 是 <code>12,345.68</code>，不是四舍五入到整数；<code>precision="0"</code> 则直接没有小数点。</li>
+  <li><b><code>separator</code> 由自定义 watcher 管</b>：它同时要触发重新格式化，所以不在 <code>syncProps</code> 列表里 —— 两边都挂会被后挂的覆盖，初值就不刷新了。</li>
+  <li><b>超过 10 位小数会被截</b>：<code>toFixed</code> 上限按 10 处理，避免传错精度导致异常。</li>
+  <li><b>数字不参与 <code>z-model</code></b>：这是展示组件，<code>z-bind:value</code> 单向绑定就够了。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/avatar.html"><span class="dir">← 上一篇</span><span class="name">Avatar 头像</span></a>
+<a class="next" href="{{base}}components/list.html"><span class="dir">下一篇 →</span><span class="name">List 列表</span></a>
+  </nav>

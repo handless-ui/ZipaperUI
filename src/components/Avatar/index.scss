@@ -1,0 +1,50 @@
+/* 头像：圆形默认，方形可选；图片裁满容器 */
+.ui-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #eef0f4;
+    color: #6b7280;
+    font-weight: 600;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.ui-avatar.is-square {
+    border-radius: 6px;
+}
+
+.ui-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ui-avatar-text {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.ui-avatar-small {
+    width: 28px;
+    height: 28px;
+}
+
+.ui-avatar-small .ui-avatar-text {
+    font-size: 12px;
+}
+
+.ui-avatar-large {
+    width: 56px;
+    height: 56px;
+}
+
+.ui-avatar-large .ui-avatar-text {
+    font-size: 20px;
+}

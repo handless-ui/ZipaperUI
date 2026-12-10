@@ -1,16 +1,16 @@
 <!--meta {"title": "样式与定制 · ZipaperUI 文档", "desc": "ZipaperUI 默认主题的选择器、换主色、改尺寸与深色模式做法。", "section": "guide", "demos": false}-->
 <div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>样式与定制</span></div>
 <h1><em>Guide 02</em>样式与定制</h1>
-<p class="lede">默认主题只有一份 CSS，三个组件各成一段。它写了什么、怎么改、改的时候要注意哪些像素关系，这一页讲清楚。</p>
-<div class="chips"><span class="chip">三段 CSS</span><span class="chip">选择器驱动</span><span class="chip">无 CSS 变量</span></div>
+<p class="lede">默认主题只有一份 CSS（未压缩 51.8 KB，压缩后约 12.2 KB）。它写了什么、怎么改、改的时候要注意哪些像素关系，这一页讲清楚。</p>
+<div class="chips"><span class="chip">51.8 KB</span><span class="chip">选择器驱动</span><span class="chip">无 CSS 变量</span></div>
 
 <section class="block">
   <div class="block-head"><span class="idx">§ 01</span><h2>index.css 里到底写了什么</h2></div>
   <div class="paper">
-  <p>每个组件各占一段，全部靠 class 选择器与伪元素实现，<b>没有开放任何 CSS 自定义属性</b>。想改就覆盖同名选择器，或者干脆不引默认主题、自己写一份。</p>
+  <p>每个组件各一段，全部靠 class 选择器与伪元素实现，只有徽标留了一个 <code>--ui-badge-color</code> 自定义属性，其余没有给宿主留可调参数。想改就覆盖同名选择器。</p>
   <table class="tbl">
   <thead><tr><th>选择器</th><th>作用</th></tr></thead>
-  <tbody><tr><td><code>.ui-switch</code></td><td>40 × 24 的轨道，1px <code>#dfdfdf</code> 边框，圆角 12，<code>inline-block</code>。</td></tr><tr><td><code>.ui-switch::before</code></td><td>蓝色底条，26px 高、左上各溢出 1px，靠 <code>width</code> 过渡做「填充」效果。</td></tr><tr><td><code>.ui-switch::after</code></td><td>24px 白色圆形滑块，带 1px 阴影，靠 <code>left</code> 过渡移动。</td></tr><tr><td><code>.ui-switch.on</code> / <code>.ui-switch.off</code></td><td>开态底条 41.6px、滑块 <code>left: 16px</code>；关态底色 <code>#fff</code>、底条 25.6px、滑块归位 0。</td></tr><tr><td><code>.ui-radio-group .ui-radio</code> / <code>.ui-check-group .ui-check</code></td><td><code>inline-flex</code> 垂直居中，<code>cursor: pointer</code>，禁掉文字选中。</td></tr><tr><td><code>.ui-radio-icon</code></td><td>16 × 16 圆形描边盒（<code>content-box</code>，2px 边框画在外侧），左右各留 10px / 3px。</td></tr><tr><td><code>.ui-radio.checked .ui-radio-icon::after</code></td><td>10 × 10 实心点，<code>inset: 0</code> + <code>margin: auto</code> 在描边盒内居中。</td></tr><tr><td><code>.ui-check-icon</code></td><td>16 × 16 圆角方块（<code>content-box</code>），5px 圆角，2px 蓝边。</td></tr><tr><td><code>.ui-check.checked .ui-check-icon::after</code></td><td>4 × 8 的盒子，两条 2px <code>border</code> 旋转 45&deg; 成勾，同样 <code>inset</code> + <code>margin: auto</code> 居中。</td></tr></tbody>
+  <tbody><tr><td><code>.ui-switch</code></td><td>40 × 24 的轨道，content-box，1px 边框，圆角 12；关态底色 <code>#e5e5ea</code>。</td></tr><tr><td><code>.ui-switch::after</code></td><td>24px 白色滑块，靠 <code>left</code> 位移。</td></tr><tr><td><code>.ui-switch.on</code></td><td>开态：轨道与边框转品牌蓝，滑块移到 <code>left: 16px</code>。</td></tr><tr><td><code>.ui-switch.off</code></td><td>关态：灰轨，滑块归位 <code>left: 0</code>。</td></tr><tr><td><code>.ui-radio-icon</code></td><td>16 × 16 圆形描边盒，2px 蓝边，左右各留 10px / 3px。</td></tr><tr><td><code>.checked .ui-radio-icon::after</code></td><td>10 × 10 实心点，<code>inset: 0</code> + <code>margin: auto</code> 在图标内居中。</td></tr><tr><td><code>.ui-check-icon</code></td><td>16 × 16 圆角方块，5px 圆角。</td></tr><tr><td><code>.checked .ui-check-icon::after</code></td><td>两条 2px border 旋转 45&deg; 得到的勾，同样居中。</td></tr><tr><td><code>.ui-radio / .ui-check</code></td><td><code>inline-flex</code> 垂直居中，鼠标指针为 <code>pointer</code>。</td></tr><tr><td><code>.ui-button</code></td><td>原生 <code>button</code>，<code>inline-flex</code> 居中；三档高度 28 / 34 / 42px，四种类型由 <code>.ui-button-primary</code> 等修饰类切换配色。</td></tr><tr><td><code>.ui-icon</code></td><td>行内 <code>i</code>，宽高由内联 <code>style</code> 给出，图形用伪元素画，颜色继承 <code>currentColor</code>。</td></tr><tr><td><code>.ui-tag</code></td><td>22px 高胶囊，<code>.ui-tag-close</code> 是右侧 × 按钮。</td></tr><tr><td><code>.ui-badge-count / .ui-badge-dot</code></td><td>绝对定位的角标，颜色取 <code>var(--ui-badge-color, #ff3b30)</code>。<code>.ui-badge</code> 自身需要 <code>position: relative</code> 才能定位。</td></tr><tr><td><code>.ui-space</code></td><td><code>display: flex</code>，间距靠 <code>gap</code> 内联样式；子节点用 <code>display: contents</code> 参与 flex 布局。</td></tr><tr><td><code>.ui-divider</code></td><td>横线是 <code>border-top</code>，带文字时用左右伪元素各画半段；竖线只画 <code>border-left</code>。</td></tr><tr><td><code>.ui-input</code></td><td><code>inline-flex</code> 外壳，聚焦时由 <code>:focus-within</code> 画 2px 蓝色聚焦环；内部 <code>.ui-input-inner</code> 去掉了原生边框。</td></tr><tr><td><code>.ui-textarea-inner</code></td><td>多行文本域，<code>resize: vertical</code>；聚焦时边框转蓝并加 3px 半透明光环。</td></tr><tr><td><code>.ui-input-number</code></td><td>34px 高的组合控件，左右两个 30px 按钮用 <code>#f2f2f7</code> 底色，中间输入框 <code>text-align: center</code>。</td></tr><tr><td><code>.ui-slider-inner</code></td><td>原生 <code>range</code>，配色只给 <code>accent-color: #007aff</code>，轨道形态交给浏览器。</td></tr><tr><td><code>.ui-rate-item</code></td><td>20px 的 ★ 字符，默认 <code>#d1d1d6</code>，选中加 <code>.on</code> 转 <code>#ffb400</code>。</td></tr><tr><td><code>.ui-segmented</code></td><td><code>#f2f2f7</code> 底槽 + 8px 圆角，选中项是白底、蓝字、1px 内阴影。</td></tr><tr><td><code>.ui-form-item</code></td><td>横向 flex，标签宽 <code>var(--ui-form-label-width, 96px)</code>，由表单写在根节点的自定义属性统一控制；错误文案 12px 红字。</td></tr><tr><td><code>.ui-search</code></td><td>34px 高胶囊，<code>#f2f2f7</code> 底；放大镜是两个伪元素拼的圆环 + 45° 短柄。</td></tr><tr><td><code>.ui-upload-trigger</code></td><td>虚线边框触发区，hover 转主色；文件名列表用 1px 实线包一层。</td></tr><tr><td><code>.ui-select-drop</code></td><td>绝对定位面板，<code>.is-open</code> 才 <code>display:block</code>；<code>max-height</code> 208px 滚动。</td></tr><tr><td><code>.ui-option</code></td><td>30px 行，选中项主色加粗 + 6% 主色底。</td></tr><tr><td><code>.ui-modal-mask</code> / <code>.ui-drawer-mask</code></td><td>固定全屏遮罩，<code>rgba(0,0,0,.45)</code>，<code>z-index: 2000</code>；入场动画 <code>ui-mask-in</code>。</td></tr><tr><td><code>.ui-toast</code></td><td>固定在 <code>top:16%</code> 居中，<code>z-index: 3000</code>，左 3px 色条按 <code>type</code> 变色。</td></tr><tr><td><code>.ui-loading-spinner</code></td><td>18px 圆环，`currentColor` 描边，<code>ui-loading-spin</code> 800ms 匀速旋转。</td></tr><tr><td><code>.ui-progress-bar</code></td><td>宽度由 style 驱动，<code>transition: width .3s</code> 负责平滑；不确定态固定 30% 来回滑。</td></tr><tr><td><code>.ui-skeleton-line</code></td><td>12px 灰块，宽度由 <code>w1</code>~<code>w5</code> 五个 class 控制。</td></tr><tr><td><code>.ui-tooltip-bubble</code></td><td>挂在 body 上的固定定位气泡，<code>z-index: 4000</code>；箭头由 <code>::after</code> 的 5px 透明边框拼成，按方向换色边。</td></tr><tr><td><code>.ui-card</code> / <code>.ui-card-head</code> / <code>.ui-card-body</code></td><td>白底圆角容器，1px 边框靠 <code>.is-bordered</code>；头部 <code>flex</code> 两端对齐，正文 16px 内边距；<code>.is-hoverable</code> 上浮 1px + 阴影过渡。</td></tr><tr><td><code>.ui-avatar</code></td><td>40 × 40 圆形（<code>.is-square</code> 转 6px 圆角），<code>overflow: hidden</code>；<code>.ui-avatar-small</code> 28px、<code>.ui-avatar-large</code> 56px；图片 <code>object-fit: cover</code>。</td></tr><tr><td><code>.ui-statistic-number</code></td><td>28px 大号数字，<code>font-variant-numeric: tabular-nums</code> 等宽；前后缀 13px 灰字，靠 <code>.ui-statistic-value</code> 的 flex <code>baseline</code> 贴住数字。</td></tr><tr><td><code>.ui-list</code> / <code>.ui-list-item</code></td><td>圆角白底，<code>.is-bordered</code> 画外框；行高 48px、内边距 <code>10px 14px</code>，<code>.is-divided</code> 画 1px 底边，<code>.is-clickable</code> 悬停底色 + 箭头转蓝。</td></tr><tr><td><code>.ui-list-arrow</code></td><td>右侧 7 × 7 的 chevron，由两条 1.5px border 旋转 45° 拼成，不依赖字体图标。</td></tr><tr><td><code>.ui-collapse</code> / <code>.ui-collapse-item</code></td><td>圆角白底外框，头部 48px 起、上下 10px / 左右 14px，相邻面板用 1px 分割线；<code>.is-open</code> 时箭头转 90°，<code>.is-disabled</code> 灰化且不可点。</td></tr><tr><td><code>.ui-breadcrumb-item</code></td><td>分隔符由 <code>::after</code> 读 <code>var(--ui-breadcrumb-sep)</code> 画在右侧 4px 处，最后一项清空；<code>.is-link</code> 悬停转主色，<code>.is-plain</code> 关掉指针事件。</td></tr><tr><td><code>.ui-pagination-item</code> / <code>.ui-pagination-btn</code></td><td>32px 小方块，8px 圆角、1px 边框；<code>.is-on</code> 主色底白字，<code>.is-disabled</code> 灰字 + <code>pointer-events: none</code>；页码间距 6px。</td></tr><tr><td><code>.ui-step-icon</code> / <code>.ui-step-line</code></td><td>图标 22px 空心圆（<code>content-box</code>），线是 1px 绝对定位：横排从图标右侧拉到下一项，竖排改为 1px 宽竖线；<code>is-finish</code> 时线转浅蓝。</td></tr></tbody>
 </table>
 </div>
 </section>
@@ -18,12 +18,13 @@
 <section class="block">
   <div class="block-head"><span class="idx">§ 02</span><h2>换主色</h2></div>
   <div class="paper">
-  <p>默认主色是 <code>#007aff</code>，它出现在：开关的蓝色底条、单选的描边与实心点、多选的描边与勾。换色时把这五处一起改；开关的关态底色与边框（<code>#fff</code> / <code>#dfdfdf</code>）保持不动。</p>
+  <p>默认主色是 <code>#007aff</code>，它出现在开关的开态底、单选的描边与实心点、多选的描边与勾、按钮的 primary 类型、输入框与多行输入的聚焦态、数字输入的聚焦环、滑块的 <code>accent-color</code>、分段控制器的选中文字。换色时把这些声明一起改，关态灰轨保持不动。</p>
   <div class="code">
   <div class="code-head"><span class="file">brand.css</span><button class="copy" data-copy="">复制</button></div>
-  <div class="code-body"><pre>/* 开关：蓝条换色，滑块与边框不动 */
-.ui-switch::before {
+  <div class="code-body"><pre>/* 开关：关态灰轨保留，只换开态 */
+.ui-switch.on {
     background-color: #16a34a;
+    border-color: #16a34a;
 }
 
 /* 单选：描边 + 选中点 */
@@ -34,23 +35,22 @@
     background-color: #16a34a;
 }
 
-/* 多选：描边 + 勾（勾是两条 border，改这两条边的颜色） */
+/* 多选：描边 + 勾（勾由 border 画出，改 border 颜色） */
 .ui-check-group .ui-check &gt; .ui-check-icon {
     border-color: #16a34a;
 }
 .ui-check-group .ui-check.checked &gt; .ui-check-icon::after {
-    border-right-color: #16a34a;
+    border-left-color: #16a34a;
     border-bottom-color: #16a34a;
 }</pre></div>
 </div>
-  <p style="margin-top:12px;color:var(--ink-3);font-size:13px">单选点用的是 <code>background-color</code>（实心盒子），多选勾用的是 <code>border-color</code>（两条边），两者别混。</p>
 </div>
 </section>
 
 <section class="block">
   <div class="block-head"><span class="idx">§ 03</span><h2>改尺寸</h2></div>
   <div class="paper">
-  <p>开关的滑块位移是算出来的常量：<code>.on::after { left: 16px }</code> 等于「宽 40 − 滑块 24」。改尺寸时这几个数字要一起算，另外别忘 <code>::before</code> 的宽度也是手算的（41.6 / 25.6，含 1px 溢出）。</p>
+  <p>滑块位移是算出来的常量：<code>.on::after { left: 16px }</code> 等于「内容宽 40 − 滑块 24」。改尺寸时这三个数字要一起算；容器是 content-box，1px 边框在 40 之外。</p>
   <div class="code">
   <div class="code-head"><span class="file">switch.css</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>/* 48 × 28 的开关：位移 = 48 - 28 = 20 */
@@ -59,41 +59,34 @@
     height: 28px;
     border-radius: 14px;
 }
-.ui-switch::before {
-    height: 30px;          /* 28 + 上下各 1px 溢出 */
-    border-radius: 14px;
-}
-.ui-switch.off::before { width: 29.6px; }
-.ui-switch.on::before  { width: 49.6px; }
 .ui-switch::after {
     width: 28px;
     height: 28px;
 }
 .ui-switch.on::after { left: 20px; }</pre></div>
 </div>
-  <p style="margin-top:12px">单选与多选的图标是 16px 描边盒（边框画在 16px 之外），改大小时记得同步 <code>margin-left</code>，否则文字会贴着图标。选中点与勾都是用 <code>inset: 0</code> + <code>margin: auto</code> 居中的，改图标尺寸后不用重算偏移。</p>
+  <p style="margin-top:12px">单选与多选的图标是 16px 描边盒，改大小时记得同步 <code>margin-left</code>，否则文字会贴着图标。</p>
 </div>
 </section>
 
 <section class="block">
   <div class="block-head"><span class="idx">§ 04</span><h2>深色模式</h2></div>
   <div class="paper">
-  <p>主题里没有深色变量，深色需要用宿主的选择器覆盖。关态底色、图标描边、文字颜色是三个要点。</p>
+  <p>主题里没有深色变量，深色需要用宿主的选择器覆盖。轨道底色、滑块阴影、文字颜色是三个要点。</p>
   <div class="code">
   <div class="code-head"><span class="file">dark.css</span><button class="copy" data-copy="">复制</button></div>
   <div class="code-body"><pre>@media (prefers-color-scheme: dark) {
     .ui-switch {
+        background-color: #3a3a3c;
         border-color: #3a3a3c;
     }
     .ui-switch.off {
         background-color: #3a3a3c;
+        border-color: #3a3a3c;
     }
     .ui-switch::after {
+        background-color: #f2f2f7;
         box-shadow: 0 1px 3px rgba(0, 0, 0, .6);
-    }
-    .ui-radio-group .ui-radio &gt; .ui-radio-icon,
-    .ui-check-group .ui-check &gt; .ui-check-icon {
-        border-color: #0a84ff;
     }
 }</pre></div>
 </div>
@@ -101,19 +94,14 @@
 </section>
 
 <section class="block">
-  <div class="block-head"><span class="idx">§ 05</span><h2>三个容易踩的坑</h2></div>
+  <div class="block-head"><span class="idx">§ 05</span><h2>两个容易踩的坑</h2></div>
   <div class="callout">
   <b>1. 主题里写死了像素，不是变量。</b>
-  开关的 40 × 24、滑块 24、位移 16、底条 41.6 / 25.6，单选 / 多选图标 16 加 2px 边框，都是固定值。改尺寸要成套改，否则滑块越界、勾不居中。
+  开关的 40 × 24、滑块 24 与位移 16，单选 / 多选图标 16 加 2px 边框，都是固定值。改尺寸要成套改，否则滑块越界、勾不居中。
 </div>
 <div class="callout" style="margin-top:12px">
-  <b>2. 全局 <code>box-sizing</code> 已经不再是问题。</b>
-  单选点与多选图标都显式声明了 <code>box-sizing: content-box</code>，宿主即使写了 <code>* { box-sizing: border-box }</code>，16px 也不会被 2px 边框吃掉，选中点与勾不会偏移。
-  旧版本没有这句声明，在 border-box 环境下会出现选中点贴边、勾溢出的情况 —— 现在不用再给宿主打补丁。
-</div>
-<div class="callout" style="margin-top:12px">
-  <b>3. 关态开关的蓝条会露出一点边。</b>
-  关态是靠 <code>.off::before</code> 把蓝条收窄到 25.6px、再由 24px 的白色滑块压上去实现的，滑块右侧理论上还能看到约 1.6px 的蓝色。默认尺寸下几乎看不出来，放大开关或改滑块尺寸后会变明显 —— 这时直接把 <code>.ui-switch.off::before</code> 的 <code>background-color</code> 改成关态底色即可。
+  <b>2. 全局 border-box 已经不再是问题。</b>
+  图标与开关都显式声明了 <code>box-sizing: content-box</code>，宿主即使写了 <code>* { box-sizing: border-box }</code> 也不会把内容区算窄。旧版本没有这句声明，在 border-box 环境下选中点与勾会偏移 —— 这是 v0.2.0 修掉的问题。
 </div>
 <div class="paper" style="margin-top:16px">
   <p>文档站自身没有做全局 <code>box-sizing</code> 重置，只在文档自己的盒子上局部启用，与真实宿主环境保持隔离。</p>

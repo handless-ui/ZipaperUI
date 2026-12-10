@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search 搜索框 · ZipaperUI 文档</title>
+<meta name="description" content="Search 搜索框的回车搜索、清空按钮与尺寸。">
+
+
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../assets/css/docs.css?v=99b91604">
+</head>
+<body>
+<input type="checkbox" id="mnav" class="mnav-cb" hidden>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="mark"><img class="brand-logo" src="../assets/img/logo.svg" alt="ZipaperUI"></span>
+      <span class="brand-name">ZipaperUI</span>
+      <span class="brand-sub">/ docs</span>
+    </a>
+    <nav class="nav">
+      <a href="../index.html" class="">概览</a>
+      <a href="../guide/installation.html" class="">指南</a>
+      <a href="../components/index.html" class="on">组件</a>
+    </nav>
+    <div class="spacer"></div>
+    <span class="ver">v0.2.0</span>
+    <a class="gh" href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub ↗</a>
+  <label class="m-burger" for="mnav" aria-label="打开文档导航"><i></i><i></i><i></i></label></header>
+
+<label class="m-drawer-close" for="mnav" aria-label="关闭导航">✕</label>
+<label class="m-scrim" for="mnav" aria-hidden="true"></label>
+
+<div class="doc-stage">
+
+<div class="docs-shell">
+<aside class="side">
+    <nav class="side-nav">
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与引入</a><a href="../guide/styling.html" class=""><span class="n">02</span>样式与定制</a><a href="../guide/changelog.html" class=""><span class="n">03</span>更新日志</a>
+    <div class="group">组件</div><a href="../components/index.html" class=""><span class="n">00</span>组件总览</a>
+    <div class="group">基础 · General</div><a href="../components/button.html" class=""><span class="n">01</span>Button 按钮</a><a href="../components/icon.html" class=""><span class="n">02</span>Icon 图标</a><a href="../components/tag.html" class=""><span class="n">03</span>Tag 标签</a><a href="../components/badge.html" class=""><span class="n">04</span>Badge 徽标</a><div class="group">布局 · Layout</div><a href="../components/space.html" class=""><span class="n">01</span>Space 间距</a><a href="../components/divider.html" class=""><span class="n">02</span>Divider 分割线</a><div class="group">表单录入 · Form</div><a href="../components/input.html" class=""><span class="n">01</span>Input 输入框</a><a href="../components/textarea.html" class=""><span class="n">02</span>Textarea 多行输入</a><a href="../components/input-number.html" class=""><span class="n">03</span>InputNumber 数字输入</a><a href="../components/slider.html" class=""><span class="n">04</span>Slider 滑块</a><a href="../components/rate.html" class=""><span class="n">05</span>Rate 评分</a><a href="../components/form.html" class=""><span class="n">06</span>Form 表单</a><a href="../components/search.html" class="on"><span class="n">07</span>Search 搜索框</a><a href="../components/upload.html" class=""><span class="n">08</span>Upload 上传</a><a href="../components/select.html" class=""><span class="n">09</span>Select 选择器</a><div class="group">选择 · Choice</div><a href="../components/switch.html" class=""><span class="n">01</span>Switch 开关</a><a href="../components/radio.html" class=""><span class="n">02</span>Radio 单选</a><a href="../components/check.html" class=""><span class="n">03</span>Check 多选</a><a href="../components/segmented.html" class=""><span class="n">04</span>Segmented 分段控制器</a><div class="group">反馈 · Feedback</div><a href="../components/toast.html" class=""><span class="n">01</span>Toast 轻提示</a><a href="../components/modal.html" class=""><span class="n">02</span>Modal 弹窗</a><a href="../components/drawer.html" class=""><span class="n">03</span>Drawer 抽屉</a><a href="../components/loading.html" class=""><span class="n">04</span>Loading 加载</a><a href="../components/progress.html" class=""><span class="n">05</span>Progress 进度条</a><a href="../components/skeleton.html" class=""><span class="n">06</span>Skeleton 骨架屏</a><a href="../components/empty.html" class=""><span class="n">07</span>Empty 空状态</a><a href="../components/tooltip.html" class=""><span class="n">08</span>Tooltip 文字提示</a><div class="group">数据展示 · Display</div><a href="../components/card.html" class=""><span class="n">01</span>Card 卡片</a><a href="../components/avatar.html" class=""><span class="n">02</span>Avatar 头像</a><a href="../components/statistic.html" class=""><span class="n">03</span>Statistic 数值</a><a href="../components/list.html" class=""><span class="n">04</span>List 列表</a><a href="../components/collapse.html" class=""><span class="n">05</span>Collapse 折叠面板</a><a href="../components/table.html" class=""><span class="n">06</span>Table 表格</a><a href="../components/timeline.html" class=""><span class="n">07</span>Timeline 时间线</a><div class="group">导航 · Navigation</div><a href="../components/breadcrumb.html" class=""><span class="n">01</span>Breadcrumb 面包屑</a><a href="../components/pagination.html" class=""><span class="n">02</span>Pagination 分页</a><a href="../components/steps.html" class=""><span class="n">03</span>Steps 步骤条</a><a href="../components/tabs.html" class=""><span class="n">04</span>Tabs 标签页</a><a href="../components/dropdown.html" class=""><span class="n">05</span>Dropdown 下拉菜单</a>
+    </nav>
+    <div class="side-cta">
+      <b>快速上手</b>
+      <code>npm i --save zipaper-ui</code>
+      <a href="../guide/installation.html">三分钟接入 →</a>
+    </div>
+    <div class="note">ZipaperUI 只为 Zipaper 服务。<br>组件按分类归纳，加组件只要加一个页面。</div>
+  </aside>
+<main class="doc-main" id="main">
+<div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><a href="../components/index.html">组件</a><span class="sep">/</span><a href="../components/index.html">表单录入</a><span class="sep">/</span><span>Search 搜索框</span></div>
+<h1><em>Component</em>Search 搜索框</h1>
+<p class="lede">和 Input 的区别只有三点：胶囊形外观、左侧放大镜、回车/点图标抛一个 <code>search</code> 事件。它不负责请求，也不做防抖 —— 什么时候搜由业务决定。</p>
+<div class="chips"><span class="chip">v0.2.0 起</span><span class="chip">表单录入</span><span class="chip">ui-search</span><span class="chip">z-model string</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="search"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-search z-model="keyword" placeholder="搜索订单号" z-on:search="doSearch"&gt;&lt;/ui-search&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">回调拿到的同样是原生 <code>Event</code>，关键词在 <code>event.data</code> 上。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>当前关键词，配合 <code>z-model</code>。</td></tr>
+  <tr><td>placeholder</td><td><code>string</code></td><td><code>搜索</code></td><td>占位文字。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>medium</code></td><td><code>small</code> / <code>medium</code> / <code>large</code>。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用输入、清空与搜索。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>输入时触发，关键词在 <code>event.data</code> 上。</td></tr>
+  <tr><td>search</td><td><code>(event) =&gt; void</code></td><td>—</td><td>回车或点放大镜时触发，空字符串也会抛。</td></tr>
+  <tr><td>clear</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点 × 清空，同时会抛一次 <code>input("")</code>。</td></tr>
+  <tr><td>focus / blur</td><td><code>(event) =&gt; void</code></td><td>—</td><td>透传原生焦点事件。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-search&gt;
+    &lt;span class="ui-search ui-search-medium"&gt;
+        &lt;i class="ui-search-icon"&gt;&lt;/i&gt;
+        &lt;input class="ui-search-inner" type="search" placeholder="搜索"&gt;
+        &lt;i class="ui-search-clear"&gt;×&lt;/i&gt;
+    &lt;/span&gt;
+&lt;/ui-search&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">放大镜是两个伪元素拼的：一个圆环 + 一根 45° 的短柄，颜色 <code>#8e8e93</code>。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-search {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    background-color: #f2f2f7;
+}
+
+.ui-search:focus-within {
+    background-color: #ffffff;
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-search-inner::-webkit-search-cancel-button {
+    display: none;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>原生 <code>type=search</code> 自带清除按钮</b>，会和我们的 × 撞车，主题里已经把 <code>::-webkit-search-cancel-button</code> 关掉。</li>
+  <li><b>不做防抖</b>：<code>input</code> 每次输入都抛，<code>search</code> 只在回车/点图标时抛；要「停止输入 300ms 再搜」请自己包一层。</li>
+  <li><b>宽度默认撑满</b>：适合放在搜索栏整行；和按钮并排时给外层限宽。</li>
+  <li><b>禁用靠拦截</b>：禁用态只是 class + 事件里还原输入，不绑原生 <code>disabled</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="../components/form.html"><span class="dir">← 上一篇</span><span class="name">Form 表单</span></a>
+<a class="next" href="../components/upload.html"><span class="dir">下一篇 →</span><span class="name">Upload 上传</span></a>
+  </nav>
+</main>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>文档</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与引入</a>
+        <a href="../guide/styling.html">样式与定制</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>组件</h4>
+        <a href="../components/button.html">Button 按钮</a>
+        <a href="../components/card.html">Card 卡片</a>
+        <a href="../components/list.html">List 列表</a>
+        <a href="../components/collapse.html">Collapse 折叠面板</a>
+        <a href="../components/pagination.html">Pagination 分页</a>
+        <a href="../components/steps.html">Steps 步骤条</a>
+        <a href="../components/index.html">全部组件</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/ZipaperUI" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/zipaper-ui" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=zipaper-ui&interval=7" target="_blank" rel="noopener">下载统计</a>
+        <a href="https://github.com/oi-contrib/Zipaper" target="_blank" rel="noopener">Zipaper 框架</a>
+      </div>
+      <div class="mark-line">
+        MIT License · 为 Zipaper 开发的组件库<br>
+        Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<!-- 代码块语法着色：@oipage/shader（构建时从 node_modules 同步到 assets/js） -->
+<script src="../assets/js/oipage-shader.min.js?v=99b91604"></script>
+<script src="../assets/js/docs.js?v=99b91604"></script>
+<script src="../assets/js/runtime.js" data-base="../" data-demo="assets/js/demos.js"></script>
+
+</body>
+</html>

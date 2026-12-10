@@ -1,0 +1,126 @@
+<!--meta {"title": "Tabs 标签页 · ZipaperUI 文档", "desc": "Tabs 标签页的下标绑定、禁用页、满宽导航，以及纯声明式的导航条实现方式。", "section": "components", "category": "navigation", "order": 4, "label": "Tabs 标签页", "tag": "ui-tabs", "model": "number", "summary": "容器持下标，ui-tab 各自声明标题与内容：导航按钮由子项自带，靠 flex + order 排在内容上方，不需要 z-for。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">导航</a><span class="sep">/</span><span>Tabs 标签页</span></div>
+<h1><em>Component</em>Tabs 标签页</h1>
+<p class="lede">容器只持一个下标，"我有几个页、每页叫什么"由 <code>ui-tab</code> 挂载时登记出来。导航条不是容器动态生成的：每个子项自带一个按钮，容器用 <code>flex</code> + <code>order</code> 把这排按钮提到内容上方——因为 Zipaper 没有 <code>z-for</code>，这样才不用手写固定槽位。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">导航</span><span class="chip">ui-tabs</span><span class="chip">z-model number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="tabs"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tabs z-model="tab"&gt;
+    &lt;ui-tab title="概览"&gt;
+        &lt;div&gt;第一页内容&lt;/div&gt;
+    &lt;/ui-tab&gt;
+    &lt;ui-tab title="配置"&gt;
+        &lt;div&gt;第二页内容&lt;/div&gt;
+    &lt;/ui-tab&gt;
+    &lt;ui-tab title="已归档" disabled="true"&gt;
+        &lt;div&gt;禁用页&lt;/div&gt;
+    &lt;/ui-tab&gt;
+&lt;/ui-tabs&gt;
+
+&lt;!-- 满宽导航：每个按钮等分一行 --&gt;
+&lt;ui-tabs stretch="true" z-model="period"&gt;…&lt;/ui-tabs&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">下标从 0 开始：<code>z-model</code> 拿到的是当前页序号，点击导航会 <code>$emit("input")</code> 回写。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-tabs</b></td></tr>
+  <tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>当前页下标（从 0 起）。配 <code>z-model</code> 双向绑定，配 <code>z-bind:value</code> 只读。</td></tr>
+  <tr><td>stretch</td><td><code>boolean</code></td><td><code>false</code></td><td>导航按钮等分整行宽度，适合 2–4 个短标题。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点击导航后触发，<code>event.data</code> 是新的下标，供 <code>z-model</code> 回写。</td></tr>
+  <tr><td>change</td><td><code>(event) =&gt; void</code></td><td>—</td><td>与 <code>input</code> 同时触发，<code>event.data</code> 同上。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-tab</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>导航按钮上的文字，单行不换行。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后按钮灰化、点击无反应；仍可被外部把下标切到它。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>页面正文，放在 <code>.ui-tab-body</code> 里，自带内边距与上分隔线。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tabs z-model="tab"&gt;
+    &lt;div class="ui-tabs"&gt;
+        &lt;ui-tab title="概览"&gt;
+            &lt;div class="ui-tab"&gt;
+                &lt;button class="ui-tabs-navitem is-active" type="button"&gt;概览&lt;/button&gt;
+                &lt;div class="ui-tab-body"&gt;第一页内容&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/ui-tab&gt;
+        &lt;!-- 其余页同理：按钮 order 0、内容 order 1 + 满宽 --&gt;
+    &lt;/div&gt;
+&lt;/ui-tabs&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* 子项本身不参与布局，让按钮和内容直接成为容器的 flex 子项 */
+.ui-tab {
+    display: contents;
+}
+
+.ui-tabs-navitem {
+    order: 0;
+    padding: 9px 14px;
+    border-bottom: 2px solid transparent;
+    color: #8e8e93;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ui-tabs-navitem.is-active {
+    color: #007aff;
+    border-bottom-color: #007aff;
+    font-weight: 600;
+}
+
+/* 内容永远落到按钮下面一行 */
+.ui-tab-body {
+    order: 1;
+    flex: 1 0 100%;
+    border-top: 1px solid #e5e5ea;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>导航不是容器渲染的</b>：Zipaper 没有 <code>z-for</code>，与其写死 5 个槽位，不如让每个 <code>ui-tab</code> 自带按钮，容器只用 <code>order</code> 排序，页数就不受限制了。</li>
+  <li><b><code>.ui-tab</code> 用了 <code>display: contents</code></b>：它自己不生成盒子，所以按钮和内容能直接按 <code>order</code> 排进容器。给 <code>ui-tab</code> 加外边距不会生效，要调间距请改 <code>.ui-tabs-navitem</code>。</li>
+  <li><b>登记晚一拍</b>：子项在 <code>created</code> 里通过 <code>getParentInstance</code> 找祖先，跑在 <code>setTimeout(0)</code> 之后，首帧可能先按默认态渲染一下。</li>
+  <li><b>禁用页不等于隐藏</b>：禁用只是不让点，外部改 <code>value</code> 仍然能切过去；要彻底隐藏就在业务层不渲染它。</li>
+  <li><b>下标越界会被夹住</b>：给负数按 0 处理，给超出总数按最后一页处理，不报错。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/steps.html"><span class="dir">← 上一篇</span><span class="name">Steps 步骤条</span></a>
+<a class="next" href="{{base}}components/dropdown.html"><span class="dir">下一篇 →</span><span class="name">Dropdown 下拉菜单</span></a>
+  </nav>

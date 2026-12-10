@@ -1,0 +1,50 @@
+.ui-textarea {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: middle;
+}
+
+.ui-textarea-inner {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d1d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1c1c1e;
+    outline: none;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.ui-textarea-inner::placeholder {
+    color: #a1a1a6;
+}
+
+.ui-textarea:focus-within .ui-textarea-inner {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-textarea.is-disabled .ui-textarea-inner {
+    background-color: #f2f2f7;
+    color: #8e8e93;
+    cursor: not-allowed;
+    resize: none;
+}
+
+.ui-textarea-count {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-size: 11px;
+    line-height: 1;
+    color: #a1a1a6;
+    pointer-events: none;
+}

@@ -17,10 +17,10 @@
     var preferLocal = isLocal && !forceCdn;
 
     /* [npm 包名, 版本, 包内路径, 本地相对路径]
-       zipaper 是 peerDependency（^0.2.0），线上也锁 0.2.0；
+       zipaper 是 peerDependency（>=0.6.0-alpha.0 <1.0.0），线上锁同一版本；
        zipaper-ui 写 latest，始终取 npm 上最后一个正式版本。 */
     var DEPS = [
-        ["zipaper", "0.2.0", "dist/Zipaper.min.js", "../node_modules/zipaper/dist/Zipaper.min.js"],
+        ["zipaper", "0.6.0-alpha.2", "dist/Zipaper.min.js", "../node_modules/zipaper/dist/Zipaper.min.js"],
         ["zipaper-ui", "latest", "dist/zipaper-ui.iife.js", "../dist/zipaper-ui.iife.js"]
     ];
 

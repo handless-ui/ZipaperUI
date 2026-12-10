@@ -1,0 +1,138 @@
+<!--meta {"title": "List 列表 · ZipaperUI 文档", "desc": "List 列表与 ListItem 行：分割线、箭头、可点击与禁用态，以及 click 事件的取数方式。", "section": "components", "category": "display", "order": 4, "label": "List 列表", "tag": "ui-list", "model": "—", "summary": "一组行组成的列表：ui-list 做容器与边框，ui-list-item 承载标题、描述、右侧箭头和点击事件。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>List 列表</span></div>
+<h1><em>Component</em>List 列表</h1>
+<p class="lede">列表拆成两个标签：<code>ui-list</code> 只管容器边框，<code>ui-list-item</code> 是行。行的文字全部来自 props 而不是插槽 —— 这样"标题 + 描述 + 右侧箭头"三块能待在同一行里，也不会因为插槽内容撑破省略号。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-list</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="list"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-list&gt;
+    &lt;ui-list-item title="账号与安全" description="手机号、密码、登录设备" arrow="true" clickable="true"
+                  z-on:click="onOpen"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="通知设置" description="推送、免打扰时段" arrow="true" clickable="true"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="关于" arrow="true" clickable="true"&gt;&lt;/ui-list-item&gt;
+&lt;/ui-list&gt;
+
+&lt;!-- 不要边框、不要分割线 --&gt;
+&lt;ui-list bordered="false"&gt;
+    &lt;ui-list-item title="第一行" divided="false"&gt;&lt;/ui-list-item&gt;
+    &lt;ui-list-item title="第二行" divided="false"&gt;&lt;/ui-list-item&gt;
+&lt;/ui-list&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">行的 <code>click</code> 事件回调拿到的是原生 <code>Event</code>，组件数据在 <code>event.data</code> 上。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-list</b></td></tr>
+  <tr><td>bordered</td><td><code>boolean</code></td><td><code>true</code></td><td>容器是否画 1px 外边框。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-list-item</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>主标题，单行，超长省略号。</td></tr>
+  <tr><td>description</td><td><code>string</code></td><td><code>""</code></td><td>标题下的灰字描述，单行省略；为空时不渲染。</td></tr>
+  <tr><td>arrow</td><td><code>boolean</code></td><td><code>false</code></td><td>右侧是否显示 chevron 箭头。</td></tr>
+  <tr><td>clickable</td><td><code>boolean</code></td><td><code>false</code></td><td>可点击：指针变手型、悬停有底色、箭头变蓝。</td></tr>
+  <tr><td>divided</td><td><code>boolean</code></td><td><code>true</code></td><td>是否画底部 1px 分割线；最后一行通常保持默认，靠视觉留白收尾。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后不响应点击（<code>click</code> 不派发）。</td></tr>
+  <tr><td>click</td><td><code>(event) =&gt; void</code></td><td>—</td><td>行被点击时触发（内部已 <code>stopPropagation</code>，不会重复计）。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-list&gt;
+    &lt;div class="ui-list is-bordered"&gt;
+        &lt;ui-list-item title="账号与安全" description="手机号、密码、登录设备" arrow="true"&gt;
+            &lt;div class="ui-list-item is-clickable is-divided"&gt;
+                &lt;div class="ui-list-main"&gt;
+                    &lt;div class="ui-list-title"&gt;账号与安全&lt;/div&gt;
+                    &lt;div class="ui-list-desc"&gt;手机号、密码、登录设备&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;i class="ui-list-arrow"&gt;&lt;/i&gt;
+            &lt;/div&gt;
+        &lt;/ui-list-item&gt;
+    &lt;/div&gt;
+&lt;/ui-list&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-list {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.ui-list.is-bordered {
+    border: 1px solid #e5e5ea;
+}
+
+.ui-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    transition: background-color .15s;
+}
+
+.ui-list-item.is-clickable:hover {
+    background-color: #f7f8fa;
+}
+
+.ui-list-item.is-divided {
+    border-bottom: 1px solid #f2f2f7;
+}
+
+/* 箭头用两条边框拼出来，不依赖字体图标 */
+.ui-list-arrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #c7c7cc;
+    border-right: 1.5px solid #c7c7cc;
+    transform: rotate(45deg);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>行文字是 props 不是插槽</b>：想在行里放自定义内容（头像、开关）目前做不到，只能等后续版本给 <code>ui-list-item</code> 加插槽。</li>
+  <li><b>内部点击已 <code>stopPropagation</code></b>：原生 click 停在行元素上，只由组件 <code>$emit</code> 派发合成事件 —— 否则宿主上的 <code>z-on:click</code> 会把同一次点击数两次。</li>
+  <li><b>分割线不会自动去掉最后一行</b>：<code>divided</code> 是逐行控制的，需要"末行无线"就手动给最后一行写 <code>divided="false"</code>。</li>
+  <li><b>布尔属性建议 <code>z-bind</code></b>：HTML 属性里的 <code>"false"</code> 是字符串，组件内部已用 <code>toBool()</code> 归一化，但动态开关请直接绑真布尔。</li>
+  <li><b>箭头颜色随可点击态变</b>：<code>is-clickable</code> 时 chevron 转品牌蓝 <code>#007aff</code>，禁用态没有额外灰化样式，需要自己加 class。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/statistic.html"><span class="dir">← 上一篇</span><span class="name">Statistic 数值</span></a>
+<a class="next" href="{{base}}components/collapse.html"><span class="dir">下一篇 →</span><span class="name">Collapse 折叠面板</span></a>
+  </nav>

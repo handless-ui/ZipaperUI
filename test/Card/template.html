@@ -1,0 +1,18 @@
+<h3>卡片</h3>
+<ui-card title="月度概览" subtitle="2026 年 11 月" extra="查看报表" style="max-width:420px">
+    <div style="font-size:13px;color:#8e8e93;line-height:1.7">
+        头部三块都来自 props：title、subtitle、extra。正文走默认插槽。
+    </div>
+</ui-card>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+    <ui-card title="悬停态" hoverable="true" style="width:200px">
+        <div style="font-size:13px;color:#8e8e93">hoverable = true</div>
+    </ui-card>
+    <ui-card title="无边框" bordered="false" style="width:200px">
+        <div style="font-size:13px;color:#8e8e93">bordered = false</div>
+    </ui-card>
+    <ui-card style="width:200px">
+        <div style="font-size:13px;color:#8e8e93">没有头部的卡片</div>
+    </ui-card>
+</div>

@@ -5,11 +5,10 @@
         display: inline-flex;
         align-items: center;
         cursor: pointer;
-        user-select: none;
 
         &>.ui-radio-icon {
-            box-sizing: content-box;
             display: inline-block;
+            box-sizing: content-box;
             width: 16px;
             height: 16px;
             border-radius: 50%;
@@ -21,14 +20,18 @@
 
         &.checked {
             &>.ui-radio-icon::after {
-                background-color: #007aff;
                 content: " ";
+                box-sizing: border-box;
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                margin: auto;
                 width: 10px;
                 height: 10px;
-                position: absolute;
-                inset: 0;
-                margin: auto;
                 border-radius: 50%;
+                background-color: #007aff;
             }
         }
 

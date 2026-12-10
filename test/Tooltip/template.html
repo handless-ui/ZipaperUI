@@ -1,0 +1,20 @@
+<h3>文字提示</h3>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <ui-tooltip z-bind:content="text">
+        <button class="ui-button ui-button-default ui-button-medium">向上（悬停）</button>
+    </ui-tooltip>
+    <ui-tooltip content="向下显示" placement="bottom">
+        <button class="ui-button ui-button-default ui-button-medium">向下</button>
+    </ui-tooltip>
+    <ui-tooltip content="右侧" placement="right">
+        <button class="ui-button ui-button-default ui-button-medium">向右</button>
+    </ui-tooltip>
+    <ui-tooltip content="左侧" placement="left">
+        <button class="ui-button ui-button-default ui-button-medium">向左</button>
+    </ui-tooltip>
+    <ui-tooltip content="点外部收起" trigger="click" placement="bottom">
+        <button class="ui-button ui-button-ghost ui-button-medium">点击触发</button>
+    </ui-tooltip>
+</div>
+<button class="ui-button ui-button-primary ui-button-medium" style="margin-top:14px" z-on:click="changeContent">改内容</button>
+<div style="margin-top:6px;color:#8e8e93;font-size:13px">content = <span z-bind="text"></span></div>

@@ -1,0 +1,113 @@
+<!--meta {"title": "Upload 上传 · ZipaperUI 文档", "desc": "Upload 上传的文件选择、多选、数量上限与列表展示。", "section": "components", "category": "form", "order": 8, "label": "Upload 上传", "tag": "ui-upload", "model": "—", "summary": "触发器打开原生文件选择，展示已选文件名与大小，支持多选、accept 与数量上限。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Upload 上传</span></div>
+<h1><em>Component</em>Upload 上传</h1>
+<p class="lede">只做「选文件 + 列清单」，不发请求、不切片、不预览图片。选中的原始 <code>File</code> 对象挂在 <code>change</code> 事件的每一项上，上传交给业务。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-upload</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="upload"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-upload
+    accept=".png,.jpg"
+    multiple="true"
+    maxcount="3"
+    z-on:change="onFiles"&gt;选择图片&lt;/ui-upload&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">触发器内容是默认插槽，可以放文字、图标或一整个虚线框；点它就会打开隐藏的原生 <code>input[type=file]</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>accept</td><td><code>string</code></td><td><code>""</code></td><td>透传给原生 <code>accept</code>，如 <code>.png,.jpg</code>。</td></tr>
+  <tr><td>multiple</td><td><code>boolean</code></td><td><code>false</code></td><td>允许一次选多个文件。</td></tr>
+  <tr><td>maxcount</td><td><code>number</code></td><td><code>0</code></td><td>最多保留几个，<code>0</code> 不限；超出部分丢弃并抛 <code>exceed</code>。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后点击不打开选择框、列表不能删。</td></tr>
+  <tr><td>change</td><td><code>(event) =&gt; void</code></td><td>—</td><td>选择或删除后触发，<code>event.data</code> 是 <code>{name, size, raw}[]</code>。</td></tr>
+  <tr><td>exceed</td><td><code>(event) =&gt; void</code></td><td>—</td><td>有文件因超上限被丢弃时触发，<code>event.data</code> 是 <code>{max, rejected}</code>。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>触发区域的内容。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-upload&gt;
+    &lt;div class="ui-upload"&gt;
+        &lt;input class="ui-upload-input" type="file" style="display:none"&gt;
+        &lt;div class="ui-upload-trigger"&gt;选择图片&lt;/div&gt;
+        &lt;div class="ui-upload-list"&gt;
+            &lt;div class="ui-upload-item"&gt;
+                &lt;span class="ui-upload-name"&gt;a.png · 12.5 KB&lt;/span&gt;
+                &lt;i class="ui-upload-remove"&gt;×&lt;/i&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="ui-upload-count"&gt;已选 1 个文件&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-upload&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-upload-trigger {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 14px;
+    border: 1px dashed #d1d1d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.ui-upload-trigger:hover {
+    border-color: #007aff;
+    color: #007aff;
+    background-color: rgba(0, 122, 255, .04);
+}
+
+.ui-upload-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>列表最多 9 行</b>：模板没有 <code>z-for</code>，行是预生成的静态节点，超过 9 个只保留前 9 个名字（组件源码里的 <code>MAX_LIST</code>）。</li>
+  <li><b>选完会清空 <code>input.value</code></b>：不清的话，再次选同一个文件不会触发 <code>change</code>。</li>
+  <li><b>不上传</b>：组件不碰 <code>fetch</code> / <code>XMLHttpRequest</code>，也不做进度条；<code>raw</code> 是原始 <code>File</code>，交给业务自己发。</li>
+  <li><b>没有图片预览</b>：不创建 <code>URL.createObjectURL</code>，避免内存泄漏责任落到组件上。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/search.html"><span class="dir">← 上一篇</span><span class="name">Search 搜索框</span></a>
+<a class="next" href="{{base}}components/select.html"><span class="dir">下一篇 →</span><span class="name">Select 选择器</span></a>
+  </nav>

@@ -1,0 +1,14 @@
+<h3>表单</h3>
+<ui-form labelwidth="96" z-on:validity="onValidity">
+    <ui-form-item label="用户名" prop="name" required="true" z-model="name">
+        <ui-input z-model="name" placeholder="请输入用户名"></ui-input>
+    </ui-form-item>
+    <ui-form-item label="邮箱" prop="mail" z-model="mail" pattern="^\S+@\S+\.\S+$" message="邮箱格式不对">
+        <ui-input z-model="mail" placeholder="name@example.com"></ui-input>
+    </ui-form-item>
+    <ui-form-item label="年龄" prop="age" min="18" max="60" z-model="age">
+        <ui-input-number z-model="age" min="0" max="99"></ui-input-number>
+    </ui-form-item>
+</ui-form>
+<div>状态：<span z-bind="state"></span></div>
+<div>错误：<span z-bind="errorText"></span></div>

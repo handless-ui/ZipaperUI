@@ -1,0 +1,33 @@
+/* 数值展示：标题小灰字，数字大号等宽，前后缀贴着数字 */
+.ui-statistic {
+    display: block;
+    box-sizing: border-box;
+}
+
+.ui-statistic-title {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #8e8e93;
+}
+
+.ui-statistic-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    color: #1c1c1e;
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-statistic-number {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.ui-statistic-prefix,
+.ui-statistic-suffix {
+    font-size: 13px;
+    color: #8e8e93;
+}

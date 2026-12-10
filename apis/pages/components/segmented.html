@@ -1,0 +1,102 @@
+<!--meta {"title": "Segmented 分段控制器 · ZipaperUI 文档", "desc": "Segmented 分段控制器的选项写法、绑定值与主题。", "section": "components", "category": "choice", "order": 4, "label": "Segmented 分段控制器", "tag": "ui-segmented", "model": "string", "summary": "按钮式单选分组，由 ui-segmented 与 ui-segmented-item 配合，共用 Radio 的工厂。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">选择</a><span class="sep">/</span><span>Segmented 分段控制器</span></div>
+<h1><em>Component</em>Segmented 分段控制器</h1>
+<p class="lede">和 Radio 是同一套互斥逻辑，只是长相换成了按钮。<code>ui-segmented</code> 当容器、<code>ui-segmented-item</code> 当选项，值绑在容器上，类型是 <code>string</code>。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">选择</span><span class="chip">ui-segmented</span><span class="chip">z-model string</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="segmented"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-segmented z-model="period"&gt;
+    &lt;ui-segmented-item value="day"&gt;日&lt;/ui-segmented-item&gt;
+    &lt;ui-segmented-item value="week"&gt;周&lt;/ui-segmented-item&gt;
+    &lt;ui-segmented-item value="month"&gt;月&lt;/ui-segmented-item&gt;
+&lt;/ui-segmented&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px"><code>value</code> 是必填属性，字符串比较；初始值直接写在宿主数据里，不用给 item 加 <code>checked</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>组件 / 属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>ui-segmented · value</td><td><code>string</code></td><td><code>""</code></td><td>当前选中的值，配合 <code>z-model</code>。</td></tr>
+  <tr><td>ui-segmented · input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点击选项后触发，新值在 <code>event.data</code> 上。</td></tr>
+  <tr><td>ui-segmented-item · value</td><td><code>string</code></td><td>必填</td><td>这一项代表的值。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>选项文字。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-segmented&gt;
+    &lt;div class="ui-segmented"&gt;
+        &lt;ui-segmented-item&gt;
+            &lt;div class="ui-segmented-item checked"&gt;日&lt;/div&gt;
+        &lt;/ui-segmented-item&gt;
+        ...
+    &lt;/div&gt;
+&lt;/ui-segmented&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-segmented {
+    display: inline-flex;
+    padding: 2px;
+    background-color: #f2f2f7;
+    border-radius: 8px;
+}
+
+.ui-segmented-item {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #666666;
+    cursor: pointer;
+}
+
+.ui-segmented-item.checked {
+    background-color: #ffffff;
+    color: #007aff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>没有前置图标</b>：Segmented 的 item 不渲染 Radio 那个圆点，是 <code>createGroup</code> 的可选能力（<code>iconClass</code> 不传就不画）。</li>
+  <li><b>仍是互斥单选</b>：点已选中的项不会取消选中，空字符串是唯一能表示「没选」的状态。</li>
+  <li><b>宽度不自动均分</b>：容器宽度跟着文字走；要等分请给 <code>.ui-segmented-item</code> 加 <code>flex:1</code> 与 <code>text-align:center</code>。</li>
+  <li><b>无障碍只到 dom</b>：没有 <code>role="radio"</code> 与键盘方向键，只是 div 加点击；对键盘用户不友好时请换 <code>ui-radio-group</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/check.html"><span class="dir">← 上一篇</span><span class="name">Check 多选</span></a>
+<a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一篇 →</span><span class="name">更新日志</span></a>
+  </nav>

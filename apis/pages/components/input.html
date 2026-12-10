@@ -1,0 +1,128 @@
+<!--meta {"title": "Input 输入框 · ZipaperUI 文档", "desc": "Input 输入框 的 z-model 绑定、尺寸、清空与禁用状态。", "section": "components", "category": "form", "order": 1, "label": "Input 输入框", "tag": "ui-input", "model": "string", "summary": "字符串双向绑定，带清空按钮、三种尺寸与禁用态。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Input 输入框</span></div>
+<h1><em>Component</em>Input 输入框</h1>
+<p class="lede">把用户输入写进字符串。<code>z-model</code> 双向绑定，外壳负责边框与状态，真正的输入交给内部的 <code>input</code>。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-input</span><span class="chip">string</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="input"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement, ref } from "zipaper"
+import { UiInput } from "zipaper-ui"
+
+export default defineElement({
+    template: [{
+        name: "ui-input",
+        attr: {
+            "z-model": "keyword",
+            placeholder: "搜索点什么",
+            clearable: true
+        },
+        children: []
+    }],
+    data() {
+        return { keyword: ref("") }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>当前值，<code>z-model</code> 绑定到这个属性；<code>null</code> 会被归一成空串。</td></tr>
+  <tr><td>placeholder</td><td><code>string</code></td><td><code>""</code></td><td>占位文字。</td></tr>
+  <tr><td>type</td><td><code>string</code></td><td><code>text</code></td><td>原生 <code>type</code>：<code>text</code> / <code>password</code> / <code>number</code> 等。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>medium</code></td><td><code>small</code> / <code>medium</code> / <code>large</code>。</td></tr>
+  <tr><td>clearable</td><td><code>boolean</code></td><td><code>false</code></td><td>有内容时右侧出现 ×，点了清空并抛事件。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>只加 <code>is-disabled</code> 类，输入时拦截并还原值。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>每次输入都触发，当前值在 <code>event.data</code> 上。</td></tr>
+  <tr><td>focus</td><td>—</td><td>—</td><td>内部 <code>input</code> 获得焦点时触发。</td></tr>
+  <tr><td>blur</td><td>—</td><td>—</td><td>失焦时触发。</td></tr>
+  <tr><td>clear</td><td>—</td><td>—</td><td>点清空按钮时触发（同时也会抛一次 <code>input("")</code>）。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-input&gt;
+    &lt;span class="ui-input ui-input-medium"&gt;
+        &lt;input type="text" placeholder="搜索点什么" class="ui-input-inner"&gt;
+        &lt;i class="ui-input-clear" style="display:none"&gt;×&lt;/i&gt;
+    &lt;/span&gt;
+&lt;/ui-input&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">聚焦环靠外壳的 <code>:focus-within</code>，原生 input 自己不带边框。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-input {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+}
+
+.ui-input:focus-within {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}
+
+.ui-input-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>宽度默认由内容决定</b>：外壳是 <code>inline-flex</code>，要固定宽度请在宿主侧给 <code>ui-input</code> 设 <code>width</code> 或包一层容器。</li>
+  <li><b>不要用 <code>z-bind:value</code> 替代 <code>z-model</code></b>：<code>z-bind</code> 写的是 <code>value</code> 属性，输入过一次之后浏览器就不再同步；<code>z-model</code> 才是改 DOM 属性值的方式，组件内部也是这么实现的。</li>
+  <li><b>禁用态不是原生 disabled</b>：和 Button 一样，靠 class + 拦截，输入会把值还原；如果有表单提交需求，请自己在业务侧判断。</li>
+  <li><b>输入框自身会截断原生事件</b>：内部 <code>input</code> 的 <code>input</code> 事件被 <code>stopPropagation</code> 拦下，避免和组件抛出的 <code>input</code> 事件撞名、宿主收到两次。</li>
+  </ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>无障碍</h2></div>
+  <div class="paper">
+  <p>内部是原生 <code>input</code>，键盘输入、读屏播报都正常。请给宿主侧的 <code>ui-input</code> 配一个可读的标签（<code>label for</code> 或 <code>aria-label</code>），占位文字不能代替标签。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/divider.html"><span class="dir">← 上一篇</span><span class="name">Divider 分割线</span></a>
+<a class="next" href="{{base}}components/textarea.html"><span class="dir">下一篇 →</span><span class="name">Textarea 多行输入</span></a>
+  </nav>

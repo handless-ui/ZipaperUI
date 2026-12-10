@@ -1,0 +1,100 @@
+<!--meta {"title": "Toast 轻提示 · ZipaperUI 文档", "desc": "Toast 轻提示的调用方式、状态样式、停留时长与堆叠上限。", "section": "components", "category": "feedback", "order": 1, "label": "Toast 轻提示", "tag": "toast()", "model": "—", "summary": "命令式函数：调用即弹出，到点自动消失，同时最多堆 5 个。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Toast 轻提示</span></div>
+<h1><em>Component</em>Toast 轻提示</h1>
+<p class="lede">组件库里唯一一个不是组件的"组件"：没有插槽、没有绑定值、不该占文档流，所以它是 <code>toast()</code> 函数，不是 <code>&lt;ui-toast&gt;</code>。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">toast()</span><span class="chip">命令式</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="toast"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>调用方式</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.ts</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { toast } from "zipaper-ui"
+
+toast("已保存")
+toast("删除成功", { type: "success" })
+toast("网络不稳定，请稍后重试", { type: "error", title: "请求失败", duration: 4000 })
+
+// 手动收掉（比如上传完成后想提前关掉"上传中"）
+let handle = toast("正在上传…", { duration: 0 })
+handle.close()</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">返回值是 <code>{ el, close }</code>：<code>el</code> 是节点本身，<code>close</code> 走退场动画再删节点。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>参数</h2></div>
+  <table class="tbl">
+  <thead><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>message</td><td><code>string</code></td><td>—</td><td>必填，提示正文。</td></tr>
+  <tr><td>duration</td><td><code>number</code></td><td><code>2400</code></td><td>停留毫秒数，<code>0</code> 表示不自动关，需要自己 <code>close()</code>。</td></tr>
+  <tr><td>type</td><td><code>string</code></td><td><code>"info"</code></td><td><code>info</code> / <code>success</code> / <code>warning</code> / <code>error</code>，表现在左侧 3px 色条上。</td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>可选小标题，字号 14px 加粗。</td></tr>
+  <tr><td>className</td><td><code>string</code></td><td><code>""</code></td><td>追加自定义 class，方便局部改样式。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;body&gt;
+    &lt;div class="ui-toast ui-toast-success" role="status"&gt;
+        &lt;div class="ui-toast-title"&gt;提示&lt;/div&gt;
+        &lt;div class="ui-toast-text"&gt;保存成功&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-toast {
+    position: fixed;
+    z-index: 3000;
+    top: 16%;
+    left: 50%;
+    min-width: 120px;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgba(28, 28, 30, .92);
+    color: #ffffff;
+    transform: translateX(-50%);
+    animation: ui-toast-in .22s ease-out both;
+    pointer-events: none;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>挂到 <code>document.body</code></b>：不要求页面里有任何容器；<code>pointer-events: none</code>，不会挡住下面的点击。</li>
+  <li><b>同时最多 5 个</b>：第 6 个进来时最早那个自动进入退场（源码里的 <code>MAX_TOAST</code>），避免连续埋点刷屏。</li>
+  <li><b>内容是纯文本</b>：走 <code>textContent</code> 写入，不解析 HTML，别指望在这里塞富文本。</li>
+  <li><b>没有 z-index 战争</b>：Toast 是 3000，Modal / Drawer 是 2000，顺序固定；如果你的页面还有别的浮层，请排在这两级之外。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/select.html"><span class="dir">← 上一篇</span><span class="name">Select 选择器</span></a>
+<a class="next" href="{{base}}components/modal.html"><span class="dir">下一篇 →</span><span class="name">Modal 弹窗</span></a>
+  </nav>

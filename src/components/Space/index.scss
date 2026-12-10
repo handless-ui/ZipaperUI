@@ -1,0 +1,24 @@
+/* 间距：只负责 flex 排布与 gap，不碰子元素的样式 */
+.ui-space {
+    display: flex;
+    align-items: center;
+
+    &.ui-space-row {
+        flex-direction: row;
+    }
+
+    &.ui-space-column {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    &.is-wrap {
+        flex-wrap: wrap;
+    }
+}
+
+/* Web 组件里的 slot 默认是 display: contents，这里写死，
+   保证子元素真正参与 flex 排布，gap 才生效 */
+.ui-space>slot {
+    display: contents;
+}
