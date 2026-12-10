@@ -21,7 +21,7 @@ v0.1.2:
         1、单选、多选条目补 cursor:pointer 与 user-select:none，点击区域有手型指针，连点文案不会选中文字
         2、文档站重建：docs/ 改为由 apis 生成，组件页统一含交互预览、属性表、渲染结构与默认主题
 v0.2.0:
-    date:
+    date:2026-12-10
     changes:
       - 优化改造
         1、单选、多选收敛到 createGroup 工厂，导出名、标签名与 DOM class 不变，多选改为返回新数组
