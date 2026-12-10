@@ -1,0 +1,130 @@
+<!--meta {"title": "Dropdown 下拉菜单 · ZipaperUI 文档", "desc": "Dropdown 下拉菜单的触发器、面板定位、选中回传、外部点击与 Esc 收起。", "section": "components", "category": "navigation", "order": 5, "label": "Dropdown 下拉菜单", "tag": "ui-dropdown", "model": "open", "summary": "触发器 + 绝对定位面板；选中项把 title 抛回容器并自动收起，document 捕获阶段点外部、keydown Escape 也会收起。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</span><span class="sep">/</span><a href="{{base}}components/index.html">导航</a><span class="sep">/</span><span>Dropdown 下拉菜单</span></div>
+<h1><em>Component</em>Dropdown 下拉菜单</h1>
+<p class="lede">一个触发器加一块绝对定位的面板。面板贴触发器下方 6px，展开时触发器变主色、箭头翻转。点选项会把 <code>title</code> 抛给容器并自动收起；点面板外部（<code>document</code> 捕获阶段）或按 <code>Escape</code> 也会收起。展开状态可以双向绑定：<code>z-model</code> 写出去也能写回来。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">导航</span><span class="chip">ui-dropdown</span><span class="chip">v-model: open</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">点触发器展开 · 点外部或按 Esc 收起</span></div>
+  <div class="stage-body" data-demo="dropdown"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-dropdown text="更多操作" z-model="open" z-on:select="onSelect"&gt;
+    &lt;ui-dropdown-item title="重命名"&gt;改一个更好记的名字&lt;/ui-dropdown-item&gt;
+    &lt;ui-dropdown-item title="复制链接"&gt;生成只读分享地址&lt;/ui-dropdown-item&gt;
+    &lt;ui-dropdown-item title="删除项目" disabled="true"&gt;需要管理员权限&lt;/ui-dropdown-item&gt;
+&lt;/ui-dropdown&gt;</pre></div>
+</div>
+  <div class="code" style="margin-top:10px">
+  <div class="code-head"><span class="file">index.ts</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>data() {
+    return {
+        open: ref(false),
+        picked: ref("—"),
+        onSelect: function (e) {
+            this.picked = e.data.title;   // 回调拿到原生 Event，数据在 e.data
+        }
+    };
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-dropdown</b></td></tr>
+  <tr><td>text</td><td><code>string</code></td><td><code>""</code></td><td>触发器上的文字。</td></tr>
+  <tr><td>value</td><td><code>boolean</code></td><td><code>false</code></td><td>是否展开，配合 <code>z-model</code> 双向绑定。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后点击不展开，触发器变灰。</td></tr>
+  <tr><td>input</td><td><code>event</code></td><td>—</td><td>展开状态变化时抛出，<code>e.data</code> 为新的布尔值。</td></tr>
+  <tr><td>change</td><td><code>event</code></td><td>—</td><td>同 <code>input</code>，语义上用于"用户操作导致的变化"。</td></tr>
+  <tr><td>select</td><td><code>event</code></td><td>—</td><td>选中某一项时抛出，<code>e.data.title</code> 为该项标题。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-dropdown-item</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>选项标题，同时是 <code>select</code> 事件回传的标识。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁止选中；点击该选项既不收起也不派发 <code>select</code>。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>副标题。插槽为空时整块副标题区域不渲染，不占高。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>收起时机</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.ts</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>created() {
+    // 捕获阶段监听，先于业务 click 处理，避免"刚展开就被自己关掉"
+    this.__onDoc = (e) =&gt; {
+        if (!this.ui.open) return;
+        if (this.__el &amp;&amp; this.__el.contains(e.target)) return;
+        this.setOpen(false);
+    };
+    document.addEventListener("click", this.__onDoc, true);
+
+    this.__onKey = (e) =&gt; {
+        if (e.key === "Escape") this.setOpen(false);
+    };
+    document.addEventListener("keydown", this.__onKey, false);
+}
+
+beforeDestroy() {
+    document.removeEventListener("click", this.__onDoc, true);
+    document.removeEventListener("keydown", this.__onKey, false);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-dropdown { position: relative; display: inline-block; }
+
+.ui-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);      /* 贴在触发器下方 6px */
+    left: 0;
+    z-index: 30;
+    min-width: 100%;            /* 至少跟触发器同宽 */
+    padding: 6px;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 28px rgba(16, 24, 40, .14);
+    animation: ui-dropdown-in .14s ease-out;
+}
+
+.ui-dropdown-item:hover { background-color: #f3f7ff; }
+.ui-dropdown-item.is-disabled { color: #c7c7cc; cursor: not-allowed; }</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>面板在文档流之上</b>：<code>position: absolute</code> + <code>z-index: 30</code>。放在 <code>overflow: hidden</code> 的容器里（比如可滚动卡片）时面板会被裁掉，这种情况请把下拉提到卡片外，或给容器留出空间。</li>
+  <li><b>贴边会溢出</b>：面板默认 <code>left: 0</code>，靠页面右边缘时向右溢出。修法是在父级给 <code>ui-dropdown</code> 加 <code>margin-right</code>，或覆盖 <code>.ui-dropdown-menu{left:auto;right:0}</code>。</li>
+  <li><b>item 自己收起</b>：选中后由 item 通知容器 <code>setOpen(false)</code>，所以外部不用再手动关。</li>
+  <li><b>事件在 <code>e.data</code> 里</b>：框架的 <code>$emit</code> 只在宿主写了 <code>z-on:xxx</code> 时才 dispatch，回调拿到的是原生 Event，业务数据塞在 <code>event.data</code>，不要按参数签名写回调。</li>
+  <li><b>副标题探测有一拍延迟</b>：item 在 <code>setTimeout(0)</code> 里检查插槽是否有内容（框架会把内容塞进真实 <code>slot</code>），所以首帧副标题区是先隐藏的，第二拍才显示。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/tabs.html"><span class="dir">← 上一篇</span><span class="name">Tabs 标签页</span></a>
+<a class="next" href="{{base}}components/index.html"><span class="dir">返回 →</span><span class="name">组件总览</span></a>
+  </nav>

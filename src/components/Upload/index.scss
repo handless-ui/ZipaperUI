@@ -1,0 +1,90 @@
+.ui-upload {
+    display: block;
+    box-sizing: border-box;
+}
+
+.ui-upload-input {
+    display: none;
+}
+
+.ui-upload-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 34px;
+    padding: 6px 14px;
+    border: 1px dashed #d1d1d6;
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 13px;
+    color: #1c1c1e;
+    cursor: pointer;
+    transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.ui-upload-trigger:hover {
+    border-color: #007aff;
+    color: #007aff;
+    background-color: rgba(0, 122, 255, .04);
+}
+
+.ui-upload-list {
+    margin-top: 8px;
+    border: 1px solid #e5e5ea;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ui-upload-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: #3a3a3c;
+    background-color: #ffffff;
+}
+
+.ui-upload-item + .ui-upload-item {
+    border-top: 1px solid #f2f2f7;
+}
+
+.ui-upload-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ui-upload-remove {
+    flex: none;
+    font-style: normal;
+    color: #8e8e93;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.ui-upload-remove:hover {
+    color: #ff3b30;
+}
+
+.ui-upload-count {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #8e8e93;
+}
+
+.ui-upload.is-disabled .ui-upload-trigger {
+    border-color: #e5e5ea;
+    background-color: #f2f2f7;
+    color: #8e8e93;
+    cursor: not-allowed;
+}
+
+.ui-upload.is-disabled .ui-upload-trigger:hover {
+    border-color: #e5e5ea;
+    color: #8e8e93;
+    background-color: #f2f2f7;
+}

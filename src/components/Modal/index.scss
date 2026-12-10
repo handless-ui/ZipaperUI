@@ -1,0 +1,122 @@
+/* 遮罩与面板共用一套动画，Drawer 复用同样的 keyframes 命名前缀 */
+.ui-modal-mask {
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: rgba(0, 0, 0, .45);
+    animation: ui-mask-in .2s ease-out both;
+}
+
+.ui-modal {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+    animation: ui-pop-in .24s cubic-bezier(.2, .9, .3, 1.1) both;
+}
+
+.ui-modal-head {
+    display: flex;
+    align-items: center;
+    flex: none;
+    padding: 16px 18px 8px;
+}
+
+.ui-modal-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1c1c1e;
+}
+
+.ui-modal-close {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-left: 12px;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+    color: #8e8e93;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+
+.ui-modal-close:hover {
+    background-color: #f2f2f7;
+    color: #1c1c1e;
+}
+
+.ui-modal-body {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 18px 18px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3a3a3c;
+}
+
+.ui-modal-foot {
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px 16px;
+    border-top: 1px solid #f2f2f7;
+}
+
+@keyframes ui-mask-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ui-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ui-slide-in-right {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes ui-slide-in-left {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}

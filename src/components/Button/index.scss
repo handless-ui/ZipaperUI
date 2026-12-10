@@ -1,0 +1,145 @@
+/* 按钮：四种类型 × 三种尺寸，默认主题只改颜色和尺寸，结构不变 */
+.ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #1f2937;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 150ms;
+
+    &:hover {
+        border-color: #007aff;
+        color: #007aff;
+    }
+
+    &:active {
+        background-color: #f2f7ff;
+    }
+
+    /* ---------- 类型 ---------- */
+
+    &.ui-button-primary {
+        background-color: #007aff;
+        border-color: #007aff;
+        color: #fff;
+
+        &:hover {
+            background-color: #0066d6;
+            border-color: #0066d6;
+            color: #fff;
+        }
+
+        &:active {
+            background-color: #0059bd;
+        }
+    }
+
+    &.ui-button-ghost {
+        background-color: transparent;
+        border-color: #d0d5dd;
+        color: #1f2937;
+
+        &:hover {
+            border-color: #007aff;
+            color: #007aff;
+        }
+    }
+
+    &.ui-button-danger {
+        background-color: #fff;
+        border-color: #ff3b30;
+        color: #ff3b30;
+
+        &:hover {
+            background-color: #ff3b30;
+            border-color: #ff3b30;
+            color: #fff;
+        }
+    }
+
+    &.ui-button-default {
+        border-color: #d0d5dd;
+    }
+
+    /* ---------- 尺寸 ---------- */
+
+    &.ui-button-small {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 12px;
+        gap: 4px;
+    }
+
+    &.ui-button-medium {
+        height: 34px;
+        padding: 0 14px;
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    &.ui-button-large {
+        height: 42px;
+        padding: 0 22px;
+        font-size: 16px;
+        gap: 8px;
+    }
+
+    /* ---------- 状态 ---------- */
+
+    &.is-block {
+        display: flex;
+        width: 100%;
+    }
+
+    &.is-disabled {
+        opacity: .5;
+        cursor: not-allowed;
+
+        &:hover {
+            border-color: #d0d5dd;
+            color: #1f2937;
+        }
+    }
+
+    &.is-disabled.ui-button-primary:hover {
+        background-color: #007aff;
+        border-color: #007aff;
+        color: #fff;
+    }
+
+    &.is-loading {
+        cursor: progress;
+    }
+}
+
+/* 加载态的小圈：跟随字号，不引入图片或字体 */
+.ui-button-loading {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 1em;
+    height: 1em;
+    border: 1.5px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: ui-button-spin 800ms linear infinite;
+}
+
+@keyframes ui-button-spin {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

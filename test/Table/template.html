@@ -1,0 +1,115 @@
+<h3>基础表格</h3>
+<div style="max-width:720px">
+    <ui-table>
+        <ui-table-head>
+            <ui-table-th>组件</ui-table-th>
+            <ui-table-th>分类</ui-table-th>
+            <ui-table-th align="right">体积</ui-table-th>
+        </ui-table-head>
+        <ui-table-row>
+            <ui-table-td>Button 按钮</ui-table-td>
+            <ui-table-td>基础</ui-table-td>
+            <ui-table-td align="right">1.8 KB</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>Card 卡片</ui-table-td>
+            <ui-table-td>容器</ui-table-td>
+            <ui-table-td align="right">2.4 KB</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>Table 表格</ui-table-td>
+            <ui-table-td>展示</ui-table-td>
+            <ui-table-td align="right">3.1 KB</ui-table-td>
+        </ui-table-row>
+    </ui-table>
+</div>
+
+<h3 style="margin-top:26px">斑马纹 + 边框 + 紧凑</h3>
+<div style="max-width:720px">
+    <ui-table stripe="true" border="true" compact="true">
+        <ui-table-head>
+            <ui-table-th>环境</ui-table-th>
+            <ui-table-th>状态</ui-table-th>
+            <ui-table-th align="center">并发</ui-table-th>
+            <ui-table-th align="right">延迟</ui-table-th>
+        </ui-table-head>
+        <ui-table-row>
+            <ui-table-td>生产</ui-table-td>
+            <ui-table-td>正常</ui-table-td>
+            <ui-table-td align="center">128</ui-table-td>
+            <ui-table-td align="right">32 ms</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>预发</ui-table-td>
+            <ui-table-td>正常</ui-table-td>
+            <ui-table-td align="center">16</ui-table-td>
+            <ui-table-td align="right">28 ms</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>灰度</ui-table-td>
+            <ui-table-td>波动</ui-table-td>
+            <ui-table-td align="center">4</ui-table-td>
+            <ui-table-td align="right">96 ms</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>本地</ui-table-td>
+            <ui-table-td>空闲</ui-table-td>
+            <ui-table-td align="center">0</ui-table-td>
+            <ui-table-td align="right">—</ui-table-td>
+        </ui-table-row>
+    </ui-table>
+</div>
+
+<h3 style="margin-top:26px">表头可排序</h3>
+<div style="max-width:720px">
+    <ui-table stripe="true" border="true" compact="true">
+        <ui-table-head>
+            <ui-table-th sortable="true" z-on:sort="onSort">环境</ui-table-th>
+            <ui-table-th sortable="true" z-on:sort="onSort">状态</ui-table-th>
+            <ui-table-th align="center">并发</ui-table-th>
+            <ui-table-th align="right" sortable="true" z-on:sort="onSort">延迟</ui-table-th>
+        </ui-table-head>
+        <ui-table-row>
+            <ui-table-td>生产</ui-table-td>
+            <ui-table-td>正常</ui-table-td>
+            <ui-table-td align="center">128</ui-table-td>
+            <ui-table-td align="right">32 ms</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>预发</ui-table-td>
+            <ui-table-td>正常</ui-table-td>
+            <ui-table-td align="center">16</ui-table-td>
+            <ui-table-td align="right">28 ms</ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>灰度</ui-table-td>
+            <ui-table-td>波动</ui-table-td>
+            <ui-table-td align="center">4</ui-table-td>
+            <ui-table-td align="right">96 ms</ui-table-td>
+        </ui-table-row>
+    </ui-table>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#8e8e93">
+    最近一次排序：<b z-bind="sortText"></b>（组件只抛 <b>sort</b> 事件，重排交给业务）
+</div>
+
+<h3 style="margin-top:26px">单元格里放其它组件</h3>
+<div style="max-width:720px">
+    <ui-table border="true">
+        <ui-table-head>
+            <ui-table-th>任务</ui-table-th>
+            <ui-table-th align="right">操作</ui-table-th>
+        </ui-table-head>
+        <ui-table-row>
+            <ui-table-td>v0.2.0 发版</ui-table-td>
+            <ui-table-td align="right"><ui-button size="small" type="primary">查看</ui-button></ui-table-td>
+        </ui-table-row>
+        <ui-table-row>
+            <ui-table-td>文档站视觉收口</ui-table-td>
+            <ui-table-td align="right"><ui-button size="small">查看</ui-button></ui-table-td>
+        </ui-table-row>
+    </ui-table>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#8e8e93">
+    行数由 <b>ui-table-row</b> 的个数决定 —— 第一张表写了 <b z-bind="rowCount"></b> 行。
+</div>

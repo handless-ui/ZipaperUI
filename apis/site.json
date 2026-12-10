@@ -2,7 +2,7 @@
     "name": "ZipaperUI",
     "activeClass": "on",
     "toc": false,
-    "version": "0.1.2",
+    "version": "0.2.0",
     "license": "MIT",
     "repo": "https://github.com/handless-ui/ZipaperUI",
     "npm": "https://www.npmjs.com/package/zipaper-ui",

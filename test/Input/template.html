@@ -1,0 +1,9 @@
+<h3>输入框</h3>
+<ui-input z-model="keyword" placeholder="输入点什么" clearable="true"></ui-input>
+<div>
+    输入的是：<span z-bind="keyword"></span>
+</div>
+<ui-input z-model="locked" disabled="true" size="small"></ui-input>
+<div>
+    大号：<ui-input z-model="keyword" size="large"></ui-input>
+</div>

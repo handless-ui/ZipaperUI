@@ -1,0 +1,73 @@
+/* 分页：一排 32px 的小方块按钮，当前页主色底 */
+.ui-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    font-size: 13px;
+    color: #1c1c1e;
+}
+
+/* 总数文案：不许被挤压换行，否则会一字一行竖排 */
+.ui-pagination-total {
+    flex: 0 0 auto;
+    margin-right: 6px;
+    color: #8e8e93;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ui-pagination-btn,
+.ui-pagination-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1c1c1e;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s, color .15s, background-color .15s;
+}
+
+.ui-pagination-btn {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.ui-pagination-btn:hover,
+.ui-pagination-item:hover {
+    border-color: #007aff;
+    color: #007aff;
+}
+
+.ui-pagination-item.is-on {
+    border-color: #007aff;
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+/* 首页 / 末页时按钮变灰且不响应 */
+.ui-pagination-btn.is-disabled {
+    color: #c7c7cc;
+    pointer-events: none;
+    background-color: #f7f8fa;
+}
+
+.ui-pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 32px;
+    color: #8e8e93;
+    user-select: none;
+}

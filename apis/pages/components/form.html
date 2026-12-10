@@ -1,0 +1,123 @@
+<!--meta {"title": "Form 表单 · ZipaperUI 文档", "desc": "Form 与 FormItem 的标签布局、规则校验与 validity 汇总事件。", "section": "components", "category": "form", "order": 6, "label": "Form 表单", "tag": "ui-form / ui-form-item", "model": "—", "summary": "表单容器与表单项：统一标签宽度，按 required / pattern / min / max 校验并汇总错误。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Form 表单</span></div>
+<h1><em>Component</em>Form 表单</h1>
+<p class="lede">Form 只做两件事：把标签宽度对齐，把每个 FormItem 的校验结果汇总成一份 <code>{ valid, errors }</code>。校验是**同步**的 —— 值一变就校验，没有「提交时才跑一遍」的队列。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-form</span><span class="chip">ui-form-item</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="form"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-form labelwidth="96" z-on:validity="onValidity"&gt;
+    &lt;ui-form-item label="用户名" prop="name" required="true" z-model="name"&gt;
+        &lt;ui-input z-model="name" placeholder="请输入用户名"&gt;&lt;/ui-input&gt;
+    &lt;/ui-form-item&gt;
+    &lt;ui-form-item label="邮箱" prop="mail" z-model="mail"
+        pattern="^\S+@\S+\.\S+$" message="邮箱格式不对"&gt;
+        &lt;ui-input z-model="mail"&gt;&lt;/ui-input&gt;
+    &lt;/ui-form-item&gt;
+&lt;/ui-form&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">关键点：<b>表单项要把 <code>z-model</code> 指向同一个值</b>。FormItem 自己不产生值，只是拿 <code>props.value</code> 去跑规则；值变（宿主数据变）它才知道要重算。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>组件 / 属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>ui-form · labelwidth</td><td><code>number</code></td><td><code>96</code></td><td>标签列宽度（px）；设 <code>0</code> 切成上下布局。</td></tr>
+  <tr><td>ui-form · labelposition</td><td><code>string</code></td><td><code>right</code></td><td><code>right</code> / <code>left</code>，标签对齐方向。</td></tr>
+  <tr><td>ui-form · validity</td><td><code>({valid, invalidCount, errors}) =&gt; void</code></td><td>—</td><td>任何一项校验结果变化时触发，<code>errors</code> 以 <code>prop</code> 为键。</td></tr>
+  <tr><td>ui-form-item · label</td><td><code>string</code></td><td><code>""</code></td><td>标签文字；为空时不渲染 label。</td></tr>
+  <tr><td>ui-form-item · prop</td><td><code>string</code></td><td><code>""</code></td><td>字段名，作为 <code>errors</code> 的键，也用于默认错误文案。</td></tr>
+  <tr><td>ui-form-item · value</td><td><code>any</code></td><td><code>""</code></td><td>被校验的值，通过 <code>z-model</code> 与宿主数据联动。</td></tr>
+  <tr><td>ui-form-item · required</td><td><code>boolean</code></td><td><code>false</code></td><td>必填；标签前有红色星号。属性写了就算真，不写才是假。</td></tr>
+  <tr><td>ui-form-item · pattern</td><td><code>string</code></td><td><code>""</code></td><td>正则源码（字符串），不合法时按校验失败处理。</td></tr>
+  <tr><td>ui-form-item · minlength / maxlength</td><td><code>number</code></td><td><code>""</code></td><td>按字符长度比较，数组值按逗号拼接后计数。</td></tr>
+  <tr><td>ui-form-item · min / max</td><td><code>number</code></td><td><code>""</code></td><td>按数值比较，适合数字类字段。</td></tr>
+  <tr><td>ui-form-item · message</td><td><code>string</code></td><td><code>""</code></td><td>自定义错误文案；不填按规则自动生成。</td></tr>
+  <tr><td>ui-form-item · validate</td><td><code>({prop, valid, message}) =&gt; void</code></td><td>—</td><td>单项校验结果事件。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-form&gt;
+    &lt;div class="ui-form ui-form-label-right" style="--ui-form-label-width:96px"&gt;
+        &lt;ui-form-item&gt;
+            &lt;div class="ui-form-item ui-form-item-right is-required is-error"&gt;
+                &lt;label class="ui-form-item-label"&gt;用户名&lt;/label&gt;
+                &lt;div class="ui-form-item-control"&gt;
+                    ...输入框...
+                    &lt;div class="ui-form-item-error"&gt;用户名不能为空&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/ui-form-item&gt;
+    &lt;/div&gt;
+&lt;/ui-form&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-form-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ui-form-item-label {
+    flex: none;
+    width: var(--ui-form-label-width, 96px);
+    line-height: 34px;
+    text-align: right;
+}
+
+.ui-form-item.is-required .ui-form-item-label::after {
+    content: "*";
+    color: #ff3b30;
+}
+
+.ui-form-item-error {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #ff3b30;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>校验是「值驱动」的</b>：FormItem 不监听内部输入框，只看自己的 <code>value</code>。所以 <code>z-model</code> 必须同时写在 FormItem 上，否则它永远校验一个空值。</li>
+  <li><b>没有 <code>validate()</code> 方法可调</b>：Zipaper 没有组件 ref，业务拿不到表单实例。整体校验请监听 <code>validity</code>，把最新结果存进自己的状态。</li>
+  <li><b>布尔属性只认「写没写」</b>：<code>required="false"</code> 也是真值，要关掉就别写这个属性。</li>
+  <li><b>错误文案紧跟控件</b>：错误提示在 control 区域内，输入框下方 4px；需要统一预留高度请自己给 <code>.ui-form-item-error</code> 设 <code>min-height</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/rate.html"><span class="dir">← 上一篇</span><span class="name">Rate 评分</span></a>
+<a class="next" href="{{base}}components/search.html"><span class="dir">下一篇 →</span><span class="name">Search 搜索框</span></a>
+  </nav>

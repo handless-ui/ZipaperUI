@@ -1,0 +1,80 @@
+/* Toast 挂在 body 上，位置固定，不参与任何布局 */
+.ui-toast {
+    position: fixed;
+    z-index: 3000;
+    top: 16%;
+    left: 50%;
+    box-sizing: border-box;
+    min-width: 120px;
+    max-width: 320px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: rgba(28, 28, 30, .92);
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    transform: translateX(-50%);
+    animation: ui-toast-in .22s ease-out both;
+    pointer-events: none;
+}
+
+.ui-toast.is-leaving {
+    animation: ui-toast-out .16s ease-in both;
+}
+
+.ui-toast-title {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ui-toast-text {
+    word-break: break-word;
+}
+
+/* 左侧色条区分状态，比换整个底色克制 */
+.ui-toast::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background-color: #8e8e93;
+}
+
+.ui-toast-success::before {
+    background-color: #34c759;
+}
+
+.ui-toast-warning::before {
+    background-color: #ff9f0a;
+}
+
+.ui-toast-error::before {
+    background-color: #ff3b30;
+}
+
+@keyframes ui-toast-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes ui-toast-out {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+}

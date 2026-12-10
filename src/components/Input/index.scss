@@ -1,0 +1,88 @@
+/* 输入框：外壳负责边框与状态，原生 input 负责交互 */
+.ui-input {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    transition-property: border-color, box-shadow;
+    transition-duration: 150ms;
+
+    &:focus-within {
+        border-color: #007aff;
+        box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+    }
+
+    &.ui-input-small {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+
+    &.ui-input-medium {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    &.ui-input-large {
+        height: 42px;
+        padding: 0 12px;
+        font-size: 16px;
+    }
+
+    &.is-disabled {
+        background-color: #f7f8fa;
+        border-color: #e5e6eb;
+        cursor: not-allowed;
+
+        &:focus-within {
+            border-color: #e5e6eb;
+            box-shadow: none;
+        }
+    }
+}
+
+/* 原生 input 不要边框和轮廓，宽度吃满外壳 */
+.ui-input-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+
+    &::placeholder {
+        color: #b0b6c0;
+    }
+
+    &:disabled {
+        color: #86909c;
+        cursor: not-allowed;
+    }
+}
+
+/* 清空按钮 */
+.ui-input-clear {
+    flex: 0 0 auto;
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 2px;
+    color: #b0b6c0;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        color: #4e5969;
+    }
+}

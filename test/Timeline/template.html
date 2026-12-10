@@ -1,0 +1,30 @@
+<h3>基础时间线</h3>
+<div style="max-width:520px">
+    <ui-timeline>
+        <ui-timeline-item title="提交申请" time="08:02" color="green">材料齐全，进入审核。</ui-timeline-item>
+        <ui-timeline-item title="银行审核" time="09:12" color="blue">卡号校验通过，冻结预授权。</ui-timeline-item>
+        <ui-timeline-item title="打款中" time="10:30" color="blue">预计 2 小时内到账。</ui-timeline-item>
+        <ui-timeline-item title="到账" time="—" color="gray">等待银行回执。</ui-timeline-item>
+    </ui-timeline>
+</div>
+
+<h3 style="margin-top:26px">紧凑（日志流）</h3>
+<div style="max-width:520px">
+    <ui-timeline compact="true">
+        <ui-timeline-item title="拉取超时" time="09:21" color="red">网关 504，已转人工。</ui-timeline-item>
+        <ui-timeline-item title="重试成功" time="09:24" color="green">第 3 次重试拿到数据。</ui-timeline-item>
+        <ui-timeline-item title="对账完成" time="09:31" color="gray">差异 2 笔，已标记。</ui-timeline-item>
+    </ui-timeline>
+</div>
+
+<h3 style="margin-top:26px">无描述 / 无时间</h3>
+<div style="max-width:520px">
+    <ui-timeline>
+        <ui-timeline-item title="只有标题" color="blue"></ui-timeline-item>
+        <ui-timeline-item title="只有标题和时间" time="11:20" color="green"></ui-timeline-item>
+        <ui-timeline-item title="只有描述" color="gray">这一项没写时间，标题与时间同排布局会自动退化为单列。</ui-timeline-item>
+    </ui-timeline>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#8e8e93">
+    共 <b z-bind="steps"></b> 个节点，最后一项会自动去掉连接线。
+</div>

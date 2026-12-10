@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipaperUI | 列表</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+
+        import { createApp } from "zipaper"
+        import App from "./index.ts"
+        import { UiList, UiListItem, UiAvatar } from "../../src/index"
+
+        createApp(App)
+            .component("ui-list", UiList)
+            .component("ui-list-item", UiListItem)
+            .component("ui-avatar", UiAvatar)
+            .mount(document.getElementById("root"))
+
+    </script>
+</body>
+
+</html>

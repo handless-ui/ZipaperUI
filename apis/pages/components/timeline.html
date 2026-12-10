@@ -1,0 +1,114 @@
+<!--meta {"title": "Timeline 时间线 · ZipaperUI 文档", "desc": "Timeline 时间线的节点标题、时间、圆点颜色、最后一项收尾与紧凑模式。", "section": "components", "category": "display", "order": 7, "label": "Timeline 时间线", "tag": "ui-timeline", "model": "—", "summary": "容器登记节点后广播序号，最后一项自动 is-last 去掉竖线；圆点四色，竖线由伪元素绘制。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Timeline 时间线</span></div>
+<h1><em>Component</em>Timeline 时间线</h1>
+<p class="lede">纵向时间轴：每个 <code>ui-timeline-item</code> 是一个节点，左侧画圆点与连接虚线，右侧是标题、时间与描述。容器在节点挂载后广播"你是第几个、一共几个"，最后一项自动拿 <code>is-last</code> 收掉竖线，所以增删节点不用手动改类名。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-timeline</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="timeline"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-timeline&gt;
+    &lt;ui-timeline-item title="提交申请" time="08:02" color="green"&gt;材料齐全，进入审核&lt;/ui-timeline-item&gt;
+    &lt;ui-timeline-item title="银行审核" time="09:12" color="blue"&gt;卡号校验通过&lt;/ui-timeline-item&gt;
+    &lt;ui-timeline-item title="打款中" time="10:30" color="blue"&gt;预计 2 小时内到账&lt;/ui-timeline-item&gt;
+    &lt;ui-timeline-item title="到账" time="—" color="gray"&gt;等待银行回执&lt;/ui-timeline-item&gt;
+&lt;/ui-timeline&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">节点描述是默认插槽，可以留空；<code>time</code> 也允许留空，此时标题独占一行。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-timeline</b></td></tr>
+  <tr><td>compact</td><td><code>boolean</code></td><td><code>false</code></td><td>紧凑模式：节点间距与字号一起收窄，适合日志流。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-timeline-item</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>节点标题，加粗显示。</td></tr>
+  <tr><td>time</td><td><code>string</code></td><td><code>""</code></td><td>右侧时间戳，留空则不占位。</td></tr>
+  <tr><td>color</td><td><code>string</code></td><td><code>"blue"</code></td><td>圆点颜色：<code>blue</code> / <code>green</code> / <code>red</code> / <code>gray</code>，非法值按蓝色处理。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>节点描述，单行或多行都可以。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>最后一个节点如何收尾</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.ts</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>// 子项挂载时 notify 容器
+register() {
+    this.getParentInstance("ui-timeline", (parent) =&gt; {
+        parent.addItem(this);
+    });
+}
+
+// 容器在两拍之后统一决定谁收尾
+addItem(ui) {
+    this.ui.items.push(ui);
+    setTimeout(() =&gt; this.applyState(), 0);
+    setTimeout(() =&gt; this.applyState(), 60); // 等 z-if / 动态插入稳定
+}
+
+applyState() {
+    let total = this.ui.items.length;
+    this.ui.items.forEach((ui, i) =&gt; ui.setLast(i === total - 1));
+}</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">竖线画在 <code>.ui-timeline-axis::after</code> 上，<code>is-last</code> 时把高度置 0，所以最后一个节点下面不会多出一截虚线。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-timeline-item { display: flex; gap: 12px; padding-bottom: 18px; }
+
+.ui-timeline-axis { position: relative; flex: none; width: 10px; }
+.ui-timeline-axis::after {          /* 连接虚线 */
+    content: "";
+    position: absolute;
+    top: 16px; bottom: -2px; left: 4px;
+    width: 1px;
+    background-color: #e5e6eb;
+}
+.ui-timeline-item.is-last .ui-timeline-axis::after { display: none; }
+
+.ui-timeline-dot { width: 10px; height: 10px; border-radius: 50%; }
+.ui-timeline-dot.is-blue  { background-color: #1f6bff; }
+.ui-timeline-dot.is-green { background-color: #12b8a6; }
+.ui-timeline-dot.is-red   { background-color: #f04438; }
+.ui-timeline-dot.is-gray  { background-color: #b8b8be; }</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>颜色只有四档</b>：<code>color</code> 走的是固定类名，不做任意色值。需要品牌色请覆盖 CSS：<code>.ui-timeline-dot.is-blue{background:#7c5cff}</code>。</li>
+  <li><b>时间是右对齐的</b>：<code>ui-timeline-time</code> 用 <code>margin-left:auto</code> 顶到行尾，所以标题很长时会自动压缩标题宽度而不是换行。</li>
+  <li><b>节点可以嵌套组件</b>：描述插槽里放 <code>ui-tag</code>、链接都可以，但不要放 <code>ui-card</code> 这类带外边距的大块，会破坏左侧对齐。</li>
+  <li><b>动态插入也会重新收尾</b>：容器有两拍 <code>applyState</code>，后插入的节点同样会拿到正确的 <code>is-last</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/table.html"><span class="dir">← 上一篇</span><span class="name">Table 表格</span></a>
+<a class="next" href="{{base}}components/breadcrumb.html"><span class="dir">下一篇 →</span><span class="name">Breadcrumb 面包屑</span></a>
+  </nav>

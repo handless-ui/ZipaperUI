@@ -1,0 +1,141 @@
+<!--meta {"title": "Pagination 分页 · ZipaperUI 文档", "desc": "Pagination 分页的总条数、每页条数、z-model 绑定页码与页码槽位规则。", "section": "components", "category": "navigation", "order": 2, "label": "Pagination 分页", "tag": "ui-pagination", "model": "number", "summary": "一排页码方块 + 上一页/下一页，最多显示 5 个页码，两端用省略号收口，页码可 z-model 双向绑定。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">导航</a><span class="sep">/</span><span>Pagination 分页</span></div>
+<h1><em>Component</em>Pagination 分页</h1>
+<p class="lede">整个库第一个"按数据算 UI"的组件。没有 <code>z-for</code>，所以页码是 5 个固定槽位：每次翻页重算该显示哪几个数字、要不要补省略号，槽位本身不重建。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">导航</span><span class="chip">ui-pagination</span><span class="chip">绑定值：number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="pagination"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-pagination total="128" pagesize="10" z-model="page"&gt;&lt;/ui-pagination&gt;
+
+&lt;!-- 左侧带「共 X 条 / Y 页」 --&gt;
+&lt;ui-pagination total="128" pagesize="10" showtotal="true" z-model="page"&gt;&lt;/ui-pagination&gt;
+
+&lt;!-- 只要页码、每页 20 条 --&gt;
+&lt;ui-pagination total="500" pagesize="20" z-model="page"&gt;&lt;/ui-pagination&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">页码变化会同时抛 <code>input</code>（给 <code>z-model</code>）和 <code>change</code>（给业务监听），<code>event.data</code> 都是新的页码。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>total</td><td><code>number</code></td><td><code>0</code></td><td>总条数；为 0 时按 1 页处理。</td></tr>
+  <tr><td>pagesize</td><td><code>number</code></td><td><code>10</code></td><td>每页条数，非法值（≤0）回退到 10。</td></tr>
+  <tr><td>value</td><td><code>number</code></td><td><code>1</code></td><td>当前页，从 1 开始；越界自动夹到 <code>1 ~ 总页数</code>。</td></tr>
+  <tr><td>showtotal</td><td><code>boolean</code></td><td><code>false</code></td><td>左侧是否显示「共 128 条 / 13 页」。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>翻页时触发，供 <code>z-model</code> 回写。</td></tr>
+  <tr><td>change</td><td><code>(event) =&gt; void</code></td><td>—</td><td>翻页时触发，<code>event.data</code> 是新页码。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>页码槽位规则</h2></div>
+  <div class="paper">
+  <p>总页数 ≤ 7 时把所有页都摊开；超过 7 时只显示当前页前后两页，靠近两端就贴边：</p>
+  <table class="tbl">
+  <thead><tr><th>总页数</th><th>当前页</th><th>显示</th></tr></thead>
+  <tbody>
+  <tr><td>5</td><td>任意</td><td><code>1 2 3 4 5</code></td></tr>
+  <tr><td>13</td><td>1 ~ 3</td><td><code>1 2 3 4 5 …</code></td></tr>
+  <tr><td>13</td><td>7</td><td><code>1 … 5 6 7</code> + 尾部省略号</td></tr>
+  <tr><td>13</td><td>12 ~ 13</td><td><code>1 … 9 10 11 12 13</code></td></tr>
+  </tbody>
+</table>
+  <p style="margin-top:12px">槽位固定 5 个，用不到的槽位 <code>z-show</code> 关掉；省略号也是预置的两个节点，按需显隐。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-pagination total="128" pagesize="10" showtotal="true"&gt;
+    &lt;div class="ui-pagination"&gt;
+        &lt;div class="ui-pagination-total"&gt;共 128 条 / 13 页&lt;/div&gt;
+        &lt;button class="ui-pagination-btn"&gt;‹&lt;/button&gt;
+        &lt;a class="ui-pagination-item"&gt;1&lt;/a&gt;
+        &lt;a class="ui-pagination-item"&gt;2&lt;/a&gt;
+        &lt;a class="ui-pagination-item is-on"&gt;3&lt;/a&gt;
+        &lt;a class="ui-pagination-item"&gt;4&lt;/a&gt;
+        &lt;a class="ui-pagination-item"&gt;5&lt;/a&gt;
+        &lt;span class="ui-pagination-ellipsis"&gt;…&lt;/span&gt;
+        &lt;button class="ui-pagination-btn"&gt;›&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/ui-pagination&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.ui-pagination-item,
+.ui-pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.ui-pagination-item.is-on {
+    border-color: #007aff;
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+.ui-pagination-btn.is-disabled {
+    color: #c7c7cc;
+    pointer-events: none;
+    background-color: #f7f8fa;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>页码从 1 开始</b>：<code>value</code> 给 0 或负数会被夹到 1，业务侧不用自己做保护。</li>
+  <li><b>翻页后先改本地状态再发事件</b>：<code>z-model</code> 的回写是下一次更新才生效，内部用本地页码先刷 UI，避免"点了没反应"。</li>
+  <li><b>越界点击直接忽略</b>：首/末页的箭头有 <code>is-disabled</code>，同时也做了 <code>pointer-events: none</code>。</li>
+  <li><b>没有跳页输入框</b>：要跳页就自己包一个 <code>ui-input-number</code>，把值写进 <code>z-model</code> 绑的变量即可。</li>
+  <li><b>只显示 5 个页码</b>：这是刻意的取舍 —— 固定槽位换来实现简单，<code>pagesize</code> 变了槽位会自动重算。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/breadcrumb.html"><span class="dir">← 上一篇</span><span class="name">Breadcrumb 面包屑</span></a>
+<a class="next" href="{{base}}components/steps.html"><span class="dir">下一篇 →</span><span class="name">Steps 步骤条</span></a>
+  </nav>

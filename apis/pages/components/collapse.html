@@ -1,0 +1,131 @@
+<!--meta {"title": "Collapse 折叠面板 · ZipaperUI 文档", "desc": "Collapse 折叠面板与 ui-collapse-item 的展开、手风琴模式与禁用态。", "section": "components", "category": "display", "order": 5, "label": "Collapse 折叠面板", "tag": "ui-collapse", "model": "—", "summary": "一组可折叠的面板：头部点击展开正文，开 accordion 后同一时间只允许展开一项。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Collapse 折叠面板</span></div>
+<h1><em>Component</em>Collapse 折叠面板</h1>
+<p class="lede">容器与面板的关系是"弱约定"：面板自己管 <code>open</code>，容器只在开了 <code>accordion</code> 时，把别的面板顺手关掉。所以面板单独用也是能工作的。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-collapse</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="collapse"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-collapse&gt;
+    &lt;ui-collapse-item title="订单说明" open="true"&gt;
+        这里是正文，可以放任意节点。
+    &lt;/ui-collapse-item&gt;
+    &lt;ui-collapse-item title="退款政策"&gt;7 天无理由。&lt;/ui-collapse-item&gt;
+&lt;/ui-collapse&gt;
+
+&lt;!-- 手风琴：同时只展开一项 --&gt;
+&lt;ui-collapse accordion="true"&gt;…&lt;/ui-collapse&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">面板的 <code>change</code> 事件带 <code>{ open, title }</code>，适合做埋点或懒加载正文。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-collapse</b></td></tr>
+  <tr><td>accordion</td><td><code>boolean</code></td><td><code>false</code></td><td>手风琴模式：展开一项时自动收起同组其它项。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>放 <code>ui-collapse-item</code>；组内外框与分割线由容器统一画。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-collapse-item</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>头部标题，单行省略。</td></tr>
+  <tr><td>open</td><td><code>boolean</code></td><td><code>false</code></td><td>初始是否展开；之后由点击自行维护。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后头部不可点，标题转灰。</td></tr>
+  <tr><td>change</td><td><code>(event) =&gt; void</code></td><td>—</td><td>展开 / 收起时触发，<code>event.data</code> = <code>{ open, title }</code>。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-collapse accordion="true"&gt;
+    &lt;div class="ui-collapse is-accordion"&gt;
+        &lt;ui-collapse-item title="订单说明" open="true"&gt;
+            &lt;div class="ui-collapse-item is-open"&gt;
+                &lt;div class="ui-collapse-head" role="button"&gt;
+                    &lt;div class="ui-collapse-title"&gt;订单说明&lt;/div&gt;
+                    &lt;i class="ui-collapse-arrow"&gt;&lt;/i&gt;
+                &lt;/div&gt;
+                &lt;div class="ui-collapse-body"&gt;这里是正文…&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/ui-collapse-item&gt;
+    &lt;/div&gt;
+&lt;/ui-collapse&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-collapse {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.ui-collapse-item + .ui-collapse-item .ui-collapse-head {
+    border-top: 1px solid #f2f2f7;
+}
+
+.ui-collapse-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.ui-collapse-head:hover {
+    background-color: #f7f8fa;
+}
+
+/* 箭头：两条边框拼的 chevron，展开时转 90° */
+.ui-collapse-item.is-open .ui-collapse-arrow {
+    transform: rotate(90deg);
+}
+
+.ui-collapse-body {
+    padding: 0 14px 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #5f6368;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>展开是 <code>display</code> 切换，没有高度动画</b>：框架不给过渡钩子，硬做 <code>max-height</code> 会在长内容里卡顿，所以这里选择瞬时展开。</li>
+  <li><b>手风琴不强制初始唯一</b>：如果两个面板都写 <code>open="true"</code>，初始仍然是两个都展开，直到你点其中一个。</li>
+  <li><b>头部点击不会冒泡</b>：内部已经 <code>stopPropagation</code>，外层 <code>z-on:click</code> 不会把一次点击数两次。</li>
+  <li><b>面板可在别处单独用</b>：没有祖先容器时 <code>open</code> 逻辑照常工作，只是没有外框和分割线（这些样式挂在 <code>.ui-collapse</code> 上）。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/list.html"><span class="dir">← 上一篇</span><span class="name">List 列表</span></a>
+<a class="next" href="{{base}}components/table.html"><span class="dir">下一篇 →</span><span class="name">Table 表格</span></a>
+  </nav>

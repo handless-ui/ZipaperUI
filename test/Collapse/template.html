@@ -1,0 +1,27 @@
+<h3>折叠面板</h3>
+<div style="max-width:420px">
+    <ui-collapse z-on:change="onChange">
+        <ui-collapse-item title="订单说明" open="true">
+            下单后 24 小时内发货，节假日顺延。
+        </ui-collapse-item>
+        <ui-collapse-item title="退款政策">
+            签收 7 天内支持无理由退款，定制类商品除外。
+        </ui-collapse-item>
+        <ui-collapse-item title="发票与售后">
+            支持电子普票与专票。
+        </ui-collapse-item>
+    </ui-collapse>
+    <div style="margin-top:10px;font-size:13px;color:#8e8e93">
+        最近一次：<b z-bind="last"></b>
+    </div>
+</div>
+
+<h3 style="margin-top:24px">手风琴</h3>
+<div style="max-width:420px">
+    <ui-collapse accordion="true">
+        <ui-collapse-item title="面板一" open="true">一号内容</ui-collapse-item>
+        <ui-collapse-item title="面板二">二号内容</ui-collapse-item>
+        <ui-collapse-item title="面板三">三号内容</ui-collapse-item>
+        <ui-collapse-item title="禁用的面板" disabled="true">打不开</ui-collapse-item>
+    </ui-collapse>
+</div>

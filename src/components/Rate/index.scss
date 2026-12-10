@@ -1,0 +1,34 @@
+.ui-rate {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    line-height: 1;
+}
+
+.ui-rate-item {
+    display: inline-block;
+    padding: 0 2px;
+    font-size: 20px;
+    font-style: normal;
+    line-height: 1;
+    color: #d1d1d6;
+    cursor: pointer;
+    user-select: none;
+    transition: color .15s, transform .15s;
+}
+
+.ui-rate-item:hover {
+    transform: scale(1.08);
+}
+
+.ui-rate-item.on {
+    color: #ffb400;
+}
+
+.ui-rate.is-disabled .ui-rate-item {
+    cursor: not-allowed;
+}
+
+.ui-rate.is-disabled .ui-rate-item:hover {
+    transform: none;
+}

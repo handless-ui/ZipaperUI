@@ -1,0 +1,38 @@
+<h3>基础下拉</h3>
+<div style="display:flex;gap:12px;max-width:720px">
+    <ui-dropdown text="更多操作" z-model="open" z-on:change="onChange" z-on:select="onSelect">
+        <ui-dropdown-item title="重命名">改一个更好记的名字</ui-dropdown-item>
+        <ui-dropdown-item title="复制链接">生成只读分享地址</ui-dropdown-item>
+        <ui-dropdown-item title="删除项目" disabled="true">需要管理员权限</ui-dropdown-item>
+    </ui-dropdown>
+    <ui-dropdown text="排序" z-bind:value="sort">
+        <ui-dropdown-item title="按名称"></ui-dropdown-item>
+        <ui-dropdown-item title="按更新时间"></ui-dropdown-item>
+        <ui-dropdown-item title="按体积"></ui-dropdown-item>
+    </ui-dropdown>
+</div>
+<div style="margin-top:12px;font-size:13px;color:#8e8e93">
+    open = <b z-bind="open ? 'true' : 'false'"></b> ／ 变化 = <b z-bind="lastOpen"></b> ／ 选中 = <b z-bind="picked"></b>
+</div>
+
+<h3 style="margin-top:26px">禁用整组</h3>
+<div style="display:flex;gap:12px;max-width:720px">
+    <ui-dropdown text="不可用" disabled="true">
+        <ui-dropdown-item title="选项 A"></ui-dropdown-item>
+    </ui-dropdown>
+    <ui-dropdown text="无描述项" z-model="sort">
+        <ui-dropdown-item title="短项"></ui-dropdown-item>
+        <ui-dropdown-item title="长项 + 描述">这一项有副标题，独占两行</ui-dropdown-item>
+    </ui-dropdown>
+</div>
+
+<h3 style="margin-top:26px">贴右边缘（需覆盖定位）</h3>
+<div style="max-width:720px;text-align:right">
+    <ui-dropdown text="右侧菜单">
+        <ui-dropdown-item title="导出 CSV"></ui-dropdown-item>
+        <ui-dropdown-item title="导出 JSON"></ui-dropdown-item>
+    </ui-dropdown>
+</div>
+<div style="margin-top:8px;font-size:13px;color:#8e8e93">
+    面板默认 left: 0，靠右时给父级加 <b>text-align: right</b> 或直接覆盖 <b>.ui-dropdown-menu</b> 的定位。
+</div>

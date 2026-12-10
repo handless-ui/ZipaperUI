@@ -1,0 +1,137 @@
+<!--meta {"title": "Button 按钮 · ZipaperUI 文档", "desc": "Button 按钮 的类型、尺寸、禁用与加载态用法。", "section": "components", "category": "general", "order": 1, "label": "Button 按钮", "tag": "ui-button", "model": "—", "summary": "四种类型、三种尺寸，点击事件从根元素冒泡给宿主。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">基础</a><span class="sep">/</span><span>Button 按钮</span></div>
+<h1><em>Component</em>Button 按钮</h1>
+<p class="lede">库里最基础的交互件：渲染一个原生 <code>button</code>，类型、尺寸、禁用、加载态都挂在根元素的 class 上，样式全部来自默认主题。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">基础</span><span class="chip">ui-button</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="button"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement } from "zipaper"
+import { UiButton } from "zipaper-ui"
+import "zipaper-ui/dist/index.css"
+
+export default defineElement({
+    template: [{
+        name: "ui-button",
+        attr: { type: "primary", "z-on:click": "submit" },
+        children: ["提交"]
+    }],
+    methods: {
+        submit() {
+            console.log("clicked")
+        }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>type</td><td><code>string</code></td><td><code>default</code></td><td><code>default</code> / <code>primary</code> / <code>ghost</code> / <code>danger</code>，只影响配色。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>medium</code></td><td><code>small</code> / <code>medium</code> / <code>large</code>。</td></tr>
+  <tr><td>nativetype</td><td><code>string</code></td><td><code>button</code></td><td>原生 <code>type</code> 属性，放进 <code>form</code> 时可设成 <code>submit</code> / <code>reset</code>。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>只加 <code>is-disabled</code> 类并在点击时拦截，不给原生节点加 <code>disabled</code> 属性。</td></tr>
+  <tr><td>loading</td><td><code>boolean</code></td><td><code>false</code></td><td>左侧出现转圈，同时吞掉点击。</td></tr>
+  <tr><td>block</td><td><code>boolean</code></td><td><code>false</code></td><td>撑满父容器宽度。</td></tr>
+  <tr><td>click</td><td>原生事件</td><td>—</td><td>没有自定义事件，就是内部 <code>button</code> 的点击冒泡到宿主元素，<code>z-on:click</code> 直接可用。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>按钮文字或图标。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">宿主模板里的 <code>&lt;ui-button&gt;</code> 会留下来当容器，真正的按钮是它里面的 <code>button</code>，状态 class 挂在按钮上。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-button&gt;
+    &lt;button type="button" class="ui-button ui-button-primary ui-button-medium"&gt;
+        提交
+    &lt;/button&gt;
+&lt;/ui-button&gt;
+
+&lt;!-- 禁用 + 加载中 --&gt;
+&lt;button type="button"
+        class="ui-button ui-button-primary ui-button-medium is-disabled is-loading"
+        aria-disabled="true" aria-busy="true"&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">节选 <code>dist/index.css</code> 里的按钮规则，完整版含四种类型 × 三种尺寸。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #1f2937;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.ui-button.ui-button-primary {
+    background-color: #007aff;
+    border-color: #007aff;
+    color: #fff;
+}
+
+.ui-button.ui-button-medium {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 6px;
+}
+
+.ui-button.is-disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>禁用不给原生属性</b>：Zipaper 的 <code>z-bind</code> 写属性时会把 <code>false</code> 变成字符串 <code>"false"</code>，原生 <code>disabled</code> 反而一定生效；所以这里用 class + 点击拦截，并补 <code>aria-disabled</code>。</li>
+  <li><b>加载态不重复提交</b>：<code>loading</code> 时点击被吞掉，业务只要在请求开始时置 true、结束时置 false。</li>
+  <li><b>颜色没有 CSS 变量</b>：默认主题就是固定色值，换主题直接覆盖 <code>.ui-button-primary</code> 这类选择器。</li>
+  <li><b>属性名全小写</b>：必须在模板里写 <code>nativetype</code>，写 <code>nativeType</code> 会被 HTML 解析成小写而匹配不上 props。</li>
+  </ul>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>无障碍</h2></div>
+  <div class="paper">
+  <p>渲染的是原生 <code>button</code>：可聚焦、可键盘触发、读屏会播报按钮角色，这部分不用额外补。组件补的是 <code>aria-disabled</code> 与 <code>aria-busy</code>；纯图标按钮请自己加 <code>aria-label</code>。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/index.html"><span class="dir">← 上一篇</span><span class="name">组件总览</span></a>
+<a class="next" href="{{base}}components/icon.html"><span class="dir">下一篇 →</span><span class="name">Icon 图标</span></a>
+  </nav>

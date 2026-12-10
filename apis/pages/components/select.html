@@ -1,0 +1,118 @@
+<!--meta {"title": "Select 选择器 · ZipaperUI 文档", "desc": "Select 选择器的下拉浮层、选项注册、外部点击关闭与绑定值。", "section": "components", "category": "form", "order": 9, "label": "Select 选择器", "tag": "ui-select / ui-option", "model": "string", "summary": "点击展开下拉面板，选项用 ui-option 声明；支持禁用项、外部点击关闭、键盘外的全部常规交互。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Select 选择器</span></div>
+<h1><em>Component</em>Select 选择器</h1>
+<p class="lede">第一个带浮层的组件。面板不销毁重建，靠 <code>.is-open</code> 切换；选项是子组件 <code>ui-option</code>，挂载后自己注册进来。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-select</span><span class="chip">绑定 string</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="select"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-select z-model="city" placeholder="选城市"&gt;
+    &lt;ui-option value="nj"&gt;南京&lt;/ui-option&gt;
+    &lt;ui-option value="sh"&gt;上海&lt;/ui-option&gt;
+    &lt;ui-option value="bj" disabled="true"&gt;北京&lt;/ui-option&gt;
+&lt;/ui-select&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">选项的插槽文字就是显示文案，不需要再单独传 <code>label</code>；<code>z-model</code> 绑到的是选项的 <code>value</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>当前选中的选项值，配合 <code>z-model</code> 双向绑定。</td></tr>
+  <tr><td>placeholder</td><td><code>string</code></td><td><code>"请选择"</code></td><td>没有选中任何项时的灰字。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>"medium"</code></td><td><code>small</code> / <code>medium</code> / <code>large</code>，与 Input 尺寸对齐。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后点触发器不展开，选项也点不动。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>选中值变化时触发，<code>event.data</code> 是新的 <code>string</code>；<code>z-model</code> 靠它回写。</td></tr>
+  <tr><td>change</td><td><code>(event) =&gt; void</code></td><td>—</td><td>值真正变化时触发（同值再点不抛），<code>event.data</code> 是新值。</td></tr>
+  <tr><td>open / close</td><td><code>(event) =&gt; void</code></td><td>—</td><td>面板展开 / 收起时触发，可用来做埋点或懒加载选项。</td></tr>
+  <tr><td>ui-option · value</td><td><code>string</code></td><td>—</td><td>必填，选中后这个值就是 <code>select</code> 的绑定值。</td></tr>
+  <tr><td>ui-option · disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>该项灰掉、点不动。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-select&gt;
+    &lt;div class="ui-select ui-select-medium is-open"&gt;
+        &lt;div class="ui-select-box"&gt;
+            &lt;span class="ui-select-text"&gt;南京&lt;/span&gt;
+            &lt;i class="ui-select-arrow"&gt;&lt;/i&gt;
+        &lt;/div&gt;
+        &lt;div class="ui-select-drop is-open"&gt;
+            &lt;slot&gt;&lt;!-- 选项就渲染在这里 --&gt;
+                &lt;ui-option&gt;&lt;div class="ui-option is-checked"&gt;南京&lt;/div&gt;&lt;/ui-option&gt;
+            &lt;/slot&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-select&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-select-drop {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: 208px;
+    padding: 4px;
+    overflow-y: auto;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .1);
+}
+
+.ui-select-drop.is-open {
+    display: block;
+}
+
+.ui-option.is-checked {
+    color: #007aff;
+    font-weight: 600;
+    background-color: rgba(0, 122, 255, .06);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>面板不销毁</b>：没有 <code>z-if</code>，收起只是移除 <code>.is-open</code>，节点一直存在。选项很多时用 <code>max-height</code> 滚动，别指望"按需渲染"。</li>
+  <li><b>外部点击关闭靠 document 监听</b>：组件在 <code>created</code> 里挂捕获监听、<code>beforeDestroy</code> 里摘掉。如果你的页面里有别的浮层，注意事件顺序。</li>
+  <li><b>选项必须写在 <code>ui-select</code> 里</b>：它们通过 <code>getParentInstance("select")</code> 找祖先注册，脱离 Select 不会显示。</li>
+  <li><b>值只认 <code>value</code></b>：显示文案读的是插槽文字，两者不一致时以 <code>value</code> 为准；同一个 <code>value</code> 写两次，后者覆盖前者。</li>
+  <li><b>没有搜索与多选</b>：需要过滤就自己在外层放一个 <code>ui-search</code>，把结果塞进选项；多选请用 <code>ui-check-group</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/upload.html"><span class="dir">← 上一篇</span><span class="name">Upload 上传</span></a>
+<a class="next" href="{{base}}components/toast.html"><span class="dir">下一篇 →</span><span class="name">Toast 轻提示</span></a>
+  </nav>

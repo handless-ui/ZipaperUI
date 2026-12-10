@@ -1,0 +1,16 @@
+<h3>选择器</h3>
+<ui-select z-model="city" placeholder="选城市" z-on:change="onChange">
+    <ui-option value="nj">南京</ui-option>
+    <ui-option value="sh">上海</ui-option>
+    <ui-option value="sz">深圳</ui-option>
+    <ui-option value="bj" disabled="true">北京（不可选）</ui-option>
+</ui-select>
+<div>city：<span z-bind="city"></span></div>
+<div>结果：<span z-bind="message"></span></div>
+<div style="margin-top:12px"><ui-select value="sh" size="small">
+    <ui-option value="nj">南京</ui-option>
+    <ui-option value="sh">上海</ui-option>
+</ui-select></div>
+<div><ui-select placeholder="禁用态" disabled="true">
+    <ui-option value="a">A</ui-option>
+</ui-select></div>

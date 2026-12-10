@@ -1,0 +1,55 @@
+.ui-form {
+    box-sizing: border-box;
+}
+
+.ui-form-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.ui-form-item-label {
+    flex: none;
+    width: var(--ui-form-label-width, 96px);
+    font-size: 13px;
+    line-height: 34px;
+    color: #1c1c1e;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.ui-form-item-left .ui-form-item-label,
+.ui-form-label-left .ui-form-item-label {
+    text-align: left;
+}
+
+.ui-form-item.is-required .ui-form-item-label::after {
+    content: "*";
+    margin-left: 2px;
+    color: #ff3b30;
+}
+
+.ui-form-item-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.ui-form-item-error {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #ff3b30;
+}
+
+/* labelwidth 为 0 时切成上下布局 */
+.ui-form.is-vertical .ui-form-item {
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ui-form.is-vertical .ui-form-item-label {
+    width: auto;
+    line-height: 1.4;
+    text-align: left;
+}

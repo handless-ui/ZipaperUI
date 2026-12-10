@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipaperUI | 表格</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+
+        import { createApp } from "zipaper"
+        import App from "./index.ts"
+        import { UiButton } from "../../src/index"
+        import { UiTable, UiTableHead, UiTableRow, UiTableTh, UiTableTd } from "../../src/index"
+
+        createApp(App)
+            .component("ui-button", UiButton)
+            .component("ui-table", UiTable)
+            .component("ui-table-head", UiTableHead)
+            .component("ui-table-row", UiTableRow)
+            .component("ui-table-th", UiTableTh)
+            .component("ui-table-td", UiTableTd)
+            .mount(document.getElementById("root"))
+
+    </script>
+</body>
+
+</html>

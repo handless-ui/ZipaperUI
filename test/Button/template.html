@@ -1,0 +1,15 @@
+<h3>按钮</h3>
+<ui-button type="primary" z-on:click="add">点我 +1</ui-button>
+<ui-button z-on:click="add">默认按钮</ui-button>
+<ui-button type="ghost" z-on:click="add">次要按钮</ui-button>
+<ui-button type="danger" z-on:click="add">危险按钮</ui-button>
+<div>
+    <ui-button size="small" z-on:click="add">小</ui-button>
+    <ui-button size="medium" z-on:click="add">中</ui-button>
+    <ui-button size="large" z-on:click="add">大</ui-button>
+</div>
+<ui-button type="primary" loading="true">提交中</ui-button>
+<ui-button disabled="true">已禁用</ui-button>
+<div>
+    点击次数：<span z-bind="count"></span>
+</div>

@@ -1,0 +1,121 @@
+<!--meta {"title": "Icon 图标 · ZipaperUI 文档", "desc": "Icon 图标的名称、尺寸、颜色用法与内置图标清单。", "section": "components", "category": "general", "order": 2, "label": "Icon 图标", "tag": "ui-icon", "model": "—", "summary": "纯 CSS 绘制的常用图标，颜色跟随 currentColor，尺寸可控。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">基础</a><span class="sep">/</span><span>Icon 图标</span></div>
+<h1><em>Component</em>Icon 图标</h1>
+<p class="lede">常用图标不引字体、不引 SVG 文件，全部用 CSS 伪元素画出来：颜色跟随 <code>currentColor</code>，尺寸由 <code>size</code> 决定。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">基础</span><span class="chip">ui-icon</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="icon"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement } from "zipaper"
+import { UiIcon } from "zipaper-ui"
+
+export default defineElement({
+    template: [{
+        name: "ui-icon",
+        attr: { name: "close", size: 18, color: "#ff3b30" },
+        children: []
+    }]
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>name</td><td><code>string</code></td><td><code>""</code></td><td>内置图标名，见下一节的清单；不认识的名字不会画出东西。</td></tr>
+  <tr><td>size</td><td><code>number</code></td><td><code>16</code></td><td>宽高同值，单位 px，直接写进 <code>style</code>。</td></tr>
+  <tr><td>color</td><td><code>string</code></td><td><code>""</code></td><td>不写就继承父级 <code>color</code>。</td></tr>
+  <tr><td>默认插槽</td><td>—</td><td>—</td><td>不用插槽，图标是伪元素画出来的。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>内置图标</h2></div>
+  <table class="tbl">
+  <thead><tr><th>name</th><th>形状</th><th>常见用途</th></tr></thead>
+  <tbody>
+  <tr><td><code>close</code></td><td>两线交叉</td><td>关闭、清空、删除</td></tr>
+  <tr><td><code>check</code></td><td>对勾</td><td>完成、成功</td></tr>
+  <tr><td><code>plus</code></td><td>十字</td><td>新增</td></tr>
+  <tr><td><code>minus</code></td><td>横线</td><td>移除、收起</td></tr>
+  <tr><td><code>search</code></td><td>圆 + 手柄</td><td>搜索</td></tr>
+  <tr><td><code>arrow-left</code></td><td>左箭头</td><td>返回</td></tr>
+  <tr><td><code>arrow-right</code></td><td>右箭头</td><td>下一步</td></tr>
+  <tr><td><code>arrow-up</code></td><td>上箭头</td><td>展开、回到顶部</td></tr>
+  <tr><td><code>arrow-down</code></td><td>下箭头</td><td>收起、更多</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-icon&gt;
+    &lt;i class="ui-icon ui-icon-close" style="width:18px;height:18px;color:#ff3b30"&gt;&lt;/i&gt;
+&lt;/ui-icon&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <p style="margin-bottom:12px;color:var(--ink-3);font-size:13px">每个图标都是伪元素画的，改线宽就改这些 <code>border</code> / <code>height</code> 值。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-icon {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    vertical-align: middle;
+    color: inherit;
+}
+
+.ui-icon-close::before,
+.ui-icon-close::after {
+    content: " ";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background-color: currentColor;
+}
+
+.ui-icon-close::before { transform: rotate(45deg); }
+.ui-icon-close::after  { transform: rotate(-45deg); }</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>没有图标字体</b>：全部是 <code>::before</code> / <code>::after</code> 画出来的，不增加请求，也不会因为换字体跑位。</li>
+  <li><b>尺寸是 px</b>：<code>size</code> 直接写进 <code>style</code>，像素值不会跟随宿主字号缩放；要跟随字号就传 <code>size</code> 与字号一致的数值。</li>
+  <li><b>纯装饰要静音</b>：不需要被读屏念出的图标请在外层补 <code>aria-hidden="true"</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/button.html"><span class="dir">← 上一篇</span><span class="name">Button 按钮</span></a>
+<a class="next" href="{{base}}components/tag.html"><span class="dir">下一篇 →</span><span class="name">Tag 标签</span></a>
+  </nav>

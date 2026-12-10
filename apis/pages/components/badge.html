@@ -1,0 +1,110 @@
+<!--meta {"title": "Badge 徽标 · ZipaperUI 文档", "desc": "Badge 徽标 的计数、上限、圆点与自定义颜色用法。", "section": "components", "category": "general", "order": 4, "label": "Badge 徽标", "tag": "ui-badge", "model": "number", "summary": "在内容右上角挂计数或小圆点，超过 max 显示 99+。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">基础</a><span class="sep">/</span><span>Badge 徽标</span></div>
+<h1><em>Component</em>Badge 徽标</h1>
+<p class="lede">把计数挂到内容右上角。<code>value</code> 走 <code>z-bind</code> 或 <code>z-model</code> 都行，超过 <code>max</code> 自动显示成 <code>99+</code>；只想要个小圆点就开 <code>dot</code>。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">基础</span><span class="chip">ui-badge</span><span class="chip">number</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="badge"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.js</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>import { defineElement, ref } from "zipaper"
+import { UiBadge } from "zipaper-ui"
+
+export default defineElement({
+    template: [{
+        name: "ui-badge",
+        attr: { "z-model": "unread", max: 99 },
+        children: ["消息"]
+    }],
+    data() {
+        return { unread: ref(12) }
+    }
+})</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>number</code></td><td><code>0</code></td><td>计数。非数字 / 负数按 0 处理，不会显示 <code>NaN</code>。</td></tr>
+  <tr><td>max</td><td><code>number</code></td><td><code>99</code></td><td>上限，超过显示 <code>max+</code>。</td></tr>
+  <tr><td>dot</td><td><code>boolean</code></td><td><code>false</code></td><td>只显示小圆点，不显示数字。</td></tr>
+  <tr><td>showzero</td><td><code>boolean</code></td><td><code>false</code></td><td>值为 0 时也显示角标。</td></tr>
+  <tr><td>color</td><td><code>string</code></td><td><code>""</code></td><td>自定义底色，不写用默认的 <code>#ff3b30</code>。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>被角标包住的内容，通常是文字或图标。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-badge&gt;
+    &lt;span class="ui-badge"&gt;
+        消息
+        &lt;sup class="ui-badge-dot" style="display:none"&gt;&lt;/sup&gt;
+        &lt;sup class="ui-badge-count"&gt;12&lt;/sup&gt;
+    &lt;/span&gt;
+&lt;/ui-badge&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-badge {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ui-badge-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 18px;
+    background-color: var(--ui-badge-color, #ff3b30);
+    color: #fff;
+    transform: translate(50%, -50%);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>角标会往外溢</b>：定位是 <code>translate(50%, -50%)</code>，父容器如果 <code>overflow:hidden</code> 会被裁掉一半。</li>
+  <li><b>颜色走 CSS 变量</b>：<code>color</code> 只写到 <code>--ui-badge-color</code> 这个变量上，旗帜色的两个节点都吃它，改色不会影响显隐。</li>
+  <li><b>属性名全小写</b>：Zipaper 按「属性名 === props 名」取值，而 HTML 属性在解析时会转小写，所以这里写作 <code>showzero</code>，写成 <code>showZero</code> 会被解析成 <code>showzero</code> 而对不上。</li>
+  <li><b>和图标一起用</b>：常见组合是 <code>ui-icon</code> + 角标，图标不要自带 <code>aria-hidden</code> 以外的语义。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/tag.html"><span class="dir">← 上一篇</span><span class="name">Tag 标签</span></a>
+<a class="next" href="{{base}}components/space.html"><span class="dir">下一篇 →</span><span class="name">Space 间距</span></a>
+  </nav>

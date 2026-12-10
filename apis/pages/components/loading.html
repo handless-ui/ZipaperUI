@@ -1,0 +1,94 @@
+<!--meta {"title": "Loading 加载 · ZipaperUI 文档", "desc": "Loading 加载中的转圈尺寸、说明文字与遮罩形态。", "section": "components", "category": "feedback", "order": 4, "label": "Loading 加载", "tag": "ui-loading", "model": "—", "summary": "纯 CSS 的转圈指示器，支持三种尺寸、说明文字，以及盖住父级区域的遮罩形态。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Loading 加载</span></div>
+<h1><em>Component</em>Loading 加载</h1>
+<p class="lede">只有两种用法：占位转圈，或者盖住一整块区域。转圈是纯 CSS 画的，颜色走 <code>currentColor</code>，不引入图片与字体。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-loading</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="loading"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-loading text="正在加载"&gt;&lt;/ui-loading&gt;
+
+&lt;!-- 遮罩形态：父级要有 position: relative --&gt;
+&lt;div style="position: relative; min-height: 120px"&gt;
+    列表内容
+    &lt;ui-loading mask="true" text="更新中"&gt;&lt;/ui-loading&gt;
+&lt;/div&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>text</td><td><code>string</code></td><td><code>""</code></td><td>转圈下方的说明文字，空字符串不显示。</td></tr>
+  <tr><td>size</td><td><code>string</code></td><td><code>"medium"</code></td><td><code>small</code>（14px）/ <code>medium</code>（18px）/ <code>large</code>（26px）。</td></tr>
+  <tr><td>mask</td><td><code>boolean</code></td><td><code>false</code></td><td>绝对定位盖住父级整块区域，底色 82% 白，层级 10。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-loading&gt;
+    &lt;div class="ui-loading ui-loading-medium"&gt;
+        &lt;i class="ui-loading-spinner"&gt;&lt;/i&gt;
+        &lt;span class="ui-loading-text"&gt;正在加载&lt;/span&gt;
+    &lt;/div&gt;
+&lt;/ui-loading&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-loading-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: ui-loading-spin 800ms linear infinite;
+}
+
+.ui-loading.is-mask {
+    position: absolute;
+    z-index: 10;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: rgba(255, 255, 255, .82);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>遮罩要靠父级定位</b>：<code>mask="true"</code> 只是 <code>position: absolute</code>，父级没有 <code>position: relative</code> 就会铺满整个页面。</li>
+  <li><b>颜色跟着文字走</b>：转圈用的是 <code>currentColor</code>，外层包一层 <code>color</code> 就能改色；遮罩形态默认主色。</li>
+  <li><b>没有 <code>fullscreen</code></b>：全屏加载请自己固定定位，或用 <code>toast()</code> 的 <code>duration: 0</code> 做轻量替代。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/drawer.html"><span class="dir">← 上一篇</span><span class="name">Drawer 抽屉</span></a>
+<a class="next" href="{{base}}components/progress.html"><span class="dir">下一篇 →</span><span class="name">Progress 进度条</span></a>
+  </nav>

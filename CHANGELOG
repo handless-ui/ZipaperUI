@@ -20,3 +20,18 @@ v0.1.2:
       - 优化改造
         1、单选、多选条目补 cursor:pointer 与 user-select:none，点击区域有手型指针，连点文案不会选中文字
         2、文档站重建：docs/ 改为由 apis 生成，组件页统一含交互预览、属性表、渲染结构与默认主题
+v0.2.0:
+    date:
+    changes:
+      - 优化改造
+        1、单选、多选收敛到 createGroup 工厂，导出名、标签名与 DOM class 不变，多选改为返回新数组
+        2、新增 syncProps、toBool 工具，props 统一镜像进响应式状态
+        3、开关轨道直接画在容器上，去掉伪元素遮挡的写法
+        4、文档站同步：组件按 8 个分类归纳，侧栏、总览页与首页组件表由 front-matter 生成
+      - 新增组件
+        1、基础：Button、Icon、Tag、Badge、Space、Divider
+        2、表单：Input、Textarea、InputNumber、Slider、Rate、Form、Search、Upload、Select
+        3、选择：Segmented
+        4、反馈：Modal、Drawer、Loading、Progress、Skeleton、Empty、Tooltip、Toast（命令式 toast()）
+        5、展示：Card、Avatar、Statistic、List、Collapse、Table、Timeline
+        6、导航：Breadcrumb、Pagination、Steps、Tabs、Dropdown

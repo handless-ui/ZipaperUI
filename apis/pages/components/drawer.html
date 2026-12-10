@@ -1,0 +1,114 @@
+<!--meta {"title": "Drawer 抽屉 · ZipaperUI 文档", "desc": "Drawer 抽屉的贴边位置、宽度、头部与底部按钮。", "section": "components", "category": "feedback", "order": 3, "label": "Drawer 抽屉", "tag": "ui-drawer", "model": "—", "summary": "从侧边滑入的面板，支持左右贴边、自定义宽度、头部与可选底部按钮。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Drawer 抽屉</span></div>
+<h1><em>Component</em>Drawer 抽屉</h1>
+<p class="lede">和 Modal 共用一套遮罩，区别只有三点：面板贴边、纵向撑满、从侧面滑入。动画 keyframes 也复用 Modal 里的那两个，没有重复实现。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-drawer</span><span class="chip">z-show 控制</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="drawer"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-drawer
+    z-show="open"
+    title="筛选"
+    width="320"
+    placement="right"
+    z-on:close="open = false"&gt;
+    抽屉正文
+&lt;/ui-drawer&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">底部按钮默认不显示，需要时加 <code>footer="true"</code>，再监听 <code>ok</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>头部标题，空字符串时只剩关闭按钮。</td></tr>
+  <tr><td>width</td><td><code>number</code></td><td><code>320</code></td><td>面板宽度（px），窄屏受 <code>max-width:100%</code> 限制。</td></tr>
+  <tr><td>placement</td><td><code>string</code></td><td><code>"right"</code></td><td><code>right</code> / <code>left</code>，决定贴哪边与滑入方向。</td></tr>
+  <tr><td>closable</td><td><code>boolean</code></td><td><code>true</code></td><td>是否显示右上角 ×。</td></tr>
+  <tr><td>maskclosable</td><td><code>boolean</code></td><td><code>true</code></td><td>点遮罩空白处是否关闭。</td></tr>
+  <tr><td>footer</td><td><code>boolean</code></td><td><code>false</code></td><td>是否显示底部按钮区（和 Modal 不同，这里默认关）。</td></tr>
+  <tr><td>oktext / canceltext</td><td><code>string</code></td><td><code>"确定"</code> / <code>"取消"</code></td><td>底部按钮文案，<code>footer="true"</code> 才可见。</td></tr>
+  <tr><td>close</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点 ×、点取消或点遮罩时触发。</td></tr>
+  <tr><td>ok</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点确定时触发。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>正文，超出高度时内部滚动。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-drawer&gt;
+    &lt;div class="ui-drawer-mask ui-drawer-right is-maskclosable"&gt;
+        &lt;div class="ui-drawer ui-drawer-right" style="width: 320px"&gt;
+            &lt;div class="ui-drawer-head"&gt;
+                &lt;span class="ui-drawer-title"&gt;筛选&lt;/span&gt;
+                &lt;i class="ui-drawer-close"&gt;×&lt;/i&gt;
+            &lt;/div&gt;
+            &lt;div class="ui-drawer-body"&gt;…&lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-drawer&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-drawer-mask {
+    position: fixed;
+    z-index: 2000;
+    top: 0; right: 0; bottom: 0; left: 0;
+    display: flex;
+    background-color: rgba(0, 0, 0, .45);
+}
+
+.ui-drawer-mask.ui-drawer-right { justify-content: flex-end; }
+.ui-drawer-mask.ui-drawer-left  { justify-content: flex-start; }
+
+.ui-drawer {
+    width: 320px;
+    height: 100%;
+    background-color: #ffffff;
+}
+
+.ui-drawer.ui-drawer-right {
+    animation: ui-slide-in-right .26s cubic-bezier(.2, .9, .3, 1) both;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>左挂载也一样</b>：<code>placement="left"</code> 只改 <code>justify-content</code> 与动画方向，DOM 顺序不变。</li>
+  <li><b>没有 <code>z-if</code></b>：关闭是 <code>display:none</code>，正文里的组件实例仍然活着；抽屉反复开关时表单不会自动清空。</li>
+  <li><b>宽度写死在 <code>number</code></b>：<code>width</code> 会被拼成 <code>px</code>，要百分比就自己写 <code>z-bind:style</code> 覆盖。</li>
+  <li><b>同一层级只有一个</b>：Modal 和 Drawer 都是 2000，两个同时打开时，后开的会被前面的遮罩盖住；需要叠加就给后开的那个加自定义 <code>z-index</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/modal.html"><span class="dir">← 上一篇</span><span class="name">Modal 弹窗</span></a>
+<a class="next" href="{{base}}components/loading.html"><span class="dir">下一篇 →</span><span class="name">Loading 加载</span></a>
+  </nav>

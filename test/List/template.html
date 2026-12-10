@@ -1,0 +1,20 @@
+<h3>列表</h3>
+<div style="max-width:420px">
+    <ui-list>
+        <ui-list-item title="账号与安全" description="手机号、密码、登录设备" arrow="true" clickable="true" z-on:click="pick"></ui-list-item>
+        <ui-list-item title="通知设置" description="推送、免打扰时段" arrow="true" clickable="true" z-on:click="pick"></ui-list-item>
+        <ui-list-item title="清除缓存" description="占用 128.4 MB" arrow="true" clickable="true" disabled="true"></ui-list-item>
+        <ui-list-item title="关于 ZipaperUI" description="v0.2.0 · MIT" arrow="true" clickable="true" divided="false" z-on:click="pick"></ui-list-item>
+    </ui-list>
+    <div style="margin-top:10px;font-size:13px;color:#8e8e93">
+        最后点击：<b z-bind="last"></b> ／ 次数：<b z-bind="count"></b>
+    </div>
+</div>
+
+<div style="max-width:420px;margin-top:16px">
+    <ui-list bordered="false">
+        <ui-list-item title="无边框列表" description="bordered = false"></ui-list-item>
+        <ui-list-item title="没有分割线" divided="false"></ui-list-item>
+        <ui-list-item title="只有标题" divided="false"></ui-list-item>
+    </ui-list>
+</div>

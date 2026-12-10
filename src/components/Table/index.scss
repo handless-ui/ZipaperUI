@@ -1,0 +1,147 @@
+/* 表格：宿主标签全部 display:contents，内层 div 用 table / table-row / table-cell 拼版，
+   列宽按内容自动对齐，不依赖列定义。 */
+
+ui-table,
+ui-table-head,
+ui-table-row,
+ui-table-th,
+ui-table-td {
+    display: contents;
+}
+
+.ui-table {
+    display: table;
+    box-sizing: border-box;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3a3a3c;
+}
+
+.ui-table > slot {
+    display: contents;
+}
+
+.ui-table-head {
+    display: table-row;
+}
+
+.ui-table-row {
+    display: table-row;
+}
+
+.ui-table-th,
+.ui-table-td {
+    display: table-cell;
+    box-sizing: border-box;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.ui-table-th {
+    padding: 10px 14px;
+    background-color: #f7f8fa;
+    border-bottom: 1px solid #e5e6eb;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: #1c1c1e;
+    white-space: nowrap;
+}
+
+.ui-table-td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #eff1f5;
+    color: #3a3a3c;
+}
+
+/* 对齐 */
+.ui-table-th.is-center,
+.ui-table-td.is-center {
+    text-align: center;
+}
+
+.ui-table-th.is-right,
+.ui-table-td.is-right {
+    text-align: right;
+}
+
+/* 斑马纹：行组件自己带 is-even */
+.ui-table-row.is-even .ui-table-td {
+    background-color: #fafbfc;
+}
+
+.ui-table-row:hover .ui-table-td {
+    background-color: #f3f7ff;
+}
+
+/* 外框 / 竖线 */
+.ui-table.is-border {
+    border: 1px solid #e5e6eb;
+    border-radius: 10px;
+}
+
+/* 注意：每个单元格外面都包着一层 slot（display:contents），所以 :last-child 恒成立，
+   不能用它去掉最后一列的竖线；最后一列的右边框会与表格外框在 collapse 下合成 1px。 */
+.ui-table.is-border .ui-table-th,
+.ui-table.is-border .ui-table-td {
+    border-right: 1px solid #eff1f5;
+}
+
+/* 排序：表头可点，右侧上下两个小三角，当前方向高亮 */
+.ui-table-th.is-sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.ui-table-th.is-sortable:hover {
+    background-color: #f1f4f9;
+}
+
+.ui-table-sort {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.ui-table-sort i {
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+}
+
+.ui-table-sort-up {
+    border-bottom: 5px solid #c7ccd6;
+}
+
+.ui-table-sort-down {
+    border-top: 5px solid #c7ccd6;
+}
+
+.ui-table-th.is-sort-asc .ui-table-sort-up {
+    border-bottom-color: #007aff;
+}
+
+.ui-table-th.is-sort-desc .ui-table-sort-down {
+    border-top-color: #007aff;
+}
+
+.ui-table-th.is-sort-asc .ui-table-sort-down,
+.ui-table-th.is-sort-desc .ui-table-sort-up {
+    opacity: .35;
+}
+
+/* 紧凑 */
+.ui-table.is-compact .ui-table-th {
+    padding: 7px 10px;
+}
+
+.ui-table.is-compact .ui-table-td {
+    padding: 8px 10px;
+    font-size: 13px;
+}

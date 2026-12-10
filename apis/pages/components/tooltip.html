@@ -1,0 +1,109 @@
+<!--meta {"title": "Tooltip 文字提示 · ZipaperUI 文档", "desc": "Tooltip 文字提示的触发方式、四个方向、视口翻转与滚动跟随。", "section": "components", "category": "feedback", "order": 8, "label": "Tooltip 文字提示", "tag": "ui-tooltip", "model": "—", "summary": "气泡挂到 body、按坐标定位的文字提示，支持悬停/点击触发、四个方向、视口内翻转与滚动跟随。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Tooltip 文字提示</span></div>
+<h1><em>Component</em>Tooltip 文字提示</h1>
+<p class="lede">P2 里唯一要算坐标的组件。气泡不在宿主内部渲染，而是 <code>created</code> 时建好挂到 <code>body</code>，显示时用 <code>getBoundingClientRect</code> 定位 —— 不会被父级 <code>overflow: hidden</code> 裁掉。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-tooltip</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="tooltip"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tooltip content="按住 Shift 可多选"&gt;
+    &lt;span&gt;悬停看提示&lt;/span&gt;
+&lt;/ui-tooltip&gt;
+
+&lt;ui-tooltip content="点一下才显示" trigger="click" placement="bottom"&gt;
+    点我
+&lt;/ui-tooltip&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">插槽是触发器，<code>content</code> 才是气泡文字（纯文本，不解析 HTML）。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>content</td><td><code>string</code></td><td><code>""</code></td><td>气泡文字；为空时任何触发都不显示。</td></tr>
+  <tr><td>placement</td><td><code>string</code></td><td><code>"top"</code></td><td><code>top</code> / <code>bottom</code> / <code>left</code> / <code>right</code>，空间不够会自动翻到对面。</td></tr>
+  <tr><td>trigger</td><td><code>string</code></td><td><code>"hover"</code></td><td><code>hover</code>：鼠标移入 / 聚焦显示；<code>click</code>：点击切换，点外部收起。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后不显示气泡。</td></tr>
+  <tr><td>show / hide</td><td><code>(event) =&gt; void</code></td><td>—</td><td>气泡显示 / 收起时触发，可用来做埋点或懒加载内容。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>触发器内容，包在 <code>.ui-tooltip</code> 的 inline-flex 容器里。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-tooltip&gt;
+    &lt;span class="ui-tooltip"&gt;悬停看提示&lt;/span&gt;
+&lt;/ui-tooltip&gt;
+
+&lt;!-- 气泡在 body 上，和宿主是兄弟不是父子 --&gt;
+&lt;body&gt;
+    &lt;div class="ui-tooltip-bubble ui-tooltip-top"
+         style="left: 240px; top: 180px; display: block"
+         role="tooltip"&gt;按住 Shift 可多选&lt;/div&gt;
+&lt;/body&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-tooltip-bubble {
+    position: fixed;
+    z-index: 4000;
+    max-width: 260px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background-color: rgba(28, 28, 30, .94);
+    color: #ffffff;
+    font-size: 12px;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+}
+
+.ui-tooltip-top::after {
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border: 5px solid transparent;
+    border-top-color: rgba(28, 28, 30, .94);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>气泡是 <code>position: fixed</code></b>：坐标来自触发器的 <code>getBoundingClientRect</code>，所以滚动、窗口缩放时会重算；祖先有 <code>transform</code> 时 fixed 的参照系会变，这种情况请把 Tooltip 放到 <code>body</code> 直下。</li>
+  <li><b>翻转判定很简单</b>：只看该方向剩余空间够不够，不够就换对面；两侧都不够就保持原方向（宁可贴边也不乱跳）。</li>
+  <li><b>内容是纯文本</b>：走 <code>textContent</code>，别塞 HTML；要富内容请用 Modal 或自己写。</li>
+  <li><b>每个实例一个气泡</b>：气泡在 <code>created</code> 时创建、<code>beforeDestroy</code> 时移除。实例多时页面里的空 div 也多，介意就按需延迟创建。</li>
+  <li><b>层级最高</b>：4000，压在 Toast（3000）之上，所以弹窗里的 Tooltip 也能露出来。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/empty.html"><span class="dir">← 上一篇</span><span class="name">Empty 空状态</span></a>
+<a class="next" href="{{base}}components/card.html"><span class="dir">下一篇 →</span><span class="name">Card 卡片</span></a>
+  </nav>

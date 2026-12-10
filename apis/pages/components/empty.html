@@ -1,0 +1,94 @@
+<!--meta {"title": "Empty 空状态 · ZipaperUI 文档", "desc": "Empty 空状态的插图、说明文案与补充插槽。", "section": "components", "category": "feedback", "order": 7, "label": "Empty 空状态", "tag": "ui-empty", "model": "—", "summary": "CSS 画的空状态插图 + 一句说明 + 可选操作按钮，用于列表为空、搜索无结果等场景。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Empty 空状态</span></div>
+<h1><em>Component</em>Empty 空状态</h1>
+<p class="lede">列表空了、搜索没命中、筛选条件太严——都落到这一屏。插图用 CSS 画（一个圆角纸盒加两条折线），不引 SVG、不引图片。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-empty</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="empty"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-empty description="还没有订单"&gt;&lt;/ui-empty&gt;
+
+&lt;!-- 插槽放操作按钮 --&gt;
+&lt;ui-empty description="搜索无结果"&gt;
+    &lt;button class="ui-button ui-button-primary ui-button-medium"&gt;清空筛选&lt;/button&gt;
+&lt;/ui-empty&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>description</td><td><code>string</code></td><td><code>"暂无数据"</code></td><td>说明文案，居中灰字。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>插图与文案下方的补充区域，通常放一个按钮。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-empty&gt;
+    &lt;div class="ui-empty"&gt;
+        &lt;i class="ui-empty-icon"&gt;&lt;/i&gt;
+        &lt;p class="ui-empty-desc"&gt;还没有订单&lt;/p&gt;
+        &lt;div class="ui-empty-extra"&gt;插槽内容&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-empty&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px;
+    color: #8e8e93;
+}
+
+.ui-empty-icon {
+    width: 64px;
+    height: 48px;
+    border: 1.5px dashed #c7c7cc;
+    border-radius: 8px;
+}
+
+.ui-empty-desc { font-size: 13px; text-align: center; }</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>插图不换</b>：没有 <code>image</code> 属性，一套插图走到底；要换成实图就在外层覆盖 <code>.ui-empty-icon</code> 的样式。</li>
+  <li><b>插槽永远渲染</b>：不留内容时 <code>.ui-empty-extra</code> 是空 div（带了 <code>margin-top</code>）；不需要操作区就什么都别写。</li>
+  <li><b>它不判断数据</b>：空不空由业务决定，组件不读列表长度，显隐依旧交给 <code>z-show</code>。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/skeleton.html"><span class="dir">← 上一篇</span><span class="name">Skeleton 骨架屏</span></a>
+<a class="next" href="{{base}}components/tooltip.html"><span class="dir">下一篇 →</span><span class="name">Tooltip 文字提示</span></a>
+  </nav>

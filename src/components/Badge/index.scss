@@ -1,0 +1,37 @@
+/* 角标：包住内容，右上角挂计数或小圆点 */
+.ui-badge {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ui-badge-count,
+.ui-badge-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    box-sizing: border-box;
+    /* 颜色走 CSS 变量，改 color 属性时不影响这两个节点的 display */
+    background-color: var(--ui-badge-color, #ff3b30);
+    color: #fff;
+    font-style: normal;
+    transform: translate(50%, -50%);
+    transform-origin: 100% 0;
+}
+
+.ui-badge-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ui-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}

@@ -3,32 +3,269 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>ZipaperUI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipaperUI · 示例索引</title>
+    <style>
+        :root {
+            --ink: #1c1c1e;
+            --ink-2: #5f6368;
+            --ink-3: #8e8e93;
+            --line: #e5e5ea;
+            --brand: #007aff;
+            --bg: #f7f8fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 56px 24px 80px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+
+        h1 {
+            margin: 10px 0 8px;
+            font-size: 34px;
+            line-height: 1.25;
+            letter-spacing: -.02em;
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--brand);
+        }
+
+        .lede {
+            margin: 0 0 26px;
+            max-width: 640px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--ink-2);
+        }
+
+        .lede code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, .05);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 44px;
+        }
+
+        .links a {
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            font-size: 13px;
+            text-decoration: none;
+            transition: border-color .18s, box-shadow .18s, transform .18s;
+        }
+
+        .links a:hover {
+            border-color: var(--brand);
+            color: var(--brand);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(0, 122, 255, .12);
+        }
+
+        .group {
+            margin-top: 34px;
+        }
+
+        .group-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .group-head h2 {
+            margin: 0;
+            font-size: 17px;
+            letter-spacing: -.01em;
+        }
+
+        .group-head span {
+            font-size: 12px;
+            color: var(--ink-3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .card {
+            display: block;
+            padding: 16px 18px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform .18s, box-shadow .18s, border-color .18s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 122, 255, .35);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, .07);
+        }
+
+        .card b {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card i {
+            display: block;
+            margin-top: 5px;
+            font-style: normal;
+            font-size: 12px;
+            color: var(--ink-3);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        footer {
+            margin-top: 56px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            font-size: 12px;
+            color: var(--ink-3);
+        }
+    </style>
 </head>
 
 <body>
-    <ul>
-        <li>
-            <a href="./docs/index.html">
-                文档站
-            </a>
-        </li>
-        <li>
-            <a href="./test/Radio/index.html">
-                Radio 单选
-            </a>
-        </li>
-        <li>
-            <a href="./test/Check/index.html">
-                Check 多选
-            </a>
-        </li>
-        <li>
-            <a href="./test/Switch/index.html">
-                Switch 开关
-            </a>
-        </li>
-    </ul>
+    <div class="wrap">
+        <div class="eyebrow">ZipaperUI · Examples</div>
+        <h1>三十一个组件的<em>可跑示例</em></h1>
+        <p class="lede">
+            每个目录都是独立的一页：<code>index.html</code> 注册组件、<code>index.ts</code> 给数据、<code>template.html</code> 写模板。
+            需要带服务的静态预览（ESM + <code>.ts</code>），在仓库根执行 <code>npm run docs:dev</code> 后访问
+            <code>/test/&lt;Name&gt;/index.html</code>；也可以直接看 <a href="./docs/index.html">文档站</a>。
+        </p>
+
+        <div class="links">
+            <a href="./docs/index.html">文档首页</a>
+            <a href="./docs/components/index.html">组件总览</a>
+            <a href="./docs/guide/installation.html">安装与引入</a>
+            <a href="./docs/guide/styling.html">样式与定制</a>
+            <a href="./docs/guide/changelog.html">更新日志</a>
+        </div>
+
+        <section class="group">
+            <div class="group-head"><h2>基础</h2><span>General</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Button/index.html"><b>Button 按钮</b><i>ui-button</i></a>
+                <a class="card" href="./test/Icon/index.html"><b>Icon 图标</b><i>ui-icon</i></a>
+                <a class="card" href="./test/Tag/index.html"><b>Tag 标签</b><i>ui-tag</i></a>
+                <a class="card" href="./test/Badge/index.html"><b>Badge 徽标</b><i>ui-badge</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>布局</h2><span>Layout</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Space/index.html"><b>Space 间距</b><i>ui-space</i></a>
+                <a class="card" href="./test/Divider/index.html"><b>Divider 分割线</b><i>ui-divider</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>表单录入</h2><span>Form</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Input/index.html"><b>Input 输入框</b><i>ui-input</i></a>
+                <a class="card" href="./test/Textarea/index.html"><b>Textarea 多行输入</b><i>ui-textarea</i></a>
+                <a class="card" href="./test/InputNumber/index.html"><b>InputNumber 数字输入</b><i>ui-input-number</i></a>
+                <a class="card" href="./test/Slider/index.html"><b>Slider 滑块</b><i>ui-slider</i></a>
+                <a class="card" href="./test/Rate/index.html"><b>Rate 评分</b><i>ui-rate</i></a>
+                <a class="card" href="./test/Form/index.html"><b>Form 表单</b><i>ui-form / ui-form-item</i></a>
+                <a class="card" href="./test/Search/index.html"><b>Search 搜索框</b><i>ui-search</i></a>
+                <a class="card" href="./test/Upload/index.html"><b>Upload 上传</b><i>ui-upload</i></a>
+                <a class="card" href="./test/Select/index.html"><b>Select 选择器</b><i>ui-select / ui-option</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>选择</h2><span>Choice</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Switch/index.html"><b>Switch 开关</b><i>ui-switch</i></a>
+                <a class="card" href="./test/Radio/index.html"><b>Radio 单选</b><i>ui-radio-group / ui-radio</i></a>
+                <a class="card" href="./test/Check/index.html"><b>Check 多选</b><i>ui-check-group / ui-check</i></a>
+                <a class="card" href="./test/Segmented/index.html"><b>Segmented 分段控制器</b><i>ui-segmented / ui-segmented-item</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>反馈</h2><span>Feedback</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Toast/index.html"><b>Toast 轻提示</b><i>toast()</i></a>
+                <a class="card" href="./test/Modal/index.html"><b>Modal 弹窗</b><i>ui-modal</i></a>
+                <a class="card" href="./test/Drawer/index.html"><b>Drawer 抽屉</b><i>ui-drawer</i></a>
+                <a class="card" href="./test/Loading/index.html"><b>Loading 加载</b><i>ui-loading</i></a>
+                <a class="card" href="./test/Progress/index.html"><b>Progress 进度条</b><i>ui-progress</i></a>
+                <a class="card" href="./test/Skeleton/index.html"><b>Skeleton 骨架屏</b><i>ui-skeleton</i></a>
+                <a class="card" href="./test/Empty/index.html"><b>Empty 空状态</b><i>ui-empty</i></a>
+                <a class="card" href="./test/Tooltip/index.html"><b>Tooltip 文字提示</b><i>ui-tooltip</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>数据展示</h2><span>Display</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Card/index.html"><b>Card 卡片</b><i>ui-card</i></a>
+                <a class="card" href="./test/Avatar/index.html"><b>Avatar 头像</b><i>ui-avatar</i></a>
+                <a class="card" href="./test/Statistic/index.html"><b>Statistic 数值</b><i>ui-statistic</i></a>
+                <a class="card" href="./test/List/index.html"><b>List 列表</b><i>ui-list / ui-list-item</i></a>
+                <a class="card" href="./test/Collapse/index.html"><b>Collapse 折叠面板</b><i>ui-collapse / ui-collapse-item</i></a>
+                <a class="card" href="./test/Table/index.html"><b>Table 表格</b><i>ui-table / ui-table-head / ui-table-row</i></a>
+                <a class="card" href="./test/Timeline/index.html"><b>Timeline 时间线</b><i>ui-timeline / ui-timeline-item</i></a>
+            </div>
+        </section>
+
+        <section class="group">
+            <div class="group-head"><h2>导航</h2><span>Navigation</span></div>
+            <div class="grid">
+                <a class="card" href="./test/Breadcrumb/index.html"><b>Breadcrumb 面包屑</b><i>ui-breadcrumb</i></a>
+                <a class="card" href="./test/Pagination/index.html"><b>Pagination 分页</b><i>ui-pagination</i></a>
+                <a class="card" href="./test/Steps/index.html"><b>Steps 步骤条</b><i>ui-steps / ui-step</i></a>
+                <a class="card" href="./test/Tabs/index.html"><b>Tabs 标签页</b><i>ui-tabs / ui-tab</i></a>
+                <a class="card" href="./test/Dropdown/index.html"><b>Dropdown 下拉菜单</b><i>ui-dropdown / ui-dropdown-item</i></a>
+            </div>
+        </section>
+
+        <footer>ZipaperUI · 39 个组件 / 55 个导出 / 39 个示例 · v0.2.0 · MIT</footer>
+    </div>
 </body>
 
 </html>

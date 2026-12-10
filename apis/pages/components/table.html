@@ -1,0 +1,126 @@
+<!--meta {"title": "Table 表格 · ZipaperUI 文档", "desc": "Table 表格的结构化标签、斑马纹、边框、紧凑模式与列宽自动对齐。", "section": "components", "category": "display", "order": 6, "label": "Table 表格", "tag": "ui-table", "model": "—", "summary": "不接管数据渲染，只做结构 + 主题：表头、行、单元格都是子标签，宿主摊平后用 CSS 表格拼版，列宽自动对齐。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">数据展示</a><span class="sep">/</span><span>Table 表格</span></div>
+<h1><em>Component</em>Table 表格</h1>
+<p class="lede">Zipaper 没有 <code>z-for</code>，所以 <code>ui-table</code> 不接管数据渲染，只负责结构与主题：表头、行、单元格都是子标签，想写几行就写几行。宿主统一 <code>display: contents</code> 摊平，内层用 CSS 的 <code>table-row</code> / <code>table-cell</code> 拼版，列宽按内容自动对齐，不用手写列定义。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">数据展示</span><span class="chip">ui-table</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="table"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-table stripe="true" border="true"&gt;
+    &lt;ui-table-head&gt;
+        &lt;ui-table-th&gt;组件&lt;/ui-table-th&gt;
+        &lt;ui-table-th align="right"&gt;体积&lt;/ui-table-th&gt;
+    &lt;/ui-table-head&gt;
+    &lt;ui-table-row&gt;
+        &lt;ui-table-td&gt;Button 按钮&lt;/ui-table-td&gt;
+        &lt;ui-table-td align="right"&gt;1.8 KB&lt;/ui-table-td&gt;
+    &lt;/ui-table-row&gt;
+    &lt;ui-table-row&gt;
+        &lt;ui-table-td&gt;Icon 图标&lt;/ui-table-td&gt;
+        &lt;ui-table-td align="right"&gt;0.9 KB&lt;/ui-table-td&gt;
+    &lt;/ui-table-row&gt;
+&lt;/ui-table&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">行数就是 <code>ui-table-row</code> 的个数 —— 数据驱动的表格请在业务层用 <code>z-for</code> 之类的循环方案生成这些标签。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-table</b></td></tr>
+  <tr><td>stripe</td><td><code>boolean</code></td><td><code>false</code></td><td>隔行底色。容器会给第 2、4…行打 <code>is-even</code>，行内单元格跟着变色。</td></tr>
+  <tr><td>border</td><td><code>boolean</code></td><td><code>false</code></td><td>外框 + 单元格竖线 + 圆角裁剪。</td></tr>
+  <tr><td>compact</td><td><code>boolean</code></td><td><code>false</code></td><td>紧凑模式，行高与内边距一起收窄。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-table-head / ui-table-row</b></td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>表头里放 <code>ui-table-th</code>，行里放 <code>ui-table-td</code>。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-table-th / ui-table-td</b></td></tr>
+  <tr><td>align</td><td><code>string</code></td><td><code>""</code></td><td><code>center</code> / <code>right</code>；留空左对齐。</td></tr>
+  <tr><td>sortable</td><td><code>boolean</code></td><td><code>false</code></td><td>表头右侧出现上下两个排序三角；点击按「未排序 → 升序 → 降序 → 未排序」循环，当前方向三角高亮。</td></tr>
+  <tr><td>sort</td><td><code>event</code></td><td>—</td><td>只有 <code>sortable</code> 的表头会抛。事件数据 <code>e.data</code> 为 <code>{ order: "asc" | "desc" | "", title }</code>，排序本身交给业务层处理。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>单元格内容，可以是文本，也可以再放按钮、标签等组件。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-table stripe="true"&gt;
+    &lt;div class="ui-table"&gt;
+        &lt;slot&gt;
+            &lt;ui-table-head&gt;
+                &lt;div class="ui-table-head"&gt;
+                    &lt;ui-table-th&gt;&lt;div class="ui-table-th"&gt;组件&lt;/div&gt;&lt;/ui-table-th&gt;
+                &lt;/div&gt;
+            &lt;/ui-table-head&gt;
+            &lt;ui-table-row&gt;
+                &lt;div class="ui-table-row is-even"&gt;
+                    &lt;ui-table-td&gt;&lt;div class="ui-table-td"&gt;Button&lt;/div&gt;&lt;/ui-table-td&gt;
+                &lt;/div&gt;
+            &lt;/ui-table-row&gt;
+        &lt;/slot&gt;
+    &lt;/div&gt;
+&lt;/ui-table&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>/* 宿主摊平，内层用 CSS 表格拼版 */
+ui-table, ui-table-head, ui-table-row, ui-table-th, ui-table-td {
+    display: contents;
+}
+
+.ui-table { display: table; width: 100%; border-collapse: collapse; }
+.ui-table-head, .ui-table-row { display: table-row; }
+.ui-table-th, .ui-table-td { display: table-cell; }
+
+.ui-table-th {
+    padding: 10px 14px;
+    background-color: #f7f8fa;
+    border-bottom: 1px solid #e5e6eb;
+    font-weight: 600;
+}
+
+.ui-table-row.is-even .ui-table-td { background-color: #fafbfc; }
+.ui-table-row:hover .ui-table-td { background-color: #f3f7ff; }</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>不接管数据</b>：组件只认标签，不认 <code>columns</code> / <code>data</code>。这是为了绕开"没有 <code>z-for</code>"：与其写死 5 个槽位，不如让业务自己决定行数。</li>
+  <li><b>列宽自动对齐</b>：靠 <code>display: table</code> 的列宽计算，所以单元格内容长度差异很大时也会对齐；想固定某列宽度，给对应 <code>ui-table-th</code> 加 <code>style="width: 120px"</code> 即可。</li>
+  <li><b>宿主与 <code>slot</code> 都是 <code>display: contents</code></b>：它们自己不生成盒子，所以给 <code>ui-table-row</code> 加 margin 不会生效，行距请改单元格内边距。</li>
+  <li><b>斑马纹靠容器广播</b>：行在挂载时登记，容器按顺序打 <code>is-even</code>；动态增删行后新行也会自动接上。</li>
+  <li><b>表头可排序（可选）</b>：给 <code>ui-table-th</code> 加 <code>sortable="true"</code> 后，右侧出现排序三角，点击在「未排序 → 升序 → 降序 → 未排序」之间循环，并抛出 <code>sort</code> 事件；组件只负责交互与指示，真正的数据重排交给业务层（配合 <code>z-on:sort</code> 拿到 <code>e.data.order</code> 与列表头文字）。</li>
+  <li><b>单元格里可以放组件</b>：<code>ui-table-td</code> 的插槽是普通插槽，放 <code>ui-tag</code>、<code>ui-button</code> 都能正常工作。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/collapse.html"><span class="dir">← 上一篇</span><span class="name">Collapse 折叠面板</span></a>
+<a class="next" href="{{base}}components/timeline.html"><span class="dir">下一篇 →</span><span class="name">Timeline 时间线</span></a>
+  </nav>

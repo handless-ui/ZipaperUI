@@ -1,0 +1,144 @@
+<!--meta {"title": "Steps 步骤条 · ZipaperUI 文档", "desc": "Steps 步骤条的横向/纵向、current 推进与子项自带 status 的优先级。", "section": "components", "category": "navigation", "order": 3, "label": "Steps 步骤条", "tag": "ui-steps", "model": "—", "summary": "把流程拆成若干步：容器持 current，ui-step 声明标题与描述，状态按序号自动推导，也可单项覆盖。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">导航</a><span class="sep">/</span><span>Steps 步骤条</span></div>
+<h1><em>Component</em>Steps 步骤条</h1>
+<p class="lede">容器只知道"当前走到第几步"，"我是第几步"由每个 <code>ui-step</code> 挂载时登记出来。这样一来模板里不用手写序号，插入一步也不会把后面的编号全改一遍。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">导航</span><span class="chip">ui-steps</span><span class="chip">无绑定值</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="steps"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-steps current="1"&gt;
+    &lt;ui-step title="填写信息" description="基础资料"&gt;&lt;/ui-step&gt;
+    &lt;ui-step title="实名认证" description="身份证与人脸"&gt;&lt;/ui-step&gt;
+    &lt;ui-step title="提交审核"&gt;&lt;/ui-step&gt;
+&lt;/ui-steps&gt;
+
+&lt;!-- 竖排 --&gt;
+&lt;ui-steps current="2" direction="vertical"&gt;…&lt;/ui-steps&gt;
+
+&lt;!-- 单项指定状态（比如第二步失败了） --&gt;
+&lt;ui-step title="打款" status="error"&gt;&lt;/ui-step&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">序号从 0 开始：<code>current="1"</code> 表示第 2 步进行中，前面的显示为已完成（勾）。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-steps</b></td></tr>
+  <tr><td>current</td><td><code>number</code></td><td><code>0</code></td><td>当前步骤下标（从 0 起）。小于它的算已完成，等于它的算进行中。</td></tr>
+  <tr><td>direction</td><td><code>string</code></td><td><code>"horizontal"</code></td><td><code>horizontal</code> 横排 / <code>vertical</code> 竖排，连接线方向随之改变。</td></tr>
+  <tr><td colspan="4" style="background:#fafafa;color:#8e8e93;font-size:12px"><b>ui-step</b></td></tr>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>步骤标题，单行省略。</td></tr>
+  <tr><td>description</td><td><code>string</code></td><td><code>""</code></td><td>标题下的一行说明，为空时不渲染。</td></tr>
+  <tr><td>status</td><td><code>string</code></td><td><code>""</code></td><td>强制指定状态：<code>wait</code> / <code>process</code> / <code>finish</code> / <code>error</code>；留空则按 <code>current</code> 推导。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>状态与图标</h2></div>
+  <div class="paper">
+  <table class="tbl">
+  <thead><tr><th>状态类</th><th>什么时候出现</th><th>图标内容</th><th>配色</th></tr></thead>
+  <tbody>
+  <tr><td><code>is-wait</code></td><td>下标大于 <code>current</code></td><td>步骤号</td><td>灰描边空心圆</td></tr>
+  <tr><td><code>is-process</code></td><td>下标等于 <code>current</code></td><td>步骤号</td><td>主色实心圆 + 白字</td></tr>
+  <tr><td><code>is-finish</code></td><td>下标小于 <code>current</code></td><td><code>✓</code></td><td>浅蓝底 + 主色描边，连接线也变浅蓝</td></tr>
+  <tr><td><code>is-error</code></td><td>子项传了 <code>status="error"</code></td><td><code>!</code></td><td>整项转红（标题与说明一起）</td></tr>
+  </tbody>
+</table>
+  <p style="margin-top:12px">子项自带 <code>status</code> 时优先级最高，此时它不再看 <code>current</code> —— 适合"整体流程走到第 3 步，但第 2 步校验失败了"这种场景。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-steps current="1"&gt;
+    &lt;div class="ui-steps ui-steps-horizontal"&gt;
+        &lt;ui-step title="填写信息" description="基础资料"&gt;
+            &lt;div class="ui-step is-finish"&gt;
+                &lt;div class="ui-step-head"&gt;
+                    &lt;div class="ui-step-icon"&gt;&lt;span&gt;✓&lt;/span&gt;&lt;/div&gt;
+                    &lt;div class="ui-step-title"&gt;填写信息&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="ui-step-desc"&gt;基础资料&lt;/div&gt;
+                &lt;div class="ui-step-line"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/ui-step&gt;
+        &lt;!-- 后续项同理，最后一项的 .ui-step-line 被隐藏 --&gt;
+    &lt;/div&gt;
+&lt;/ui-steps&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #d1d1d6;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #8e8e93;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 连接线：横排时从图标右侧拉到下一项前面 */
+.ui-step-line {
+    position: absolute;
+    top: 11px;
+    left: 32px;
+    right: 12px;
+    height: 1px;
+    background-color: #e5e5ea;
+}
+
+.ui-step.is-process .ui-step-icon {
+    border-color: #007aff;
+    background-color: #007aff;
+    color: #ffffff;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 07</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>序号靠挂载登记</b>：<code>ui-step</code> 在 <code>created</code> 里通过 <code>getParentInstance</code> 找祖先并登记，所以跑在 <code>setTimeout(0)</code> 之后，首帧可能先按默认态渲染一下。</li>
+  <li><b><code>current</code> 越界不会报错</b>：给负数等于全部等待，给超出总数等于全部完成。</li>
+  <li><b>连接线是独立节点</b>：最后一项的 <code>ui-step-line</code> 由组件自己隐藏，不用业务处理。</li>
+  <li><b>不做点击切换</b>：步骤条是纯展示，要"点步骤跳转"就在外层包 <code>z-on:click</code> 自己改 <code>current</code>。</li>
+  <li><b>竖排要配高度</b>：竖向连接线从图标底部量到下一项，容器没有固定高度时按内容自适应。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/pagination.html"><span class="dir">← 上一篇</span><span class="name">Pagination 分页</span></a>
+<a class="next" href="{{base}}components/tabs.html"><span class="dir">下一篇 →</span><span class="name">Tabs 标签页</span></a>
+  </nav>

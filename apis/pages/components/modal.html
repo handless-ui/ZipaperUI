@@ -1,0 +1,116 @@
+<!--meta {"title": "Modal 弹窗 · ZipaperUI 文档", "desc": "Modal 弹窗的显隐控制、宽度、底部按钮与遮罩点击关闭。", "section": "components", "category": "feedback", "order": 2, "label": "Modal 弹窗", "tag": "ui-modal", "model": "—", "summary": "遮罩 + 居中面板，用 z-show 控制显隐，支持宽度、标题、关闭按钮、点遮罩关闭与底部按钮。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">反馈</a><span class="sep">/</span><span>Modal 弹窗</span></div>
+<h1><em>Component</em>Modal 弹窗</h1>
+<p class="lede">遮罩是 <code>position: fixed</code>，所以不搞传送门：DOM 挂在哪都不影响定位，也就不用为"宿主被删掉时清理 body 上的节点"写一套代码。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">反馈</span><span class="chip">ui-modal</span><span class="chip">z-show 控制</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="modal"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-modal
+    z-show="open"
+    title="确认删除"
+    width="420"
+    z-on:close="open = false"
+    z-on:ok="onConfirm"&gt;
+    删除后不可恢复，确定继续吗？
+&lt;/ui-modal&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">显隐交给 <code>z-show</code>：组件自己不存状态，也不双向绑定，状态永远在业务那一侧。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>title</td><td><code>string</code></td><td><code>""</code></td><td>标题；空字符串时头部只剩右侧关闭按钮。</td></tr>
+  <tr><td>width</td><td><code>number</code></td><td><code>420</code></td><td>面板宽度（px），受 <code>max-width:100%</code> 约束，窄屏不会溢出。</td></tr>
+  <tr><td>closable</td><td><code>boolean</code></td><td><code>true</code></td><td>是否显示右上角 ×。</td></tr>
+  <tr><td>maskclosable</td><td><code>boolean</code></td><td><code>true</code></td><td>点遮罩空白处是否关闭。</td></tr>
+  <tr><td>footer</td><td><code>boolean</code></td><td><code>true</code></td><td>是否显示底部按钮区。</td></tr>
+  <tr><td>oktext / canceltext</td><td><code>string</code></td><td><code>"确定"</code> / <code>"取消"</code></td><td>两个按钮的文案。</td></tr>
+  <tr><td>close</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点 ×、点取消、点遮罩时触发；组件不改显隐，等业务把 <code>z-show</code> 置 false。</td></tr>
+  <tr><td>ok</td><td><code>(event) =&gt; void</code></td><td>—</td><td>点确定时触发，同样由业务决定关不关。</td></tr>
+  <tr><td>默认插槽</td><td><code>slot</code></td><td>—</td><td>面板正文，超出高度时内部滚动。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-modal style="display: none"&gt;
+    &lt;div class="ui-modal-mask is-maskclosable"&gt;
+        &lt;div class="ui-modal" style="width: 420px"&gt;
+            &lt;div class="ui-modal-head"&gt;
+                &lt;span class="ui-modal-title"&gt;确认删除&lt;/span&gt;
+                &lt;i class="ui-modal-close"&gt;×&lt;/i&gt;
+            &lt;/div&gt;
+            &lt;div class="ui-modal-body"&gt;…&lt;/div&gt;
+            &lt;div class="ui-modal-foot"&gt;
+                &lt;button class="ui-button ui-button-ghost ui-button-medium"&gt;取消&lt;/button&gt;
+                &lt;button class="ui-button ui-button-primary ui-button-medium"&gt;确定&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/ui-modal&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-modal-mask {
+    position: fixed;
+    z-index: 2000;
+    top: 0; right: 0; bottom: 0; left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(0, 0, 0, .45);
+    animation: ui-mask-in .2s ease-out both;
+}
+
+.ui-modal {
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+    animation: ui-pop-in .24s cubic-bezier(.2, .9, .3, 1.1) both;
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>显隐只认 <code>z-show</code></b>：没有 <code>visible</code> 属性，也没有 <code>z-model</code>。布尔属性写 <code>"false"</code> 依然是真值，所以状态请用响应式数据控制。</li>
+  <li><b>面板一直在 DOM 里</b>：没有 <code>z-if</code>，关闭只是 <code>display:none</code>；插槽内容里的组件不会被销毁，表单值也不会重置，需要重置就自己监听 <code>close</code>。</li>
+  <li><b>祖先有 transform 会跑偏</b>：<code>fixed</code> 的参照系会变成那个祖先；确实需要跳出，就把 <code>ui-modal</code> 放在 <code>body</code> 直下。</li>
+  <li><b>底部按钮是裸 markup</b>：它复用了 <code>.ui-button</code> 的样式类，但不是 <code>ui-button</code> 组件实例（组件模板里嵌套组件需要消费端再注册一次，不值当）。</li>
+  <li><b>层级比 Toast 低</b>：Modal / Drawer 是 2000，Toast 是 3000，所以在弹窗里弹提示依然可见。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/toast.html"><span class="dir">← 上一篇</span><span class="name">Toast 轻提示</span></a>
+<a class="next" href="{{base}}components/drawer.html"><span class="dir">下一篇 →</span><span class="name">Drawer 抽屉</span></a>
+  </nav>

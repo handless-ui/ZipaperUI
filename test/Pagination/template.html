@@ -1,0 +1,16 @@
+<h3>分页</h3>
+<div>
+    <ui-pagination total="128" pagesize="10" showtotal="true" z-model="page" z-on:change="onChange"></ui-pagination>
+    <div style="margin-top:8px;font-size:13px;color:#8e8e93">
+        当前 page = <b z-bind="page"></b> ／ 最近一次 change = <b z-bind="last"></b>
+    </div>
+</div>
+
+<h3 style="margin-top:24px">页数少（无省略号）</h3>
+<ui-pagination total="45" pagesize="10" z-model="small"></ui-pagination>
+
+<h3 style="margin-top:24px">非 10 条一页</h3>
+<ui-pagination total="500" pagesize="20" z-model="big"></ui-pagination>
+
+<h3 style="margin-top:24px">最小形态</h3>
+<ui-pagination total="0" z-model="empty"></ui-pagination>

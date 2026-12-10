@@ -1,0 +1,166 @@
+/* 步骤条
+   - 横向：连接线用 flex 填充「标题之后到本项结束」的剩余空间，天然不会压到文字
+   - 纵向：图标单独占左侧 34px 的列，标题与描述都排在图标右边，竖线只走图标中线
+*/
+.ui-steps {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ui-steps-vertical {
+    flex-direction: column;
+}
+
+/* ---------- 横向 ---------- */
+
+.ui-step {
+    position: relative;
+    flex: 1 0 auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ui-step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ui-step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border: 1px solid #d1d1d6;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #8e8e93;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.ui-step-title {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    color: #8e8e93;
+}
+
+.ui-step-desc {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #c7c7cc;
+}
+
+/* 横线：跟在标题后面，占满剩余宽度（只出现在 head 里） */
+.ui-step-line-inline {
+    flex: 1 1 auto;
+    min-width: 10px;
+    height: 1px;
+    margin: 0 10px 0 2px;
+    background-color: #e5e5ea;
+}
+
+/* 横向不用那条绝对定位的竖线 */
+.ui-steps:not(.ui-steps-vertical) .ui-step-line {
+    display: none !important;
+}
+
+/* ---------- 纵向 ---------- */
+
+.ui-steps-vertical .ui-step {
+    flex: 0 0 auto;
+    padding: 0 0 26px 34px;
+}
+
+.ui-steps-vertical .ui-step-head {
+    display: block;
+}
+
+/* 图标独立成列，压在左侧 */
+.ui-steps-vertical .ui-step-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.ui-steps-vertical .ui-step-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* 竖线走图标中线，只占图标下方的空白，不再穿过描述文字 */
+.ui-steps-vertical .ui-step-line {
+    position: absolute;
+    top: 28px;
+    bottom: 0;
+    left: 11px;
+    width: 1px;
+    height: auto;
+    background-color: #e5e5ea;
+}
+
+.ui-steps-vertical .ui-step-line-inline {
+    display: none !important;
+}
+
+/* ---------- 状态 ---------- */
+
+.ui-step.is-process .ui-step-icon {
+    border-color: #007aff;
+    background-color: #007aff;
+    color: #ffffff;
+}
+
+.ui-step.is-process .ui-step-title {
+    color: #1c1c1e;
+    font-weight: 600;
+}
+
+.ui-step.is-process .ui-step-desc {
+    color: #8e8e93;
+}
+
+/* 已完成：图标浅蓝 + 勾 */
+.ui-step.is-finish .ui-step-icon {
+    border-color: #007aff;
+    background-color: #e8f2ff;
+    color: #007aff;
+}
+
+.ui-step.is-finish .ui-step-title {
+    color: #1c1c1e;
+}
+
+.ui-step.is-finish .ui-step-line,
+.ui-step.is-finish .ui-step-line-inline {
+    background-color: #b9d8ff;
+}
+
+/* 失败：整项转红 */
+.ui-step.is-error .ui-step-icon {
+    border-color: #ff3b30;
+    background-color: #ff3b30;
+    color: #ffffff;
+}
+
+.ui-step.is-error .ui-step-title {
+    color: #ff3b30;
+}
+
+.ui-step.is-error .ui-step-desc {
+    color: #ff8a80;
+}

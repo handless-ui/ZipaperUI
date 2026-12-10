@@ -1,0 +1,68 @@
+/* 纯 CSS 转圈，不引图片、不引字体 */
+.ui-loading {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    color: #8e8e93;
+}
+
+.ui-loading-spinner {
+    display: block;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: ui-loading-spin 800ms linear infinite;
+}
+
+.ui-loading-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #8e8e93;
+}
+
+.ui-loading-small .ui-loading-spinner {
+    width: 14px;
+    height: 14px;
+    border-width: 1.5px;
+}
+
+.ui-loading-large .ui-loading-spinner {
+    width: 26px;
+    height: 26px;
+    border-width: 2.5px;
+}
+
+.ui-loading-large .ui-loading-text {
+    font-size: 13px;
+}
+
+/* 遮罩形态：盖住父级整块区域，父级需要 position: relative */
+.ui-loading.is-mask {
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, .82);
+}
+
+.ui-loading.is-mask .ui-loading-spinner {
+    color: #007aff;
+}
+
+@keyframes ui-loading-spin {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

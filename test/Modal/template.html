@@ -1,0 +1,7 @@
+<h3>弹窗</h3>
+<ui-button type="primary" z-on:click="openModal">删除这条记录</ui-button>
+<div>open：<span z-bind="open ? 'true' : 'false'"></span></div>
+
+<ui-modal z-show="open" title="确认删除" width="380" z-on:close="onClose" z-on:ok="onOk">
+    删除后不可恢复，确定继续吗？
+</ui-modal>

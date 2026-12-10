@@ -1,0 +1,67 @@
+/* 骨架屏：灰块 + 可选头像，animated 走呼吸式透明度动画 */
+.ui-skeleton {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ui-skeleton-avatar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background-color: #f2f2f7;
+}
+
+.ui-skeleton-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ui-skeleton-title {
+    height: 16px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    background-color: #f2f2f7;
+}
+
+.ui-skeleton-line {
+    height: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background-color: #f2f2f7;
+}
+
+.ui-skeleton-line:last-child {
+    margin-bottom: 0;
+}
+
+/* 每行宽度错开，比清一色 100% 更像真文本 */
+.ui-skeleton-w1 { width: 100%; }
+.ui-skeleton-w2 { width: 92%; }
+.ui-skeleton-w3 { width: 76%; }
+.ui-skeleton-w4 { width: 88%; }
+.ui-skeleton-w5 { width: 64%; }
+
+/* 动画放在子块上，避免整块一起闪 */
+.ui-skeleton.is-animated .ui-skeleton-avatar,
+.ui-skeleton.is-animated .ui-skeleton-title,
+.ui-skeleton.is-animated .ui-skeleton-line {
+    animation: ui-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ui-skeleton-pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .55;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

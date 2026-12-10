@@ -1,0 +1,110 @@
+<!--meta {"title": "Textarea 多行输入 · ZipaperUI 文档", "desc": "Textarea 多行输入框的 rows、字数上限、计数与禁用用法。", "section": "components", "category": "form", "order": 2, "label": "Textarea 多行输入", "tag": "ui-textarea", "model": "string", "summary": "多行文本输入，支持 rows、字数上限、实时计数与禁用态。", "demos": true}-->
+<div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><a href="{{base}}components/index.html">组件</a><span class="sep">/</span><a href="{{base}}components/index.html">表单录入</a><span class="sep">/</span><span>Textarea 多行输入</span></div>
+<h1><em>Component</em>Textarea 多行输入</h1>
+<p class="lede">和 Input 同一套写法，只是把 <code>input</code> 换成 <code>textarea</code>。字数上限不建议交给原生 <code>maxlength</code> —— 它会把 <code>0</code> 当成「一个字符都不许输」，所以截断放在输入事件里做。</p>
+<div class="chips"><span class="chip">v{{version}}</span><span class="chip">表单录入</span><span class="chip">ui-textarea</span><span class="chip">z-model string</span></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 01</span><h2>交互预览</h2></div>
+  <div class="stage">
+  <div class="stage-bar"><span class="dot"></span>LIVE PREVIEW<span class="right">真实组件 · 真实 dist/index.css</span></div>
+  <div class="stage-body" data-demo="textarea"></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 02</span><h2>基础用法</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">index.html</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-textarea
+    z-model="remark"
+    rows="4"
+    maxlength="200"
+    showcount="true"
+    placeholder="补充说明"&gt;&lt;/ui-textarea&gt;</pre></div>
+</div>
+  <p style="margin:12px 0 0;color:var(--ink-3);font-size:13px">属性名全小写 —— Zipaper 按「属性名 === props 名」取值，而 HTML 属性解析时会转小写，所以 <code>showcount</code> 不能写成 <code>showCount</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 03</span><h2>属性与事件</h2></div>
+  <table class="tbl">
+  <thead><tr><th>属性 / 事件</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead>
+  <tbody>
+  <tr><td>value</td><td><code>string</code></td><td><code>""</code></td><td>配合 <code>z-model</code> 双向绑定。</td></tr>
+  <tr><td>placeholder</td><td><code>string</code></td><td><code>""</code></td><td>占位文字。</td></tr>
+  <tr><td>rows</td><td><code>number</code></td><td><code>3</code></td><td>可视行数，直接写进原生 <code>rows</code>。</td></tr>
+  <tr><td>maxlength</td><td><code>number</code></td><td><code>0</code></td><td>字数上限，<code>0</code> 表示不限；超出部分在输入时截断。</td></tr>
+  <tr><td>showcount</td><td><code>boolean</code></td><td><code>false</code></td><td>右下角显示计数；设了上限时显示 <code>已用/上限</code>。</td></tr>
+  <tr><td>disabled</td><td><code>boolean</code></td><td><code>false</code></td><td>禁用后不接收输入，输入事件里会把值还原。</td></tr>
+  <tr><td>input</td><td><code>(event) =&gt; void</code></td><td>—</td><td>每次输入都触发，完整文本在 <code>event.data</code> 上。</td></tr>
+  <tr><td>focus / blur</td><td><code>(event) =&gt; void</code></td><td>—</td><td>透传原生焦点事件。</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 04</span><h2>渲染结构</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dom</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ui-textarea&gt;
+    &lt;span class="ui-textarea"&gt;
+        &lt;textarea class="ui-textarea-inner" rows="3"&gt;...&lt;/textarea&gt;
+        &lt;span class="ui-textarea-count"&gt;10/200&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/ui-textarea&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 05</span><h2>默认主题</h2></div>
+  <div class="paper" style="padding:0;border:0;background:none">
+  <div class="code">
+  <div class="code-head"><span class="file">dist/index.css</span><button class="copy" data-copy="">复制</button></div>
+  <div class="code-body"><pre>.ui-textarea {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ui-textarea-inner {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d1d6;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+}
+
+.ui-textarea:focus-within .ui-textarea-inner {
+    border-color: #007aff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, .12);
+}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">§ 06</span><h2>注意事项</h2></div>
+  <ul class="plain">
+  <li><b>默认撑满父容器</b>：根节点是 <code>width:100%</code> 的 <code>span</code>，放进 flex 行里会占满一行；并排请自己限宽。</li>
+  <li><b>截断时同步回写 DOM</b>：超出上限会把 <code>el.value</code> 一起改掉，否则光标会跳到末尾、用户看到的还是超长文本。</li>
+  <li><b>计数只在有上限时显示比例</b>：<code>maxlength=0</code> 时显示纯字数，方便但不暗示限制。</li>
+  <li><b>禁用是「值还原」</b>：原生 <code>disabled</code> 属性没法用 <code>z-bind</code> 传（写 <code>"false"</code> 也会生效），所以禁用态靠 class 加事件拦截。</li>
+  </ul>
+</section>
+
+<nav class="pager">
+<a href="{{base}}components/input.html"><span class="dir">← 上一篇</span><span class="name">Input 输入框</span></a>
+<a class="next" href="{{base}}components/input-number.html"><span class="dir">下一篇 →</span><span class="name">InputNumber 数字输入</span></a>
+  </nav>

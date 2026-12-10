@@ -1,0 +1,61 @@
+/* 进度条：一条轨道 + 一条填充，填充宽度由 style 控制 */
+.ui-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 12px;
+    color: #8e8e93;
+}
+
+.ui-progress-track {
+    flex: 1;
+    min-width: 0;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: #f2f2f7;
+}
+
+.ui-progress-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background-color: #007aff;
+    transition: width .3s ease, background-color .2s;
+}
+
+.ui-progress-text {
+    flex: none;
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-progress-success .ui-progress-bar {
+    background-color: #34c759;
+}
+
+.ui-progress-error .ui-progress-bar {
+    background-color: #ff3b30;
+}
+
+/* 不确定进度：填充固定 30% 宽度，从最左滑到最右再回来 */
+.ui-progress.is-indeterminate .ui-progress-bar {
+    width: 30% !important;
+    animation: ui-progress-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes ui-progress-slide {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(233%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}

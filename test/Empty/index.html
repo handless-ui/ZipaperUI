@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipaperUI | 空状态</title>
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module">
+
+        import { createApp } from "zipaper"
+        import App from "./index.ts"
+        import { UiEmpty, UiButton } from "../../src/index"
+
+        createApp(App)
+            .component("ui-empty", UiEmpty)
+            .component("ui-button", UiButton)
+            .mount(document.getElementById("root"))
+
+    </script>
+</body>
+
+</html>

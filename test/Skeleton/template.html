@@ -1,0 +1,9 @@
+<h3>骨架屏</h3>
+<div style="max-width:420px">
+    <ui-skeleton z-bind:rows="rows" z-bind:animated="animated" avatar="true"></ui-skeleton>
+</div>
+<div style="display:flex;gap:8px;margin-top:14px">
+    <button class="ui-button ui-button-ghost ui-button-medium" z-on:click="more">切换行数</button>
+    <button class="ui-button ui-button-default ui-button-medium" z-on:click="toggle">开关动画</button>
+</div>
+<div style="margin-top:6px;color:#8e8e93;font-size:13px">rows = <span z-bind="rows"></span> ／ animated = <span z-bind="animated ? 'true' : 'false'"></span></div>
